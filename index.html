@@ -8261,7 +8261,6 @@ void main(){
   var base = window.FIGHT_ART || window.FIGHT_PACKS ? "" : new URL("../assets/f/", import_meta2.url).href;
   var LANE = 900;
   var SIDE = 1600;
-  var TOP = 1500;
   var RED = ["#6d0410", "#c00f24", "#ff6a6a"];
   var HITS = {
     jab: { stop: 0.05, sh: 0.22, blood: 9, vx: 260, snd: ["smack"] },
@@ -8294,44 +8293,10 @@ void main(){
   var pack = (f) => packs[f] ||= fetch("assets/" + f + ".json").then((r) => r.ok ? r.json() : Promise.reject()).catch(() => fetch("assets/" + f + ".json").then((r) => r.json())).then(Object.fromEntries).catch(() => null);
   var WORDS = [[3, "NASTY!"], [5, "BRUTAL!"], [8, "SAVAGE!"], [12, "BUTCHERED!"], [17, "HORRORCORE!"], [25, "NEVER ENDING!"]];
   var HOT2 = ["#ffffff", "#ffe13a", "#ffa01f", "#ff5a1f", "#ff2f25"];
-  var SPLAT = () => [0, 1, 2, 3, 4].map((k) => canvas(160, 230, (x) => {
-    x.translate(80, 70);
-    x.fillStyle = "#8f0819";
-    const lobes = 17 + k * 2, len = Array.from({ length: lobes }, () => Math.random() < 0.35 ? rnd3(62, 44) : rnd3(36, 25));
-    x.beginPath();
-    for (let i = 0; i <= 120; i++) {
-      const q = i / 120 * lobes, j = Math.floor(q) % lobes, u = Math.sin(q % 1 * Math.PI) ** 1.7, d = 22 + (len[j] - 22) * u;
-      x.lineTo(Math.cos(i / 120 * TAU7) * d, Math.sin(i / 120 * TAU7) * d);
-    }
-    x.fill();
-    for (let i = 0; i < 13; i++) {
-      const a = rnd3(TAU7), d = rnd3(74, 40);
-      x.beginPath();
-      x.ellipse(Math.cos(a) * d, Math.sin(a) * d, rnd3(8, 2), rnd3(4, 1.5), a, 0, 7);
-      x.fill();
-    }
-    for (let i = 0; i < 4; i++) {
-      const X = rnd3(24, -24), l = rnd3(130, 40), w = rnd3(4, 1.6);
-      x.beginPath();
-      x.moveTo(X - w, 0);
-      x.quadraticCurveTo(X - w * 0.5, l * 0.6, X - w, l);
-      x.arc(X, l, w, Math.PI, 0, true);
-      x.quadraticCurveTo(X + w * 0.5, l * 0.6, X + w, 0);
-      x.fill();
-    }
-    x.fillStyle = "#c4152c";
-    x.beginPath();
-    x.ellipse(-3, -4, 17, 13, 0.4, 0, 7);
-    x.fill();
-    x.fillStyle = "#ff8a8a99";
-    x.beginPath();
-    x.ellipse(-9, -11, 6, 2.6, -0.6, 0, 7);
-    x.fill();
-  }));
   var SPIKES = [[-8, -10, 0.5], [46, 42, 0.9], [-52, 34, -0.8], [22, -62, 0.3], [-40, -58, -0.45], [10, 92, 1.1], [58, -18, 1.25], [-64, 84, -1.1], [-14, 148, -0.5]];
   var Fight = class {
     constructor(view2, audio2, set2) {
-      Object.assign(this, { view: view2, audio: audio2, set: set2, img: {}, blood: [], bits: [], fx: [], lens: [], tags: [], sh: 0, stop: 0, t: 0, q: [], props: [], force: null, dark: 0, over: null, zoom: 1, zx: 0, cap: 320 });
+      Object.assign(this, { view: view2, audio: audio2, set: set2, img: {}, blood: [], bits: [], fx: [], tags: [], sh: 0, stop: 0, t: 0, q: [], props: [], force: null, dark: 0, over: null, zoom: 1, zx: 0, cap: 320 });
       this.a = [0, 1].map((i) => ({ i, w: "LF"[i], dir: i ? -1 : 1, home: i ? 400 : -400, scars: 0, dmg: 0, bump: 0 }));
       this.a.forEach((a) => {
         this.reset(a);
@@ -8374,11 +8339,9 @@ void main(){
         x.fill();
       });
       this.half = 780;
-      this.spl = SPLAT();
       this.floor = canvas(SIDE * 4 / 3, 110, () => {
       });
-      this.wall = canvas(SIDE * 0.8, 602, () => {
-      });
+      this.pools = [];
       view2.stage = (x, A, m) => this.draw(x, A, m);
       view2.finish = (x) => this.finish(x);
     }
@@ -8449,6 +8412,8 @@ void main(){
         a.turn = freshLoad();
         a.load = null;
         a.scared = false;
+        if (match2) a.wets = [];
+        a.bed = null;
       });
       this.q = [];
       this.lands = [];
@@ -8464,9 +8429,9 @@ void main(){
       this.blood = [];
       this.bits = [];
       this.fx = [];
-      this.lens = [];
+      this.pools = match2 ? [] : this.pools.filter((p) => !p.room && (p.to = p.r = p.r * 0.6) > 16);
       this.tags = [];
-      for (const [c, k] of [[this.floor, match2 ? 1 : 0.45], [this.wall, match2 ? 1 : 0.6]]) {
+      for (const [c, k] of [[this.floor, match2 ? 1 : 0.45]]) {
         const x = c.getContext("2d");
         x.globalCompositeOperation = "destination-out";
         x.fillStyle = `rgba(0,0,0,${k})`;
@@ -11452,12 +11417,22 @@ void main(){
       }
       if (o.ko) v.out = true;
       const heavy = big > 0.55;
+      this.wet = [X, Y, dir];
+      if (this.t - (this.wave0 ?? -9) > 0.8) {
+        this.wave0 = this.t;
+        this.wave = (this.wave || 0) + 1;
+      }
+      if (K.blood) {
+        this.bloody(v, Y, heavy ? 2 : 1, big);
+        if (by && big > 0.75 && Math.abs(by.x - v.x) < 420) this.bloody(by, -420, 1, 0.3);
+      }
+      if (!heavy && K.blood) this.mist(X, Y, 5, dir);
       this.gush(X, Y, K.blood * p, dir, 0.75 + big * 0.5);
       this.spark(X, Y, 6 + big * 14, "#ffe9a0");
       this.burst(X, Y, 70 + big * 95, heavy ? "#ff2a1c" : "#ffb21f");
       if (o.f || K.f) this.poof(X, Y, o.f || K.f);
       if (heavy) {
-        this.stain(X + dir * 90, Y, 60 + big * 90);
+        this.jet(X, Y, dir, Math.min(1.3, big));
         if (big > 0.9) this.gibs(X, Y, big * 3, dir);
         if (big > 0.75) this.splashLens(big);
         this.onHit?.(big, v.i);
@@ -11888,7 +11863,7 @@ void main(){
       this.gibs(v.x, -340, 14, dir);
       this.splashLens(2.2);
       this.splashLens(2);
-      this.stain(v.x, -380, 260);
+      this.jet(v.x, -380, Math.random() < 0.5 ? 1 : -1, 0.8);
       this.snd("axe", 1.2);
       this.snd("gore", 1.2, 0.8);
       this.snd("boom", 1.2, 0.8);
@@ -11910,10 +11885,10 @@ void main(){
     gush(X, Y, n, dir, pow = 1) {
       if (!this.set.gore) return;
       n = Math.round(n * this.much);
-      const cap = 420 * this.much;
+      const cap = 420 * this.much, kx = this.reachOf(X, dir);
       for (let i = 0; i < n && this.blood.length < cap; i++) {
-        const up = i % 4 === 0, a = up ? -Math.PI / 2 + rnd3(0.6, -0.6) : rnd3(0.95, -0.75), v = rnd3(1500, 180) * pow;
-        this.blood.push({ x: X, y: Y, vx: up ? Math.cos(a) * v * 0.6 : Math.cos(a) * v * dir, vy: Math.sin(a) * v - 170, r: 3 + Math.random() ** 2.8 * 19, f: rnd3(66, -12) });
+        const up = i % 4 === 0, low = i % 4 === 1, a = up ? -Math.PI / 2 + rnd3(0.6, -0.6) : rnd3(0.95, -0.75), v = rnd3(1500, 180) * pow;
+        this.blood.push({ x: X, y: Y, vx: (up ? Math.cos(a) * v * 0.6 : Math.cos(a) * v * dir) * kx * (low ? 0.22 : 1), vy: Math.sin(a) * v * (low ? 0.4 : 1) - 170, r: 3 + Math.random() ** 2.8 * 19, f: rnd3(66, -12), n: this.wave });
       }
     }
     spark(X, Y, n, c) {
@@ -11965,42 +11940,176 @@ void main(){
     title(s, a, big) {
       this.name = { s, t: 0, side: a.i, big, c: ROSTER[a.w].ink };
     }
-    stain(X, Y, r) {
-      if (!this.set.gore) return;
-      const x = this.wall.getContext("2d"), k = 0.4;
-      for (let i = 0; i < 3; i++) {
-        const z = r * rnd3(1.5, 0.7) * k * 2, px = (X + SIDE + (i ? rnd3(r, -r) : 0)) * k, py = (Y + TOP + (i ? rnd3(r * 0.7, -r * 0.7) : 0)) * k;
-        x.save();
-        x.globalAlpha = 0.62;
-        x.translate(px, py);
-        if (Math.random() < 0.5) x.scale(-1, 1);
-        x.drawImage(this.spl[Math.random() * 5 | 0], -z / 2, -z * 0.44, z, z * 1.44);
-        x.restore();
+    // a drop on the floor feeds the pool of its own hit. Fresh blood on an old pool replaces it: the old one soaks away while the new one spreads
+    splat(X, f, r, n = 0) {
+      if (!this.set.gore || Math.abs(X) > SIDE) return;
+      const room = !!this.room, near = (q, k2 = 1) => Math.hypot((X - q.x) / (q.to + 60 * k2), (f - q.f) / (q.to * 0.24 + 34 * k2)) < 1;
+      let p = this.pools.find((q) => q.room === room && q.n === n && !q.gone && near(q));
+      if (!p && n && r > 8) p = this.pool(X, f, n);
+      if (p) {
+        p.to = Math.min(this.over ? 150 : 104, Math.sqrt(p.to ** 2 + r * r * 3.4));
+        if (r > 11) p.hit = 1;
       }
-    }
-    splat(X, f, r) {
-      if (!this.set.gore) return;
-      const x = this.floor.getContext("2d"), k = 2 / 3;
-      x.fillStyle = Math.random() < 0.5 ? "rgba(122,5,20,.92)" : "rgba(165,10,28,.92)";
+      if (r > 8 && Math.random() < 0.5) for (let i = 0; i < 2; i++) this.blood.push({ x: X, y: f - 2, vx: rnd3(230, -230), vy: rnd3(-180, -430), r: rnd3(4.5, 2), f: f + rnd3(8, -8), hop: 1 });
+      if (room) return;
+      const x = this.floor.getContext("2d"), k = 2 / 3, z = Math.min(r, 8) * k;
+      x.fillStyle = Math.random() < 0.5 ? "rgba(112,5,18,.9)" : "rgba(146,9,25,.9)";
       x.beginPath();
-      x.ellipse((X + SIDE) * k, (f + 40) * k, r * 2 * k, r * 0.62 * k, 0, 0, 7);
+      x.ellipse((X + SIDE) * k, (f + 40) * k, z * rnd3(1.8, 1.1), z * 0.36, 0, 0, 7);
       x.fill();
-      if (r > 9) {
-        x.fillStyle = "rgba(255,120,120,.5)";
+    }
+    pool(X, f, n) {
+      const room = !!this.room;
+      for (const q of this.pools) if (q.n !== n && Math.abs(q.x - X) < q.to + 130) q.gone ||= 0.01;
+      const mine = this.pools.filter((q) => q.n === n && !q.gone);
+      if (mine.length > 2) return mine.reduce((m, q) => Math.abs(q.x - X) < Math.abs(m.x - X) ? q : m);
+      const p = { x: X, f: clamp6(f, 4, 52), r: 5, to: 14, room, n, t: 0, s: Array.from({ length: 11 }, () => rnd3(1.24, 0.72)), a: rnd3(TAU7) };
+      this.pools.push(p);
+      const live = this.pools.filter((q) => !q.gone);
+      if (live.length > 5) live[0].gone = 0.01;
+      return p;
+    }
+    puddles(x, room) {
+      const L = this.pools.filter((p) => p.room === room && p.r > 5);
+      if (!L.length) return;
+      const blob = (p, g2, dx = 0, dy = 0) => {
+        const n = p.s.length, at2 = (i) => {
+          const a = p.a + i / n * TAU7, d = (p.r + g2) * p.s[(i + n) % n];
+          return [p.x + dx + Math.cos(a) * d * 1.18, p.f + dy + Math.sin(a) * d * 0.235];
+        };
+        let [ax, ay] = at2(0), [bx, by] = at2(1);
+        x.moveTo((ax + bx) / 2, (ay + by) / 2);
+        for (let i = 1; i <= n; i++) {
+          [ax, ay] = at2(i % n);
+          [bx, by] = at2((i + 1) % n);
+          x.quadraticCurveTo(ax, ay, (ax + bx) / 2, (ay + by) / 2);
+        }
+      };
+      for (const old of [true, false]) {
+        const M = L.filter((p) => !!p.gone === old), S2 = old ? M.map((p) => [p]) : [M];
+        for (const g_ of S2) {
+          if (!g_.length) continue;
+          x.globalAlpha = old ? Math.max(0, 1 - g_[0].gone) : 1;
+          for (const [c, g2, dy] of [["#3d030d", 5, 2.5], ["#86081b", 0, 0], ["#a90f26", -9, -1]]) {
+            x.fillStyle = c;
+            x.beginPath();
+            for (const p of g_) if (p.r + g2 > 3) blob(p, p.r > 30 ? g2 : g2 * 0.5, 0, dy);
+            x.fill();
+          }
+        }
+      }
+      x.globalAlpha = 1;
+      x.lineCap = "round";
+      for (const p of L) {
+        if (p.r < 22 || p.gone) continue;
+        const w = p.r * 0.62, h = p.r * 0.13;
+        x.strokeStyle = "#ffb3b3";
+        x.globalAlpha = 0.55;
+        x.lineWidth = Math.min(6, 1.5 + p.r * 0.03);
         x.beginPath();
-        x.ellipse((X + SIDE - r * 0.6) * k, (f + 40 - r * 0.16) * k, r * 0.55 * k, r * 0.1 * k, 0, 0, 7);
+        x.ellipse(p.x, p.f, w, h, 0, Math.PI * 1.08, Math.PI * 1.42);
+        x.stroke();
+        x.globalAlpha = 0.3;
+        x.beginPath();
+        x.ellipse(p.x, p.f, w * 1.05, h * 1.05, 0, Math.PI * 0.12, Math.PI * 0.3);
+        x.stroke();
+        if (p.hit > 0.02) {
+          const u = 1 - p.hit;
+          x.globalAlpha = p.hit * 0.6;
+          x.lineWidth = 2.5;
+          x.beginPath();
+          x.ellipse(p.x, p.f, p.r * u, p.r * u * 0.22, 0, 0, TAU7);
+          x.stroke();
+        }
+      }
+      x.globalAlpha = 1;
+    }
+    seep(a, dt) {
+      if (!this.set.gore || !(a.down > 0) || a.air || a.hide || a.dmg < 0.12) {
+        a.bed = null;
+        return;
+      }
+      if (!a.bed || a.bed.gone) a.bed = this.pool(a.x, 34, this.wave || (this.wave = 1));
+      a.bed.to = Math.min(112, a.bed.to + dt * 95);
+      a.bed.x += (a.x - a.bed.x) * (1 - Math.exp(-dt * 3));
+    }
+    // small wet splashes on the body where the blow landed, each with a drip or two that runs down and dries
+    bloody(a, Y, n, big) {
+      if (!this.set.gore) return;
+      a.wetN = a.wetN || 0;
+      const S2 = a.wets ||= [];
+      for (let i = 0; i < n; i++) S2.push({ x: rnd3(78, -78), y: clamp6(-Y - 390, -150, 190) + rnd3(70, -70), z: rnd3(17, 9) * (0.75 + big * 0.5), t: 0, q: 0, e: Array.from({ length: 9 }, () => rnd3(1.35, 0.6)), d: Array.from({ length: 1 + (Math.random() < 0.55) }, () => [rnd3(0.6, -0.6), rnd3(95, 34), rnd3(3.4, 1.8)]), s: Array.from({ length: 6 }, () => [rnd3(TAU7), rnd3(3, 1.5), rnd3(4, 1.4)]) });
+      while (S2.length > (big < 0.31 ? 2 : 6)) S2.shift();
+      a.wetN++;
+    }
+    soak(x, a) {
+      const P = POSES[a.pose], Q = CHEST[a.pose], L = LETTERS[a.pose], M = MOUTH[a.pose], c = [Q ? P[2] + Q[0] : L ? L[0] + L[2] / 2 : M ? M[0] : P[0] / 2, Q ? P[3] - Q[1] : L ? L[1] + L[3] / 2 : M ? M[1] + 150 : P[1] * 0.45];
+      x.save();
+      x.globalCompositeOperation = "source-atop";
+      for (const w of a.wets) {
+        const X = c[0] + w.x, Y = c[1] - w.y, k = Math.min(1, w.t * 1.6), al = clamp6((8 - w.t) / 2, 0, 1);
+        for (const [col, g2] of [["#5c0512", 2], ["#a50d22", 0]]) {
+          x.globalAlpha = al * 0.95;
+          x.fillStyle = col;
+          x.beginPath();
+          for (let i = 0; i <= 9; i++) {
+            const e = w.e[i % 9] * w.z + g2, h = i / 9 * TAU7, h2 = (i + 0.5) / 9 * TAU7, m = (w.e[i % 9] + w.e[(i + 1) % 9]) / 2 * w.z + g2;
+            i ? x.quadraticCurveTo(X + Math.cos(h) * e, Y + Math.sin(h) * e, X + Math.cos(h2) * m, Y + Math.sin(h2) * m) : x.moveTo(X + Math.cos(h2) * m, Y + Math.sin(h2) * m);
+          }
+          x.fill();
+          for (const [dx, l, r] of w.d) {
+            const D = X + dx * w.z, q = r + g2 * 0.5;
+            x.beginPath();
+            x.moveTo(D - q, Y);
+            x.lineTo(D - q * 0.7, Y + l * k);
+            x.arc(D, Y + l * k, q, Math.PI, 0, true);
+            x.lineTo(D + q, Y);
+            x.fill();
+          }
+          for (const [h, d, r] of w.s) {
+            x.beginPath();
+            x.ellipse(X + Math.cos(h) * d * w.z, Y + Math.sin(h) * d * w.z, r + g2 * 0.5, (r + g2 * 0.5) * 0.8, h, 0, TAU7);
+            x.fill();
+          }
+        }
+        x.globalAlpha = al * 0.5;
+        x.fillStyle = "#ff9a9a";
+        x.beginPath();
+        x.ellipse(X - w.z * 0.3, Y - w.z * 0.35, w.z * 0.3, w.z * 0.12, -0.5, 0, TAU7);
         x.fill();
+      }
+      x.restore();
+    }
+    // jets: ropes of drops thrown along one arc each, with a fine mist round the wound. They all come down on the floor
+    reachOf(X, d) {
+      return clamp6((this.half - X * d) / 620, 0.28, 1);
+    }
+    // less sideways throw close to the edge, so it lands where you can see it
+    jet(X, Y, dir, p) {
+      if (!this.set.gore) return;
+      const cap = 460 * this.much, n = Math.round((2 + p * 3) * Math.min(1.2, this.much));
+      for (let j = 0; j < n; j++) {
+        const back2 = Math.random() < 0.22 ? -1 : 1, a = -rnd3(1.25, 0.12), v = rnd3(1750, 800) * (0.62 + p * 0.3), m = 9, z = rnd3(12, 6), kx = this.reachOf(X, dir * back2);
+        for (let i = 0; i < m && this.blood.length < cap; i++) {
+          const q = Math.random(), u = v * (1 - q * 0.55), b = a + rnd3(0.13, -0.13) * (0.4 + q);
+          this.blood.push({ x: X, y: Y, vx: Math.cos(b) * u * dir * back2 * kx, vy: Math.sin(b) * u, r: 2 + z * Math.random() ** 1.6, f: rnd3(66, -12), n: this.wave });
+        }
+      }
+      this.mist(X, Y, 10 + p * 12, dir);
+    }
+    mist(X, Y, n, dir) {
+      n *= Math.min(1.2, this.much);
+      for (let i = 0; i < n; i++) {
+        const a = rnd3(1.1, -1.1), v = rnd3(950, 160);
+        this.bits.push({ k: "m", x: X, y: Y, vx: Math.cos(a) * v * dir, vy: Math.sin(a) * v - 90, r: rnd3(4.4, 1.6), t: 0, life: rnd3(0.55, 0.22) });
       }
     }
     splashLens(p) {
-      if (this.set.calm || !this.set.gore) return;
-      const n = Math.round(p * 4);
-      this.lens.push({ t: 0, d: Array.from({ length: n }, () => {
-        const X = rnd3(1);
-        return [this.over ? X < 0.5 ? X * 0.36 + 0.02 : 0.98 - (1 - X) * 0.36 : 0.02 + X * 0.96, this.over ? rnd3(0.5, 0.02) : rnd3(0.75, 0.02), 8e-3 + Math.random() ** 3 * 0.036, rnd3(1)];
-      }) });
-      if (this.lens.length > 4) this.lens.shift();
+      if (this.set.calm || !this.wet) return;
+      const [X, Y, d] = this.wet;
+      this.jet(X, Y, d, Math.min(1.6, p));
     }
+    // one more big throw of blood from the last wound
     // ---- how hurt each body is follows its tank: rises while losing, heals on the way back ----
     health(m, dt) {
       const f = [this.bd(0), this.bd(1)].map((b) => {
@@ -12098,7 +12207,7 @@ void main(){
             const s = Math.sign(a.x);
             a.x = s * lim;
             if (Math.abs(a.vx) > 500) {
-              this.stain(a.x, a.y - 300, 130);
+              this.jet(a.x, a.y - 300, Math.random() < 0.5 ? 1 : -1, 0.8);
               this.hit(a, "slam", { dir: s, y: a.y - 300, p: 0.8 });
             }
             a.vx *= -0.3;
@@ -12239,12 +12348,42 @@ void main(){
         p.fn?.(p, dt);
         return p.t < p.life;
       });
+      if (!this.room && this.pools.some((p) => p.room)) this.pools = this.pools.filter((p) => !p.room);
+      this.mop = (this.mop || 0) + dt;
+      if (this.mop > 0.4 && !this.over) {
+        this.mop = 0;
+        const x = this.floor.getContext("2d");
+        x.globalCompositeOperation = "destination-out";
+        x.fillStyle = "#00000016";
+        x.fillRect(0, 0, this.floor.width, this.floor.height);
+        x.globalCompositeOperation = "source-over";
+      }
+      this.pools = this.pools.filter((p) => !(p.gone >= 1));
+      for (const a of this.a) if (a.wets?.length) {
+        for (const w of a.wets) {
+          w.t += dt;
+          const q = w.t < 0.65 ? w.t * 14 | 0 : w.t > 6 ? 20 + ((w.t - 6) * 6 | 0) : 10;
+          if (q !== w.q) {
+            w.q = q;
+            a.wetN++;
+          }
+        }
+        a.wets = a.wets.filter((w) => w.t < 8);
+      }
+      for (const a of this.a) this.seep(a, dt);
+      for (const p of this.pools) {
+        p.t += dt;
+        if (p.t > 9 && !this.over) p.gone ||= 0.01;
+        if (p.gone) p.gone += dt * 1.5;
+        p.r += (p.to - p.r) * (1 - Math.exp(-dt * 5));
+        p.hit = (p.hit || 0) * Math.exp(-dt * 7);
+      }
       this.blood = this.blood.filter((b) => {
         b.vy += 2900 * dt;
         b.x += b.vx * dt;
         b.y += b.vy * dt;
         if (b.y > b.f && b.vy > 0) {
-          this.splat(b.x, b.f, b.r * rnd3(1.9, 1));
+          if (!b.hop) this.splat(b.x, b.f, b.r * rnd3(1.5, 0.9), b.n);
           return false;
         }
         return Math.abs(b.x) < LANE + 60;
@@ -12261,7 +12400,10 @@ void main(){
           b.vx *= Math.exp(-dt * 3);
           b.vy -= 500 * dt;
         } else if (b.k === "w") b.vy += 1500 * dt;
-        else if (b.k === "g") {
+        else if (b.k === "m") {
+          b.vx *= Math.exp(-dt * 4);
+          b.vy = b.vy * Math.exp(-dt * 4) + 900 * dt;
+        } else if (b.k === "g") {
           b.vy += 2900 * dt;
           if (b.y > 20 && b.vy > 0) {
             b.y = 20;
@@ -12281,7 +12423,7 @@ void main(){
     paint(a) {
       const P = POSES[a.pose], im = this.img[a.pose];
       if (!P || !im) return false;
-      const d = this.set.gore ? clamp6((a.dmg + a.bump) * 3.1, 0, 3) : 0, q = Math.round(d * 6), key = a.pose + q + (this.mirrored(a) ? "m" : "") + (a.sawn ? "c" + this.pinned(a) : "") + (a.sick ? "v" + a.sick : "") + (a.spikes ? "n" + a.spikes : "");
+      const d = this.set.gore ? clamp6((a.dmg + a.bump) * 3.1, 0, 3) : 0, q = Math.round(d * 6), key = a.pose + q + (this.mirrored(a) ? "m" : "") + (a.sawn ? "c" + this.pinned(a) : "") + (a.sick ? "v" + a.sick : "") + (a.spikes ? "n" + a.spikes : "") + (d >= 0 && this.set.gore && a.wets?.length ? "w" + a.wetN : "");
       if (key === a.key) return true;
       const c = a.cache ||= canvas(8, 8, () => {
       });
@@ -12298,6 +12440,7 @@ void main(){
       }
       x.globalAlpha = 1;
       if (this.mirrored(a)) this.letters(x, a.pose);
+      if (this.set.gore && a.wets?.length) this.soak(x, a);
       if (a.sick) this.venom(x, a);
       if (a.sawn) this.wound(x, a);
       if (a.spikes) this.spiked(x, a);
@@ -12457,13 +12600,14 @@ void main(){
     }
     world(x) {
       const o = this.over;
-      x.drawImage(this.wall, -SIDE, -TOP, SIDE * 2, TOP + 5);
       x.drawImage(this.floor, -SIDE, -40, SIDE * 2, 165);
+      this.puddles(x, false);
       if (this.dark > 0.01) {
         x.fillStyle = `rgba(6,0,10,${this.dark})`;
         x.fillRect(-4e3, -4e3, 8e3, 8e3);
       }
       this.cellar(x, this.tick || 0);
+      if (this.room) this.puddles(x, true);
       for (const a of this.a) if (a.choke && !this.over) {
         const al = Math.min(1, a.choke * 4);
         x.fillStyle = `rgba(255,246,214,${0.15 * al})`;
@@ -12538,7 +12682,12 @@ void main(){
         x.save();
         x.translate(b.x, b.y);
         x.globalAlpha = Math.min(1, (1 - u) * 3) * (b.k === "d" ? 0.26 : 1);
-        if (b.k === "s") {
+        if (b.k === "m") {
+          x.fillStyle = "#c4152c";
+          x.beginPath();
+          x.arc(0, 0, b.r, 0, TAU7);
+          x.fill();
+        } else if (b.k === "s") {
           x.rotate(Math.atan2(b.vy, b.vx));
           x.fillStyle = b.c;
           x.fillRect(-b.r * 9, -b.r / 2, b.r * 18, b.r);
@@ -12781,17 +12930,6 @@ void main(){
       }
       x.fill();
     }
-    drawLens(x, X, Y, w, h) {
-      for (const l of this.lens) {
-        const a = Math.min(1, (1.6 - l.t) * 1.5) * 0.88;
-        for (const [px, py, r, k] of l.d) {
-          const z = r * Math.max(w, h * 0.8) * 5.2 * Math.min(1, l.t * 16 + 0.35), im = this.spl[k * 5 | 0], q = 1 + l.t * 0.35;
-          x.globalAlpha = a;
-          x.drawImage(im, X + px * w - z / 2, Y + py * h - z * 0.44, z, z * 1.44 * q);
-        }
-      }
-      x.globalAlpha = 1;
-    }
     draw(x, A, m) {
       const now = performance.now(), real = Math.min(0.05, (now - (this.last || now)) / 1e3);
       this.last = now;
@@ -12810,7 +12948,6 @@ void main(){
       this.rays = Math.max(0, (this.rays || 0) - dt);
       const keep = (o) => (o.t += dt) < o.life;
       this.tags = this.tags.filter(keep);
-      this.lens = this.lens.filter((l2) => (l2.t += dt) < 1.6);
       if (this.name && (this.name.t += dt) > 1.3) this.name = null;
       if (this.talk && ((this.talk.t += dt) > this.talk.life || this.talk.a.out || this.talk.a.down > 0)) this.talk = null;
       const V4 = this.super < 0 && !this.over && this.verse?.now, l = V4 && !V4.end && V4.lines.at(-1);
@@ -12852,7 +12989,6 @@ void main(){
       x.translate(-this.zx * (z - 1), 0);
       this.world(x);
       x.restore();
-      this.drawLens(x, A.x, A.y, A.w, A.h);
       this.tape(x, A.x, A.y, A.w, A.h, dt);
       for (const a of this.a) if (a.comboT > 0 && a.combo > 1) {
         const n = a.combo + " HITS", gap = A.y + A.h - A.floor, s = (A.band ? Math.min(24, gap * 0.72) : clamp6(A.w * 0.085, 17, 62)) * (1 + (this.set.calm ? 0 : a.pop * (A.band ? 0.16 : 0.55))), al = Math.min(1, a.comboT * 3), Y = A.band ? A.floor + gap * 0.56 : A.clear + s * 0.35, R = a.i, X = R ? A.x + A.w - 8 : A.x + 8, c = A.band ? "#ffd23f" : HOT2[Math.min(4, 1 + (a.combo / 4 | 0))];
@@ -12980,7 +13116,6 @@ void main(){
       this.world(x);
       x.restore();
       x.save();
-      this.drawLens(x, 0, 0, w, h);
       this.tape(x, 0, h * (tall ? 0.06 : 0.07) * u, w, h * (1 - (tall ? 0.12 : 0.14) * u), this.tick || 0);
       if (this.white > 0 && !this.set.calm) {
         x.fillStyle = `rgba(255,255,255,${Math.min(1, this.white * 1.6)})`;
