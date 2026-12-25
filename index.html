@@ -68,7 +68,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 .score{display:flex;align-items:center;justify-content:center;gap:14px;min-height:92px}.score:has(.grade[hidden]){min-height:0}.grade{opacity:0;font:800 92px/.9 var(--head);-webkit-text-stroke:3px #14060c;transform:rotate(-8deg)}.grade.in{opacity:1;animation:stamp .24s cubic-bezier(.3,0,.8,.3)}@keyframes stamp{from{transform:rotate(-30deg) scale(4);opacity:0}}.gS{color:#ffd23f;text-shadow:0 0 34px #ffb000}.gA{color:var(--lime)}.gB{color:#7fd8ff}.gC{color:#ffa24f}.gD{color:#b4b9bd}#r-praise{font:700 24px/1.05 var(--head)}
 #r-rec,#r-text{margin:6px 0}#r-medals,#e-medals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}.medal{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 14px 8px 9px;border-radius:12px;background:#ffffff0d;color:#8d9a97}.medal>i{flex:none;width:34px;height:34px;border-radius:50%;background:#0008;box-shadow:inset 0 0 0 3px #ffffff26}.medal b{display:block;font:700 19px/1.1 var(--head)}.medal small{font-size:14px;line-height:1.25;display:block}.medal.got{background:linear-gradient(160deg,#4b3a0c,#241a05);color:#e9dcb5}.medal.got b{color:#ffd23f}.medal.got>i{background:radial-gradient(circle at 36% 28%,#fff6cf,#ffcf3a 34%,#a86a00 78%);box-shadow:0 0 16px #ffb00066,inset 0 0 0 3px #7d4a00}.medal.in{animation:up .3s cubic-bezier(.2,1.9,.4,1)}
 #t-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:12px}.bar{height:12px;border-radius:6px;background:#0009;margin:0 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a2f,#ffd23f)}
-#toast{position:fixed;z-index:2;pointer-events:none;max-width:260px}#toast .medal{box-shadow:0 0 0 2px #ffd23f,0 8px 24px #000b}#toast.in{animation:toast 2.6s both}@keyframes toast{0%{transform:scale(.4);opacity:0}7%{transform:scale(1.08);opacity:1}12%,88%{transform:none;opacity:1}to{opacity:0}}
+#toast{position:fixed;z-index:2;pointer-events:none;display:flex;justify-content:center}#toast[hidden]{display:none}#toast .pill{display:flex;align-items:center;gap:6px;max-width:100%;height:24px;padding:0 11px 0 4px;border-radius:12px;background:#120d02e6;box-shadow:0 0 0 1.5px #ffd23f,0 3px 12px #000a;color:#ffd23f}#toast .pill i{flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc22e 45%,#a86a00)}#toast .pill b{font:800 15px/1 var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#toast.in{animation:toast 2.2s both}@keyframes toast{0%{transform:scale(.4);opacity:0}7%{transform:scale(1.08);opacity:1}12%,88%{transform:none;opacity:1}to{opacity:0}}
 #l-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}#panel #l-list button{display:flex;gap:10px;align-items:center;text-align:left}#l-list i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0007;font:800 17px var(--head)}#l-list .done i{background:var(--lime);color:#112402}
 #c-dots{display:flex;gap:5px;margin:5px 0}#c-dots i{flex:1;max-width:26px;height:5px;border-radius:3px;background:#ffffff2e}#c-dots .done{background:var(--lime)}#c-dots .now{background:#fff}#coach.yes{animation:yes .5s}@keyframes yes{30%{transform:scale(1.05);box-shadow:0 0 0 4px var(--lime),0 0 50px var(--lime)}}
 #panel[data-s=ending] #s-ending{animation:none}#s-ending{max-width:760px;width:100%;margin:auto;position:relative}#e-stage{position:relative;height:min(46vh,400px);display:grid;place-items:end center}#confetti:before{content:"";position:absolute;left:50%;top:40%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(#ffd23f24 0 9deg,#0000 9deg 18deg);border-radius:50%;animation:turn 40s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}#e-hero,#e-pal{position:absolute;bottom:0;height:84%;width:50%;display:grid;place-items:end center}#e-hero{left:22%}#e-hero canvas{animation:bob .5s ease-in-out infinite alternate;transform-origin:50% 100%}.wL #e-pal{height:100%;left:auto;right:0}.wL #e-hero{left:4%}.wF #e-pal{display:none}.wF #e-hero{left:25%;height:98%}
@@ -131,6 +131,16 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 #panel[data-s=result]{background:linear-gradient(165deg,#36423f,#1a2123 42%,#101517)}
 #nf-text{-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
 @media(max-width:640px) and (min-height:481px) and (max-height:760px){#r-ask{display:none}#r-win{height:15vh}#r-lose{height:13vh}#r-rows>*{padding-block:3px!important;min-height:0!important}#panel[data-s=result]{padding:12px 14px}.score{min-height:56px}.grade{font-size:54px}#r-title{margin-bottom:0;font-size:32px}#r-verdict{margin:0 0 4px}#panel #r-foot .main{height:52px}#r-stage{gap:8px}}
+
+/* five fighters */
+#panel .card.C{background:linear-gradient(200deg,#5a5f6b,#14151a)}
+#panel #sel-cards:has(.C){grid-template-columns:repeat(5,minmax(0,1fr))}#foe-list:has(>:nth-child(5)):not(:has(>:nth-child(6))){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:640px){#panel #sel-cards:has(.C){grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#panel #sel-cards:has(.C) .card{padding:4px 1px 6px}#panel #sel-cards:has(.C) .card b{font-size:15px}#foe-list:has(>:nth-child(5)):not(:has(>:nth-child(6))){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* SCUM stands in the middle of the title screen, one step behind the others */
+#t-cast .f{left:-3vw}#t-cast .l{left:13vw}#t-cast .s{right:13vw}#t-cast .r{right:-3vw}#t-cast .c{left:36.5vw;bottom:11vh;height:38vh;z-index:-1}#t-cast{isolation:isolate}
+#title[data-m=menu] .f{left:-3vw}#title[data-m=menu] .l{left:9vw}#title[data-m=menu] .s{right:9vw}#title[data-m=menu] .r{right:-3vw}#title[data-m=menu] #t-cast .c{display:none}
+.up #t-cast .f{left:-7vw;bottom:44vh}.up #t-cast .r{right:-7vw;bottom:44vh}.up #t-cast .l{left:-3vw;bottom:15vh}.up #t-cast .s{right:-3vw;bottom:15vh}.up #t-cast .c{left:27vw;bottom:32vh;height:25vh;z-index:0}
+.up #title[data-m=menu] .f{left:-5vw}.up #title[data-m=menu] .l{left:14vw}.up #title[data-m=menu] .s{right:14vw}.up #title[data-m=menu] .r{right:-5vw}.up #title[data-m=menu] #t-cast .c{display:block;left:33vw;bottom:auto;height:17vh}
 </style></head><body>
 <div id="room" aria-hidden="true"><canvas id="bg"></canvas><i></i><i></i></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-label="Two crystal tanks, yours on the left"></canvas>
 <button id="pause" aria-label="Pause"><i></i><i></i></button>
@@ -156,7 +166,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <p>You never control the fighters. Your gems do: every burst throws a move, and it lands when your capsules reach the rival's tank. Cancel an attack and your fighter blocks it. Longer chains bring out the cock, the chainsaw, the boombox and the claw, every 10,000 points or a jackpot adds a special, and a full Freak Meter adds the monster move. Wounds follow your tank: they pile up as it fills and heal as you clear it.</p>
 <p><b>The rap battle.</b> Whoever has the mic hears their song. The mic goes to whoever is winning. If it is not you, one of your gems will soon carry a spinning record: burst it and you steal the mic for 15 seconds, even when you are losing. Burst it in a turn that chains 3 or more and it also skips to your other song and your attacks hit 25% harder while it spins. Then your rival gets a record to steal it back. You never get one while your own song is playing.</p>
 <p id="hits-how"><b>Chain or hits?</b> Your chain is how many bursts in a row you get from one drop, and it is what brings out the 6 hit tricks. The chain pop-up counts down to it. Close but not enough? A chain of 3 or more warms the trick up, and the next one only takes a 5 chain. Do it again and a 4 is enough. Once it comes out, it is back to 6. The big HITS number in the fight only counts punches landing.</p>
-<p id="seven-how"><b>7 hits and up.</b> Freakshow, Lilith and Razakel play their 6 hit trick first, then end the combo with their big scene: Let the Chainsaw Sing, Dancing in the Bloodsplatter or Stitch for Stitch.</p>
+<p id="seven-how"><b>7 hits and up.</b> Freakshow, Lilith, Razakel and SCUM play their 6 hit trick first, then end the combo with their big scene: Let the Chainsaw Sing, Dancing in the Bloodsplatter, Stitch for Stitch or Basement Hell.</p>
+<p id="film-how"><b>Take Two! (SCUM only).</b> His 6 hit move: chain 6 or more and his camera starts rolling on the rival for 12 seconds, that combo included. Every attack he sends is caught on tape. When the camera stops, the tape plays and it all goes out again at half strength, up to 12 capsules. Being filmed? Every burst you make ruins his newest take, so keep bursting until the tape is empty.</p>
 <p id="pin-how"><b>Pin Cushion! (Razakel only).</b> Her 6 hit move: chain 6 or more and the rival's tank becomes her voodoo doll for 12 seconds. The spots she just burst get pinned over there, and every new burst of hers pins the same spots again. A pinned gem hangs in the air and cannot join a Reactor, so holes open up under it. Way out: burst a pinned gem to pull the pin and throw it back for +2 attack. When time runs out, the pins drop and everything falls.</p>
 <p id="fruit-how"><b>Forbidden Fruit! (Lilith only).</b> Her 6 hit move: chain 6 or more and three poison apples grow in the rival's tank for 12 seconds. An apple joins any color it touches, so it is a tempting way to finish a big crystal. But if an apple goes off in a burst, that burst's attack hits the one who bit it. Way out: burst crystals right beside an apple, without it, to knock it loose. Left alone, apples rot and seal the crystals around them.</p>
 <p id="chop-how"><b>Chop Shop! (Freakshow only).</b> His 6 hit move: chain 6 or more and he saws the rival's tank down the middle. The two halves trade places and get stapled back together. For 12 seconds nothing joins across the cut, and a Reactor on the line falls apart. Every burst he makes rips out a staple for +2 attack. Hit by it? Burst crystals that touch the cut to pull the staples yourself. When all six are out, the tank is whole again.</p>
@@ -169,7 +180,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <fieldset><legend>Effects</legend><label><input type="radio" name="fx" id="fx-0" value="0"><span>Low</span></label><label><input type="radio" name="fx" id="fx-1" value="1"><span>Normal</span></label><label><input type="radio" name="fx" id="fx-2" value="2"><span>High</span></label></fieldset>
 <label class="opt"><input type="checkbox" id="o-calm"><span>Reduced motion and flashes</span></label><label class="opt"><input type="checkbox" id="o-shake"><span>Impact shake</span></label><label class="opt"><input type="checkbox" id="o-ghost"><span>Landing outline</span></label><label class="opt"><input type="checkbox" id="o-preview"><span>Reaction preview and Reactor spots</span></label><label class="opt"><input type="checkbox" id="o-words"><span>Callouts</span></label><label class="opt"><input type="checkbox" id="o-gore"><span>Blood and wounds</span></label><label class="opt"><input type="checkbox" id="o-marks"><span>Colour letters on crystals</span></label>
 <button data-do="lab">Gem physics lab</button><details><summary>Lab switches (next match)</summary><label class="opt"><input type="checkbox" id="f-roll"><span>Crystals roll into gaps</span></label><label class="opt"><input type="checkbox" id="f-fusion"><span>Reactor Fusion</span></label><label class="opt"><input type="checkbox" id="f-splash"><span>Toxic Splash</span></label><label class="opt"><input type="checkbox" id="f-residue"><span>Toxic Aftertaste</span></label><label class="opt"><input type="checkbox" id="f-reels"><span>Blood Reels</span></label><label class="opt"><input type="checkbox" id="f-contamination"><span>Sealed capsules</span></label></details></section>
-</main><p id="load">Filling the glass</p><script>window.FIGHT_PACKS={"F_angry":"F-poses","F_angry1":"F-wounds-1","F_angry2":"F-wounds-2","F_angry3":"F-wounds-3","F_beaten":"F-poses","F_beaten1":"F-wounds-1","F_beaten2":"F-wounds-2","F_beaten3":"F-wounds-3","F_boot":"F-poses","F_boot1":"F-wounds-1","F_boot2":"F-wounds-2","F_boot3":"F-wounds-3","F_calm2":"menu","F_calm21":"F-wounds-1","F_calm22":"F-wounds-2","F_calm23":"F-wounds-3","F_carve":"F-poses","F_carve1":"F-wounds-1","F_carve2":"F-wounds-2","F_carve3":"F-wounds-3","F_cord":"F-poses","F_cord1":"F-wounds-1","F_cord2":"F-wounds-2","F_cord3":"F-wounds-3","F_furious":"F-poses","F_furious1":"F-wounds-1","F_furious2":"F-wounds-2","F_furious3":"F-wounds-3","F_hit":"F-poses","F_hit1":"F-wounds-1","F_hit2":"F-wounds-2","F_hit3":"F-wounds-3","F_laugh":"menu","F_laugh1":"F-wounds-1","F_laugh2":"F-wounds-2","F_laugh3":"F-wounds-3","F_over":"F-poses","F_over1":"F-wounds-1","F_over2":"F-wounds-2","F_over3":"F-wounds-3","F_point":"F-poses","F_point1":"F-wounds-1","F_point2":"F-wounds-2","F_point3":"F-wounds-3","F_proud":"menu","F_proud1":"F-wounds-1","F_proud2":"F-wounds-2","F_proud3":"F-wounds-3","F_roar":"F-poses","F_roar1":"F-wounds-1","F_roar2":"F-wounds-2","F_roar3":"F-wounds-3","F_sad":"F-poses","F_sad1":"F-wounds-1","F_sad2":"F-wounds-2","F_sad3":"F-wounds-3","F_saw":"F-poses","F_saw1":"F-wounds-1","F_saw2":"F-wounds-2","F_saw3":"F-wounds-3","F_shove":"F-poses","F_shove1":"F-wounds-1","F_shove2":"F-wounds-2","F_shove3":"F-wounds-3","F_staple":"F-poses","F_staple1":"F-wounds-1","F_staple2":"F-wounds-2","F_staple3":"F-wounds-3","F_stressed":"F-poses","F_stressed1":"F-wounds-1","F_stressed2":"F-wounds-2","F_stressed3":"F-wounds-3","F_tired":"F-poses","F_tired1":"F-wounds-1","F_tired2":"F-wounds-2","F_tired3":"F-wounds-3","L_angry":"L-poses","L_angry1":"L-wounds-1","L_angry2":"L-wounds-2","L_angry3":"L-wounds-3","L_beaten":"L-poses","L_beaten1":"L-wounds-1","L_beaten2":"L-wounds-2","L_beaten3":"L-wounds-3","L_block":"L-poses","L_block1":"L-wounds-1","L_block2":"L-wounds-2","L_block3":"L-wounds-3","L_calm":"menu","L_calm1":"L-wounds-1","L_calm2":"L-wounds-2","L_calm3":"L-wounds-3","L_flat":"L-poses","L_flat1":"L-wounds-1","L_flat2":"L-wounds-2","L_flat3":"L-wounds-3","L_furious":"L-poses","L_furious1":"L-wounds-1","L_furious2":"L-wounds-2","L_furious3":"L-wounds-3","L_heavy":"L-poses","L_heavy1":"L-wounds-1","L_heavy2":"L-wounds-2","L_heavy3":"L-wounds-3","L_jab":"L-poses","L_jab1":"L-wounds-1","L_jab2":"L-wounds-2","L_jab3":"L-wounds-3","L_kick":"L-poses","L_kick1":"L-wounds-1","L_kick2":"L-wounds-2","L_kick3":"L-wounds-3","L_kneel":"L-poses","L_kneel1":"L-wounds-1","L_kneel2":"L-wounds-2","L_kneel3":"L-wounds-3","L_laugh":"menu","L_laugh1":"L-wounds-1","L_laugh2":"L-wounds-2","L_laugh3":"L-wounds-3","L_launch":"L-poses","L_launch1":"L-wounds-1","L_launch2":"L-wounds-2","L_launch3":"L-wounds-3","L_power":"L-poses","L_power1":"L-wounds-1","L_power2":"L-wounds-2","L_power3":"L-wounds-3","L_round":"L-poses","L_round1":"L-wounds-1","L_round2":"L-wounds-2","L_round3":"L-wounds-3","L_sad":"L-poses","L_sad1":"L-wounds-1","L_sad2":"L-wounds-2","L_sad3":"L-wounds-3","L_stressed":"L-poses","L_stressed1":"L-wounds-1","L_stressed2":"L-wounds-2","L_stressed3":"L-wounds-3","L_swing":"L-poses","L_swing1":"L-wounds-1","L_swing2":"L-wounds-2","L_swing3":"L-poses","L_swing31":"L-wounds-1","L_swing32":"L-wounds-2","L_swing33":"L-wounds-3","L_tired":"L-poses","L_tired1":"L-wounds-1","L_tired2":"L-wounds-2","L_tired3":"L-wounds-3","L_upper":"L-poses","L_upper1":"L-wounds-1","L_upper2":"L-wounds-2","L_upper3":"L-wounds-3","L_wind":"L-poses","L_wind1":"L-wounds-1","L_wind2":"L-wounds-2","L_wind3":"L-wounds-3","L_windup":"L-poses","L_windup1":"L-wounds-1","L_windup2":"L-wounds-2","L_windup3":"L-wounds-3","M_down":"effects","M_side":"effects","M_up":"effects","R_air":"R-poses","R_air1":"R-wounds-1","R_air2":"R-wounds-2","R_air3":"R-wounds-3","R_angry":"R-poses","R_angry1":"R-wounds-1","R_angry2":"R-wounds-2","R_angry3":"R-wounds-3","R_beaten":"R-poses","R_beaten1":"R-wounds-1","R_beaten2":"R-wounds-2","R_beaten3":"R-wounds-3","R_block":"R-poses","R_block1":"R-wounds-1","R_block2":"R-wounds-2","R_block3":"R-wounds-3","R_calm":"menu","R_calm1":"R-wounds-1","R_calm2":"R-wounds-2","R_calm3":"R-wounds-3","R_claw":"R-poses","R_claw1":"R-wounds-1","R_claw2":"R-wounds-2","R_claw3":"R-wounds-3","R_flat":"R-poses","R_flat1":"R-wounds-1","R_flat2":"R-wounds-2","R_flat3":"R-wounds-3","R_fling":"R-poses","R_fling1":"R-wounds-1","R_fling2":"R-wounds-2","R_fling3":"R-wounds-3","R_frenzy":"R-poses","R_frenzy1":"R-wounds-1","R_frenzy2":"R-wounds-2","R_frenzy3":"R-wounds-3","R_furious":"R-poses","R_furious1":"R-wounds-1","R_furious2":"R-wounds-2","R_furious3":"R-wounds-3","R_heavy":"R-poses","R_heavy1":"R-wounds-1","R_heavy2":"R-wounds-2","R_heavy3":"R-wounds-3","R_hit":"R-poses","R_hit1":"R-wounds-1","R_hit2":"R-wounds-2","R_hit3":"R-wounds-3","R_jab":"R-poses","R_jab1":"R-wounds-1","R_jab2":"R-wounds-2","R_jab3":"R-wounds-3","R_kick":"R-poses","R_kick1":"R-wounds-1","R_kick2":"R-wounds-2","R_kick3":"R-wounds-3","R_laugh":"menu","R_laugh1":"R-wounds-1","R_laugh2":"R-wounds-2","R_laugh3":"R-wounds-3","R_low":"R-poses","R_low1":"R-wounds-1","R_low2":"R-wounds-2","R_low3":"R-wounds-3","R_needles":"R-poses","R_needles1":"R-wounds-1","R_needles2":"R-wounds-2","R_needles3":"R-wounds-3","R_peace":"R-poses","R_peace1":"R-wounds-1","R_peace2":"R-wounds-2","R_peace3":"R-wounds-3","R_raise":"R-poses","R_raise1":"R-wounds-1","R_raise2":"R-wounds-2","R_raise3":"R-wounds-3","R_round":"R-poses","R_round1":"R-wounds-1","R_round2":"R-wounds-2","R_round3":"R-wounds-3","R_sad":"R-poses","R_sad1":"R-wounds-1","R_sad2":"R-wounds-2","R_sad3":"R-wounds-3","R_slam":"R-poses","R_slam1":"R-wounds-1","R_slam2":"R-wounds-2","R_slam3":"R-wounds-3","R_stab":"R-poses","R_stab1":"R-wounds-1","R_stab2":"R-wounds-2","R_stab3":"R-wounds-3","R_stressed":"R-poses","R_stressed1":"R-wounds-1","R_stressed2":"R-wounds-2","R_stressed3":"R-wounds-3","R_teeth":"R-poses","R_teeth1":"R-wounds-1","R_teeth2":"R-wounds-2","R_teeth3":"R-wounds-3","R_throw":"R-poses","R_throw1":"R-wounds-1","R_throw2":"R-wounds-2","R_throw3":"R-wounds-3","R_tired":"R-poses","R_tired1":"R-wounds-1","R_tired2":"R-wounds-2","R_tired3":"R-wounds-3","R_trophy":"R-poses","R_trophy1":"R-wounds-1","R_trophy2":"R-wounds-2","R_trophy3":"R-wounds-3","R_twist":"R-poses","R_twist1":"R-wounds-1","R_twist2":"R-wounds-2","R_twist3":"R-wounds-3","R_wind":"R-poses","R_wind1":"R-wounds-1","R_wind2":"R-wounds-2","R_wind3":"R-wounds-3","S_air":"S-poses","S_air1":"S-wounds-1","S_air2":"S-wounds-2","S_air3":"S-wounds-3","S_angry":"S-poses","S_angry1":"S-wounds-1","S_angry2":"S-wounds-2","S_angry3":"S-wounds-3","S_beaten":"S-poses","S_beaten1":"S-wounds-1","S_beaten2":"S-wounds-2","S_beaten3":"S-wounds-3","S_bite":"S-poses","S_bite1":"S-wounds-1","S_bite2":"S-wounds-2","S_bite3":"S-wounds-3","S_block":"S-poses","S_block1":"S-wounds-1","S_block2":"S-wounds-2","S_block3":"S-wounds-3","S_boom":"menu","S_boom1":"S-wounds-1","S_boom2":"S-wounds-2","S_boom3":"S-wounds-3","S_cackle":"S-poses","S_cackle1":"S-wounds-1","S_cackle2":"S-wounds-2","S_cackle3":"S-wounds-3","S_calm":"menu","S_calm1":"S-wounds-1","S_calm2":"S-wounds-2","S_calm3":"S-wounds-3","S_cross":"S-poses","S_cross1":"S-wounds-1","S_cross2":"S-wounds-2","S_cross3":"S-wounds-3","S_crush":"S-poses","S_crush1":"S-wounds-1","S_crush2":"S-wounds-2","S_crush3":"S-wounds-3","S_dance":"S-poses","S_dance1":"S-wounds-1","S_dance2":"S-wounds-2","S_dance3":"S-wounds-3","S_fire":"S-poses","S_fire1":"S-wounds-1","S_fire2":"S-wounds-2","S_fire3":"S-wounds-3","S_flat":"S-poses","S_flat1":"S-wounds-1","S_flat2":"S-wounds-2","S_flat3":"S-wounds-3","S_furious":"S-poses","S_furious1":"S-wounds-1","S_furious2":"S-wounds-2","S_furious3":"S-wounds-3","S_heavy":"S-poses","S_heavy1":"S-wounds-1","S_heavy2":"S-wounds-2","S_heavy3":"S-wounds-3","S_hit":"S-poses","S_hit1":"S-wounds-1","S_hit2":"S-wounds-2","S_hit3":"S-wounds-3","S_jab":"S-poses","S_jab1":"S-wounds-1","S_jab2":"S-wounds-2","S_jab3":"S-wounds-3","S_kick":"S-poses","S_kick1":"S-wounds-1","S_kick2":"S-wounds-2","S_kick3":"S-wounds-3","S_laugh":"menu","S_laugh1":"S-wounds-1","S_laugh2":"S-wounds-2","S_laugh3":"S-wounds-3","S_mic":"S-poses","S_mic1":"S-wounds-1","S_mic2":"S-wounds-2","S_mic3":"S-wounds-3","S_offer":"S-poses","S_offer1":"S-wounds-1","S_offer2":"S-wounds-2","S_offer3":"S-wounds-3","S_palm":"S-poses","S_palm1":"S-wounds-1","S_palm2":"S-wounds-2","S_palm3":"S-wounds-3","S_round":"S-poses","S_round1":"S-wounds-1","S_round2":"S-wounds-2","S_round3":"S-wounds-3","S_sad":"S-poses","S_sad1":"S-wounds-1","S_sad2":"S-wounds-2","S_sad3":"S-wounds-3","S_stressed":"S-poses","S_stressed1":"S-wounds-1","S_stressed2":"S-wounds-2","S_stressed3":"S-wounds-3","S_thrust":"S-poses","S_thrust1":"S-wounds-1","S_thrust2":"S-wounds-2","S_thrust3":"S-wounds-3","S_tired":"S-poses","S_tired1":"S-wounds-1","S_tired2":"S-wounds-2","S_tired3":"S-wounds-3","S_wind":"S-poses","S_wind1":"S-wounds-1","S_wind2":"S-wounds-2","S_wind3":"S-wounds-3","S_windup":"S-poses","S_windup1":"S-wounds-1","S_windup2":"S-wounds-2","S_windup3":"S-wounds-3","X_Rbot":"effects","X_Rtop":"effects","X_Sbot":"effects","X_Stop":"effects","X_apple":"effects","X_ball":"effects","X_banner":"effects","X_beam":"effects","X_bent":"effects","X_blast":"effects","X_boom1":"effects","X_boom2":"effects","X_bullet":"effects","X_chopshop":"effects","X_chupa1":"effects","X_chupa2":"effects","X_chupa3":"effects","X_chupa4":"effects","X_chupa5":"effects","X_chupa6":"effects","X_chupa7":"effects","X_chupasay":"effects","X_cloud":"effects","X_doll":"effects","X_dolldead":"effects","X_fire1":"effects","X_fire2":"effects","X_fire3":"effects","X_fixher":"effects","X_flash":"effects","X_gash":"effects","X_gore":"effects","X_goth1":"effects","X_goth2":"effects","X_goth3":"effects","X_grip":"effects","X_gun":"effects","X_head":"effects","X_jeep1":"effects","X_jeep2":"effects","X_jeep3":"effects","X_juice":"effects","X_lava1":"effects","X_lava2":"effects","X_lava3":"effects","X_open":"effects","X_pin":"effects","X_pinbent":"effects","X_pincushion":"effects","X_pinflare":"effects","X_pinhole":"effects","X_pinstuck":"effects","X_pit":"effects","X_portal":"effects","X_puff":"effects","X_rot":"effects","X_skull":"effects","X_spit":"effects","X_splash":"effects","X_staple":"effects","X_thorn":"effects","X_veins":"effects","Z_jungle":"stage","r_crow":"effects","r_peck":"effects","r_run":"effects"}</script><script>(() => {
+</main><p id="load">Filling the glass</p><script>window.FIGHT_PACKS={"C_air":"C-poses","C_air1":"C-wounds-1","C_air2":"C-wounds-2","C_air3":"C-wounds-3","C_angry":"C-poses","C_angry1":"C-wounds-1","C_angry2":"C-wounds-2","C_angry3":"C-wounds-3","C_beaten":"C-poses","C_beaten1":"C-wounds-1","C_beaten2":"C-wounds-2","C_beaten3":"C-wounds-3","C_block":"C-poses","C_block1":"C-wounds-1","C_block2":"C-wounds-2","C_block3":"C-wounds-3","C_bottle":"C-poses","C_bottle1":"C-wounds-1","C_bottle2":"C-wounds-2","C_bottle3":"C-wounds-3","C_calm":"menu","C_calm1":"C-wounds-1","C_calm2":"C-wounds-2","C_calm3":"C-wounds-3","C_chamber":"C-poses","C_chamber1":"C-wounds-1","C_chamber2":"C-wounds-2","C_chamber3":"C-wounds-3","C_clap":"C-poses","C_clap1":"C-wounds-1","C_clap2":"C-wounds-2","C_clap3":"C-wounds-3","C_film":"C-poses","C_film1":"C-wounds-1","C_film2":"C-wounds-2","C_film3":"C-wounds-3","C_flat":"C-poses","C_flat1":"C-wounds-1","C_flat2":"C-wounds-2","C_flat3":"C-wounds-3","C_furious":"C-poses","C_furious1":"C-wounds-1","C_furious2":"C-wounds-2","C_furious3":"C-wounds-3","C_heavy":"C-poses","C_heavy1":"C-wounds-1","C_heavy2":"C-wounds-2","C_heavy3":"C-wounds-3","C_hit":"C-poses","C_hit1":"C-wounds-1","C_hit2":"C-wounds-2","C_hit3":"C-wounds-3","C_jab":"C-poses","C_jab1":"C-wounds-1","C_jab2":"C-wounds-2","C_jab3":"C-wounds-3","C_khigh":"C-poses","C_khigh1":"C-wounds-1","C_khigh2":"C-wounds-2","C_khigh3":"C-wounds-3","C_kick":"C-poses","C_kick1":"C-wounds-1","C_kick2":"C-wounds-2","C_kick3":"C-wounds-3","C_klow":"C-poses","C_klow1":"C-wounds-1","C_klow2":"C-wounds-2","C_klow3":"C-wounds-3","C_kneel":"C-poses","C_kneel1":"C-wounds-1","C_kneel2":"C-wounds-2","C_kneel3":"C-wounds-3","C_kslash":"C-poses","C_kslash1":"C-wounds-1","C_kslash2":"C-wounds-2","C_kslash3":"C-wounds-3","C_kstab":"C-poses","C_kstab1":"C-wounds-1","C_kstab2":"C-wounds-2","C_kstab3":"C-wounds-3","C_kup":"C-poses","C_kup1":"C-wounds-1","C_kup2":"C-wounds-2","C_kup3":"C-wounds-3","C_laugh":"menu","C_laugh1":"C-wounds-1","C_laugh2":"C-wounds-2","C_laugh3":"C-wounds-3","C_round":"C-poses","C_round1":"C-wounds-1","C_round2":"C-wounds-2","C_round3":"C-wounds-3","C_sad":"C-poses","C_sad1":"C-wounds-1","C_sad2":"C-wounds-2","C_sad3":"C-wounds-3","C_slate":"C-poses","C_slate1":"C-wounds-1","C_slate2":"C-wounds-2","C_slate3":"C-wounds-3","C_stressed":"C-poses","C_stressed1":"C-wounds-1","C_stressed2":"C-wounds-2","C_stressed3":"C-wounds-3","C_tired":"C-poses","C_tired1":"C-wounds-1","C_tired2":"C-wounds-2","C_tired3":"C-wounds-3","C_upper":"C-poses","C_upper1":"C-wounds-1","C_upper2":"C-wounds-2","C_upper3":"C-wounds-3","C_windup":"C-poses","C_windup1":"C-wounds-1","C_windup2":"C-wounds-2","C_windup3":"C-wounds-3","F_angry":"F-poses","F_angry1":"F-wounds-1","F_angry2":"F-wounds-2","F_angry3":"F-wounds-3","F_beaten":"F-poses","F_beaten1":"F-wounds-1","F_beaten2":"F-wounds-2","F_beaten3":"F-wounds-3","F_boot":"F-poses","F_boot1":"F-wounds-1","F_boot2":"F-wounds-2","F_boot3":"F-wounds-3","F_calm2":"menu","F_calm21":"F-wounds-1","F_calm22":"F-wounds-2","F_calm23":"F-wounds-3","F_carve":"F-poses","F_carve1":"F-wounds-1","F_carve2":"F-wounds-2","F_carve3":"F-wounds-3","F_cord":"F-poses","F_cord1":"F-wounds-1","F_cord2":"F-wounds-2","F_cord3":"F-wounds-3","F_furious":"F-poses","F_furious1":"F-wounds-1","F_furious2":"F-wounds-2","F_furious3":"F-wounds-3","F_hit":"F-poses","F_hit1":"F-wounds-1","F_hit2":"F-wounds-2","F_hit3":"F-wounds-3","F_laugh":"menu","F_laugh1":"F-wounds-1","F_laugh2":"F-wounds-2","F_laugh3":"F-wounds-3","F_over":"F-poses","F_over1":"F-wounds-1","F_over2":"F-wounds-2","F_over3":"F-wounds-3","F_point":"F-poses","F_point1":"F-wounds-1","F_point2":"F-wounds-2","F_point3":"F-wounds-3","F_proud":"menu","F_proud1":"F-wounds-1","F_proud2":"F-wounds-2","F_proud3":"F-wounds-3","F_roar":"F-poses","F_roar1":"F-wounds-1","F_roar2":"F-wounds-2","F_roar3":"F-wounds-3","F_sad":"F-poses","F_sad1":"F-wounds-1","F_sad2":"F-wounds-2","F_sad3":"F-wounds-3","F_saw":"F-poses","F_saw1":"F-wounds-1","F_saw2":"F-wounds-2","F_saw3":"F-wounds-3","F_shove":"F-poses","F_shove1":"F-wounds-1","F_shove2":"F-wounds-2","F_shove3":"F-wounds-3","F_staple":"F-poses","F_staple1":"F-wounds-1","F_staple2":"F-wounds-2","F_staple3":"F-wounds-3","F_stressed":"F-poses","F_stressed1":"F-wounds-1","F_stressed2":"F-wounds-2","F_stressed3":"F-wounds-3","F_tired":"F-poses","F_tired1":"F-wounds-1","F_tired2":"F-wounds-2","F_tired3":"F-wounds-3","L_angry":"L-poses","L_angry1":"L-wounds-1","L_angry2":"L-wounds-2","L_angry3":"L-wounds-3","L_beaten":"L-poses","L_beaten1":"L-wounds-1","L_beaten2":"L-wounds-2","L_beaten3":"L-wounds-3","L_block":"L-poses","L_block1":"L-wounds-1","L_block2":"L-wounds-2","L_block3":"L-wounds-3","L_calm":"menu","L_calm1":"L-wounds-1","L_calm2":"L-wounds-2","L_calm3":"L-wounds-3","L_flat":"L-poses","L_flat1":"L-wounds-1","L_flat2":"L-wounds-2","L_flat3":"L-wounds-3","L_furious":"L-poses","L_furious1":"L-wounds-1","L_furious2":"L-wounds-2","L_furious3":"L-wounds-3","L_heavy":"L-poses","L_heavy1":"L-wounds-1","L_heavy2":"L-wounds-2","L_heavy3":"L-wounds-3","L_jab":"L-poses","L_jab1":"L-wounds-1","L_jab2":"L-wounds-2","L_jab3":"L-wounds-3","L_kick":"L-poses","L_kick1":"L-wounds-1","L_kick2":"L-wounds-2","L_kick3":"L-wounds-3","L_kneel":"L-poses","L_kneel1":"L-wounds-1","L_kneel2":"L-wounds-2","L_kneel3":"L-wounds-3","L_laugh":"menu","L_laugh1":"L-wounds-1","L_laugh2":"L-wounds-2","L_laugh3":"L-wounds-3","L_launch":"L-poses","L_launch1":"L-wounds-1","L_launch2":"L-wounds-2","L_launch3":"L-wounds-3","L_power":"L-poses","L_power1":"L-wounds-1","L_power2":"L-wounds-2","L_power3":"L-wounds-3","L_round":"L-poses","L_round1":"L-wounds-1","L_round2":"L-wounds-2","L_round3":"L-wounds-3","L_sad":"L-poses","L_sad1":"L-wounds-1","L_sad2":"L-wounds-2","L_sad3":"L-wounds-3","L_stressed":"L-poses","L_stressed1":"L-wounds-1","L_stressed2":"L-wounds-2","L_stressed3":"L-wounds-3","L_swing":"L-poses","L_swing1":"L-wounds-1","L_swing2":"L-wounds-2","L_swing3":"L-poses","L_swing31":"L-wounds-1","L_swing32":"L-wounds-2","L_swing33":"L-wounds-3","L_tired":"L-poses","L_tired1":"L-wounds-1","L_tired2":"L-wounds-2","L_tired3":"L-wounds-3","L_upper":"L-poses","L_upper1":"L-wounds-1","L_upper2":"L-wounds-2","L_upper3":"L-wounds-3","L_wind":"L-poses","L_wind1":"L-wounds-1","L_wind2":"L-wounds-2","L_wind3":"L-wounds-3","L_windup":"L-poses","L_windup1":"L-wounds-1","L_windup2":"L-wounds-2","L_windup3":"L-wounds-3","M_down":"effects","M_side":"effects","M_up":"effects","R_air":"R-poses","R_air1":"R-wounds-1","R_air2":"R-wounds-2","R_air3":"R-wounds-3","R_angry":"R-poses","R_angry1":"R-wounds-1","R_angry2":"R-wounds-2","R_angry3":"R-wounds-3","R_beaten":"R-poses","R_beaten1":"R-wounds-1","R_beaten2":"R-wounds-2","R_beaten3":"R-wounds-3","R_block":"R-poses","R_block1":"R-wounds-1","R_block2":"R-wounds-2","R_block3":"R-wounds-3","R_calm":"menu","R_calm1":"R-wounds-1","R_calm2":"R-wounds-2","R_calm3":"R-wounds-3","R_claw":"R-poses","R_claw1":"R-wounds-1","R_claw2":"R-wounds-2","R_claw3":"R-wounds-3","R_flat":"R-poses","R_flat1":"R-wounds-1","R_flat2":"R-wounds-2","R_flat3":"R-wounds-3","R_fling":"R-poses","R_fling1":"R-wounds-1","R_fling2":"R-wounds-2","R_fling3":"R-wounds-3","R_frenzy":"R-poses","R_frenzy1":"R-wounds-1","R_frenzy2":"R-wounds-2","R_frenzy3":"R-wounds-3","R_furious":"R-poses","R_furious1":"R-wounds-1","R_furious2":"R-wounds-2","R_furious3":"R-wounds-3","R_heavy":"R-poses","R_heavy1":"R-wounds-1","R_heavy2":"R-wounds-2","R_heavy3":"R-wounds-3","R_hit":"R-poses","R_hit1":"R-wounds-1","R_hit2":"R-wounds-2","R_hit3":"R-wounds-3","R_jab":"R-poses","R_jab1":"R-wounds-1","R_jab2":"R-wounds-2","R_jab3":"R-wounds-3","R_kick":"R-poses","R_kick1":"R-wounds-1","R_kick2":"R-wounds-2","R_kick3":"R-wounds-3","R_laugh":"menu","R_laugh1":"R-wounds-1","R_laugh2":"R-wounds-2","R_laugh3":"R-wounds-3","R_low":"R-poses","R_low1":"R-wounds-1","R_low2":"R-wounds-2","R_low3":"R-wounds-3","R_needles":"R-poses","R_needles1":"R-wounds-1","R_needles2":"R-wounds-2","R_needles3":"R-wounds-3","R_peace":"R-poses","R_peace1":"R-wounds-1","R_peace2":"R-wounds-2","R_peace3":"R-wounds-3","R_raise":"R-poses","R_raise1":"R-wounds-1","R_raise2":"R-wounds-2","R_raise3":"R-wounds-3","R_round":"R-poses","R_round1":"R-wounds-1","R_round2":"R-wounds-2","R_round3":"R-wounds-3","R_sad":"R-poses","R_sad1":"R-wounds-1","R_sad2":"R-wounds-2","R_sad3":"R-wounds-3","R_slam":"R-poses","R_slam1":"R-wounds-1","R_slam2":"R-wounds-2","R_slam3":"R-wounds-3","R_stab":"R-poses","R_stab1":"R-wounds-1","R_stab2":"R-wounds-2","R_stab3":"R-wounds-3","R_stressed":"R-poses","R_stressed1":"R-wounds-1","R_stressed2":"R-wounds-2","R_stressed3":"R-wounds-3","R_teeth":"R-poses","R_teeth1":"R-wounds-1","R_teeth2":"R-wounds-2","R_teeth3":"R-wounds-3","R_throw":"R-poses","R_throw1":"R-wounds-1","R_throw2":"R-wounds-2","R_throw3":"R-wounds-3","R_tired":"R-poses","R_tired1":"R-wounds-1","R_tired2":"R-wounds-2","R_tired3":"R-wounds-3","R_trophy":"R-poses","R_trophy1":"R-wounds-1","R_trophy2":"R-wounds-2","R_trophy3":"R-wounds-3","R_twist":"R-poses","R_twist1":"R-wounds-1","R_twist2":"R-wounds-2","R_twist3":"R-wounds-3","R_wind":"R-poses","R_wind1":"R-wounds-1","R_wind2":"R-wounds-2","R_wind3":"R-wounds-3","S_air":"S-poses","S_air1":"S-wounds-1","S_air2":"S-wounds-2","S_air3":"S-wounds-3","S_angry":"S-poses","S_angry1":"S-wounds-1","S_angry2":"S-wounds-2","S_angry3":"S-wounds-3","S_beaten":"S-poses","S_beaten1":"S-wounds-1","S_beaten2":"S-wounds-2","S_beaten3":"S-wounds-3","S_bite":"S-poses","S_bite1":"S-wounds-1","S_bite2":"S-wounds-2","S_bite3":"S-wounds-3","S_block":"S-poses","S_block1":"S-wounds-1","S_block2":"S-wounds-2","S_block3":"S-wounds-3","S_boom":"menu","S_boom1":"S-wounds-1","S_boom2":"S-wounds-2","S_boom3":"S-wounds-3","S_cackle":"S-poses","S_cackle1":"S-wounds-1","S_cackle2":"S-wounds-2","S_cackle3":"S-wounds-3","S_calm":"menu","S_calm1":"S-wounds-1","S_calm2":"S-wounds-2","S_calm3":"S-wounds-3","S_cross":"S-poses","S_cross1":"S-wounds-1","S_cross2":"S-wounds-2","S_cross3":"S-wounds-3","S_crush":"S-poses","S_crush1":"S-wounds-1","S_crush2":"S-wounds-2","S_crush3":"S-wounds-3","S_dance":"S-poses","S_dance1":"S-wounds-1","S_dance2":"S-wounds-2","S_dance3":"S-wounds-3","S_fire":"S-poses","S_fire1":"S-wounds-1","S_fire2":"S-wounds-2","S_fire3":"S-wounds-3","S_flat":"S-poses","S_flat1":"S-wounds-1","S_flat2":"S-wounds-2","S_flat3":"S-wounds-3","S_furious":"S-poses","S_furious1":"S-wounds-1","S_furious2":"S-wounds-2","S_furious3":"S-wounds-3","S_heavy":"S-poses","S_heavy1":"S-wounds-1","S_heavy2":"S-wounds-2","S_heavy3":"S-wounds-3","S_hit":"S-poses","S_hit1":"S-wounds-1","S_hit2":"S-wounds-2","S_hit3":"S-wounds-3","S_jab":"S-poses","S_jab1":"S-wounds-1","S_jab2":"S-wounds-2","S_jab3":"S-wounds-3","S_kick":"S-poses","S_kick1":"S-wounds-1","S_kick2":"S-wounds-2","S_kick3":"S-wounds-3","S_laugh":"menu","S_laugh1":"S-wounds-1","S_laugh2":"S-wounds-2","S_laugh3":"S-wounds-3","S_mic":"S-poses","S_mic1":"S-wounds-1","S_mic2":"S-wounds-2","S_mic3":"S-wounds-3","S_offer":"S-poses","S_offer1":"S-wounds-1","S_offer2":"S-wounds-2","S_offer3":"S-wounds-3","S_palm":"S-poses","S_palm1":"S-wounds-1","S_palm2":"S-wounds-2","S_palm3":"S-wounds-3","S_round":"S-poses","S_round1":"S-wounds-1","S_round2":"S-wounds-2","S_round3":"S-wounds-3","S_sad":"S-poses","S_sad1":"S-wounds-1","S_sad2":"S-wounds-2","S_sad3":"S-wounds-3","S_stressed":"S-poses","S_stressed1":"S-wounds-1","S_stressed2":"S-wounds-2","S_stressed3":"S-wounds-3","S_thrust":"S-poses","S_thrust1":"S-wounds-1","S_thrust2":"S-wounds-2","S_thrust3":"S-wounds-3","S_tired":"S-poses","S_tired1":"S-wounds-1","S_tired2":"S-wounds-2","S_tired3":"S-wounds-3","S_wind":"S-poses","S_wind1":"S-wounds-1","S_wind2":"S-wounds-2","S_wind3":"S-wounds-3","S_windup":"S-poses","S_windup1":"S-wounds-1","S_windup2":"S-wounds-2","S_windup3":"S-wounds-3","X_Rbot":"effects","X_Rtop":"effects","X_Sbot":"effects","X_Stop":"effects","X_apple":"effects","X_ball":"effects","X_banner":"effects","X_beam":"effects","X_bent":"effects","X_blade":"effects","X_blast":"effects","X_boom1":"effects","X_boom2":"effects","X_bottle":"effects","X_bulb":"effects","X_bullet":"effects","X_camcorder":"effects","X_chopshop":"effects","X_chupa1":"effects","X_chupa2":"effects","X_chupa3":"effects","X_chupa4":"effects","X_chupa5":"effects","X_chupa6":"effects","X_chupa7":"effects","X_chupasay":"effects","X_cloud":"effects","X_doll":"effects","X_dolldead":"effects","X_fire1":"effects","X_fire2":"effects","X_fire3":"effects","X_fixher":"effects","X_flash":"effects","X_gash":"effects","X_gore":"effects","X_goth1":"effects","X_goth2":"effects","X_goth3":"effects","X_grip":"effects","X_gun":"effects","X_head":"effects","X_hole":"effects","X_jeep1":"effects","X_jeep2":"effects","X_jeep3":"effects","X_juice":"effects","X_kaboom1":"effects","X_kaboom2":"effects","X_lava1":"effects","X_lava2":"effects","X_lava3":"effects","X_open":"effects","X_pin":"effects","X_pinbent":"effects","X_pincushion":"effects","X_pinflare":"effects","X_pinhole":"effects","X_pinstuck":"effects","X_pit":"effects","X_portal":"effects","X_puff":"effects","X_rot":"effects","X_skull":"effects","X_spit":"effects","X_splash":"effects","X_staple":"effects","X_thorn":"effects","X_tiedF":"effects","X_tiedFb":"effects","X_tiedFc":"effects","X_tiedFh":"effects","X_tiedL":"effects","X_tiedLb":"effects","X_tiedLc":"effects","X_tiedLh":"effects","X_tiedR":"effects","X_tiedRb":"effects","X_tiedRc":"effects","X_tiedRh":"effects","X_tiedS":"effects","X_tiedSb":"effects","X_tiedSc":"effects","X_tiedSh":"effects","X_tripod":"effects","X_veins":"effects","Z_basement":"stage","Z_jungle":"stage","Z_roxy":"stage","r_crow":"effects","r_peck":"effects","r_run":"effects"}</script><script>(() => {
   // src/physics.js
   var STEP = 1 / 240;
   var VMAX = 45;
@@ -578,6 +589,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // Pin Cushion, only for Razakel: a 6 hit combo turns the rival's tank into her doll for `ticks`. The cells she burst are pinned in it (at least `least`), then every burst of hers
     // pins the same cells over there, `most` at a time and never in the top `clear` rows. A pinned gem hangs where it is and cannot fuse. Bursting one pulls the pin and throws it back: +`pay` attack.
     pins: { size: 6, ticks: 720, least: 4, most: 12, clear: 4, pay: 2 },
+    // Take Two!, only for SCUM: a 6 hit combo starts his camera for `ticks`, that combo included. Every attack he sends is a take, worth `half` of it, `most` in all.
+    // Every burst of the rival cuts the newest take. When the camera stops, whatever is left on the tape goes out again with his next turn.
+    film: { size: 6, ticks: 720, half: 0.5, most: 12 },
     late: { after: 45, per: 35 },
     // rounds stay short: attacks grow by 100% every 35 s after the first 45
     melt: { after: 150, every: 6, grow: 30 },
@@ -625,7 +639,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   };
 
   // src/title.js
-  var CAST = [["F_proud", "f", 0], ["L_laugh", "l", 0], ["S_boom", "s", -1], ["R_laugh", "r", -1]];
+  var CAST = [["F_proud", "f", 0], ["L_laugh", "l", 0], ["S_boom", "s", -1], ["R_laugh", "r", -1], ["C_furious", "c", 0]];
   var Title = class {
     constructor(fight2, set2, sfx2) {
       Object.assign(this, { fight: fight2, set: set2, sfx: sfx2, on: false, key: "" });
@@ -849,9 +863,55 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       superLen: 2.95,
       grand: ["Stitch for Stitch", "voodoo", 2.75],
       six: "Pin Cushion!"
+    },
+    // ---- Team LSP ---- (his 6 chain, Take Two!, is not built yet: a kick stands in)
+    C: {
+      name: "SCUM",
+      team: "Team LSP",
+      nat: 1,
+      color: "#a9c6e0",
+      ink: "#5f9fd6",
+      idle: "C_calm",
+      guard: "C_block",
+      hurt: "C_hit",
+      air: "C_air",
+      flat: "C_flat",
+      saw: "C_stressed",
+      clash: "C_heavy",
+      voice: "laugh",
+      voiceRate: 0.72,
+      charge: "C_windup",
+      ko: ["C_windup", "C_heavy", "C_round"],
+      glare: "C_furious",
+      finish: "finalCut",
+      mark: 150,
+      wide: 0.8,
+      finishLen: 7.4,
+      wonAt: 5.6,
+      taunt: "Roll camera. This is my plaza.",
+      wind: ["C_block", "C_windup", "C_chamber", "C_windup", "C_windup", "C_chamber", "C_windup"],
+      quick: [{ pose: "C_jab", kind: "jab" }, { pose: "C_kick", kind: "kick" }, { pose: "C_heavy", kind: "kick", deep: 50 }],
+      moves: [
+        { name: "Jab", pick: [{ pose: "C_jab", kind: "jab" }, { pose: "C_kick", kind: "kick" }] },
+        { name: "Clapperboard", act: "clapper", pose: "C_clap", kind: "heavy" },
+        { name: "Knife Slash", act: "slasher", pose: "C_kslash", kind: "claw", deep: 150 },
+        { name: "Blade Ejection", act: "ejectBlade", pose: "C_kstab", kind: "claw", deep: 190 },
+        { name: "Jager Bomb", act: "jagerBomb", pose: "C_heavy", kind: "heavy", deep: 60 },
+        { name: "Boot to the Head", pose: "C_round", kind: "round", deep: 30, arc: [80, -45, 360], lift: 190 },
+        { name: "Last Word", pose: "C_heavy", kind: "spike", deep: 80, arc: [-140, 45, 370], lift: 330 }
+      ],
+      special: 4,
+      cuts: true,
+      grand: ["Basement Hell", "basementHell", 3.7],
+      six: "Take Two!",
+      superName: "The Final Take",
+      superAct: "finalTake",
+      superLen: 5.2
     }
   };
-  var ORDER = Object.keys(ROSTER);
+  var TEST = !!globalThis.FIGHT_TEST;
+  var ORDER = Object.keys(ROSTER).filter((w) => TEST || !ROSTER[w].soon);
+  var LSP = (w) => w === "C";
   var SHE = (w) => w === "S" || w === "R";
 
   // src/rounds.js
@@ -997,6 +1057,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     L: [["chickenheads", "CHICKENHEADS"], ["goth-girl-in-fishnets", "The Goth Girl In Fishnets Can Spit In My Mouth"]],
     F: [["underground-massacre", "Underground Massacre"], ["let-the-chainsaw-sing", "Let The Chainsaw Sing (feat. Plan Z)"]],
     S: [["bullets-n-bass", "Bullets N Bass"], ["forbidden-fruit", "Forbidden Fruit"]],
+    C: [["the-gorefather", "The Gorefather"], ["pigs", "PIGS (feat. Insane Poetry)"]],
     R: [["surprise-sacrifice", "Surprise, Sacrifice!"], ["lois-lane", "Lois Lane (with The Slice Girls)"]]
   };
   var BASE = "assets/m/";
@@ -1300,7 +1361,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     L: { a: "#5a1cff", b: "#ffb52e", c: "#9a3cff", bit: ["#fff", "#e9d9ff", "#ffd98a"], kind: "feather", wash: 0.78 },
     F: { a: "#ff1a0a", b: "#ff8a1a", c: "#c4000f", bit: ["#ffd23f", "#ff7a1a", "#ff3b12"], kind: "ember", wash: 0.84 },
     S: { a: "#3dff1a", b: "#00c8a0", c: "#7dff2a", bit: ["#a6ff2e", "#5df02a", "#d6ffb0"], kind: "drip", wash: 0.8 },
-    R: { a: "#ff1f9a", b: "#7a2bff", c: "#ff2fb0", bit: ["#ff8ad8", "#c46bff", "#ff2fb0"], kind: "hex", wash: 0.8 }
+    R: { a: "#ff1f9a", b: "#7a2bff", c: "#ff2fb0", bit: ["#ff8ad8", "#c46bff", "#ff2fb0"], kind: "hex", wash: 0.8 },
+    C: { a: "#5f7488", b: "#d3142c", c: "#8c9cab", bit: ["#ffffff", "#cfd8e0", "#ff5a5a"], kind: "ember", wash: 0.78 }
   };
   var TAU2 = Math.PI * 2;
   var rnd = (a, b) => a + Math.random() * (b - a);
@@ -1796,7 +1858,17 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     L: ["I got bars and I got eggs", "You got noodles for your legs", "Wake up call at five a.m.", "Guess who won? Me again", "Save your breath and grab a seat", "My bird's dancing to this beat", "Feathers flying, crowd goes wild", "You rap like a sleepy child", "Cock-a-doodle, rise and shine", "That top spot was always mine"],
     F: ["Rev it once, the whole floor shakes", "Rev it twice, your whole crew quakes", "I glow green like toxic waste", "Still got way better taste", "My boots got more flow than you", "They can kick the chorus too", "I cut wood, I cut the lights", "You're in bed by nine most nights"],
     S: ["Bullets n bass, hit the floor", "Neighbors hate me, play some more", "Horn goes honk, you go splat", "Tell your friends I drove like that", "Mic check one, mic check two", "Third one's bouncing off of you", "Sinful's what it says on me", "Sorry's what you're gonna be", "Green hair, don't care, windows down", "Loudest thing in this whole town", "Dancing where the red rain fell", "Shoes are ruined, oh well"],
-    R: ["Surprise, there's a hand in the floor", "He's hungry, and he wants some more", "Under the bed is where I sleep", "I wake up when you count sheep", "Pin in the elbow, pin in the knee", "Now you dance the way I need", "Purple dreads and shrunken heads", "Read you bedtime tales of dread", "Boil and bubble, stir it slow", "One more pinch of you to go", "Say your prayers and say goodnight", "Dolly wants another bite"]
+    R: ["Surprise, there's a hand in the floor", "He's hungry, and he wants some more", "Under the bed is where I sleep", "I wake up when you count sheep", "Pin in the elbow, pin in the knee", "Now you dance the way I need", "Purple dreads and shrunken heads", "Read you bedtime tales of dread", "Boil and bubble, stir it slow", "One more pinch of you to go", "Say your prayers and say goodnight", "Dolly wants another bite"],
+    // SCUM: everything is a movie, and nobody else makes it to the credits
+    C: ["Roll the tape and hit the lights", "You get cut from all my nights", "Take a seat, you're on my set", "You're the worst extra I've met", "Basement studio, one bulb, one chair", "Your whole career is filmed down there", "Gorefather, bow to the boss", "Your best verse was a total loss", "I said action, you said wait", "I roll early, you show up late", "One take, that's all I need", "You forgot your lines, I bleed", "Smile big for the final shot", "Show the world the bars you've got", "That's a wrap, go get your coat", "Best thing you did was miss the boat"],
+    CL: ["Nice bird, he can have a part", "He out-acts you from the start"],
+    CF: ["Saw's too loud, I lost the sound", "We dub you over, bark like a hound"],
+    CS: ["Park the Jeep, you're in my frame", "Even your horn forgot your name"],
+    CR: ["Dolls on set, now that's a cast", "They hit their marks, you come in last"],
+    LC: ["You film yourself inside a basement", "My cock said that's a statement"],
+    FC: ["Put the camera down and fight", "My saw don't need any light"],
+    SC: ["Nice home movie, where's the plot?", "My Jeep just ran through your shot"],
+    RC: ["Basement's cute, I live below", "I've been watching your whole show"]
   };
   var Verse = class {
     constructor(set2, match2, who) {
@@ -1939,7 +2011,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var TICK = 1e3 / 60;
   var Board = class {
     constructor(side, level) {
-      Object.assign(this, { side, level, primedTrick: 0, tank: emptyTank(), pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, crush: 0, crushC: 0, size: 0, fused: 0, broke: 0, input: { soft: false } });
+      Object.assign(this, { side, level, primedTrick: 0, tank: emptyTank(), pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, director: false, film: 0, takes: [], encore: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, crush: 0, crushC: 0, size: 0, fused: 0, broke: 0, input: { soft: false } });
     }
     link(bus2, seq, flags) {
       for (const [k, v] of [["bus", bus2], ["seq", seq], ["flags", flags]]) Object.defineProperty(this, k, { value: v, configurable: true, writable: true });
@@ -2175,6 +2247,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         if (!this.tank.cut) this.foe?.whole();
       }
       if (this.chop) this.rip();
+      if (this.foe?.film) this.foe.cutTake();
       if (b.eaten.length || b.loose.length) this.fruited(b, hit);
       if (b.pins.length) this.yank(b);
       if (this.hex && this.foe) this.prick(b.groups.flatMap((G) => G.cells.map((o) => o.k)));
@@ -2401,6 +2474,28 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.fall(0, [], 14);
       return true;
     }
+    // ---- Take Two! ----
+    takeTwo() {
+      this.film = CFG.film.ticks;
+      this.emit("FILM");
+    }
+    // the camera is on. Again while it runs: more time, same tape
+    shoot(n) {
+      const room = CFG.film.most - this.takes.reduce((s, t2) => s + t2, 0), t = Math.min(room, Math.round(n * CFG.film.half));
+      if (t < 1) return;
+      this.takes.push(t);
+      this.emit("FILM_TAKE", { strength: t, left: this.takes.length });
+    }
+    cutTake() {
+      const t = this.takes.pop();
+      if (t) this.foe.emit("FILM_CUT", { strength: t, left: this.takes.length });
+    }
+    replay() {
+      const n = this.takes.reduce((s, t) => s + t, 0), c = this.takes.length;
+      this.takes = [];
+      this.encore += n;
+      this.emit(n ? "FILM_PLAY" : "FILM_END", { strength: n, left: c });
+    }
     // ---- shrunken heads ----
     worth(w) {
       const H_ = CFG.heads;
@@ -2492,7 +2587,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         this.foe.curse.push({ n: Math.min(CFG.heads.most, this.chain), sq: this.chain >= CFG.heads.squeeze ? 1 : 0 });
         this.bite = 0;
       }
-      if (this.foe && (this.goth || this.saws || this.eve || this.hexer)) {
+      if (this.foe && (this.goth || this.saws || this.eve || this.hexer || this.director)) {
         const s = this.size + (this.fused > 1 ? 1 : 0), N = CFG.near;
         if (s >= this.need) {
           this.primedTrick = 0;
@@ -2500,6 +2595,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           if (this.saws) this.chopShop();
           if (this.eve) this.tempt();
           if (this.hexer) this.cushion();
+          if (this.director) this.takeTwo();
         } else if (s >= N.from && this.primedTrick < N.most) {
           this.primedTrick++;
           this.emit("NEAR", { strength: this.need });
@@ -2508,6 +2604,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.wants = false;
       this.emit("TURN_END", { chain: this.chain });
       this.outgoing = uncapped(Math.floor(out2 * this.late() * (this.hype ? CFG.record.boost : 1)), CFG.totalKnee) + this.swung + this.broke + this.venom;
+      if (this.film) this.shoot(this.outgoing);
+      this.outgoing += this.encore;
+      this.encore = 0;
       this.venom = 0;
       this.swung = this.broke = 0;
       this.done = true;
@@ -2579,6 +2678,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (this.chop && --this.chop === 0) this.whole();
       if (this.fruit && --this.fruit === 0 && this.foe) this.foe.rotOn = true;
       if (this.hex && --this.hex === 0 && this.foe) this.foe.pullOn = true;
+      if (this.film && --this.film === 0) this.replay();
       if (this.hype) this.hype--;
       if (this.spin && --this.spin === 0) this.emit("RECORD_END");
       if (this.crush && --this.crush === 0) {
@@ -2781,8 +2881,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   // src/match.js
   var weigh = (b) => b.tank.g.reduce((n, c) => n + (c ? 1 : 0), 0) + Math.min(16, b.pending) * 0.8 + (b.squeeze || 0) * 4;
   var Match = class _Match {
-    constructor(bus2, { seed: seed3, players, level = "normal", flags = FLAGS, auto = [true, true], lesson: lesson2 = null, heads = [false, false], goths = [false, false], saws = [false, false], eves = [false, false], hexers = [false, false], records = !lesson2 }) {
-      Object.assign(this, { seed: seed3, players, level, flags: { ...flags }, auto, lesson: lesson2, heads, goths, saws, eves, hexers, records, wins: [0, 0], round: 0, scores: [0, 0], over: false });
+    constructor(bus2, { seed: seed3, players, level = "normal", flags = FLAGS, auto = [true, true], lesson: lesson2 = null, heads = [false, false], goths = [false, false], saws = [false, false], eves = [false, false], hexers = [false, false], films = [false, false], records = !lesson2 }) {
+      Object.assign(this, { seed: seed3, players, level, flags: { ...flags }, auto, lesson: lesson2, heads, goths, saws, eves, hexers, films, records, wins: [0, 0], round: 0, scores: [0, 0], over: false });
       Object.defineProperty(this, "bus", { value: bus2 });
       this.start(seed3);
     }
@@ -2803,6 +2903,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         b.saws = !!this.saws[i] && !this.lesson;
         b.eve = !!this.eves[i] && !this.lesson;
         b.hexer = !!this.hexers[i] && !this.lesson;
+        b.director = !!this.films[i] && !this.lesson;
         b.records = !!this.records;
         b.rec = -1;
         b.due = CFG.record.first;
@@ -2916,6 +3017,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       m.saws ||= [false, false];
       m.eves ||= [false, false];
       m.hexers ||= [false, false];
+      m.films ||= [false, false];
       m.mic ||= { on: 0, who: 0, d: 0, stay: 0 };
       delete m.seq;
       m.boards = d.boards.map((b) => {
@@ -3162,10 +3264,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       x.fill();
     }
   })));
+  var SHOTS = { jungle: { w: 1672, h: 941, floor: 625, foot: 770, dark: "#2a0f2c", lamps: [] }, roxy: { w: 1774, h: 887, floor: 716, foot: 800, dark: "#17131a", fade: true, lamps: [[509, 222], [691, 184], [585, 190], [1083, 184], [1267, 222]] } };
   var Stage = class {
     constructor(view2) {
       this.v = view2;
       this.set = "club";
+      this.pics = {};
       this.candles = [];
       this.lamps = [];
       this.balls = [];
@@ -3183,22 +3287,28 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.set = name;
       if (this.a) this.v.paint();
     }
-    photo(im) {
-      this.jungle = im;
-      if (this.set === "jungle" && this.a) this.v.paint();
+    photo(im, name) {
+      this.pics[name] = im;
+      if (this.set === name && this.a) this.v.paint();
     }
     // Team S.H.E.'s home: the shrunken head shrine. The painting is scaled so its ground line meets the floor the fighters stand on.
-    shrine(x, W2, H2) {
-      const A = this.a, im = this.jungle, f = A.horizon, mid = A.x + A.w / 2, k = Math.max(f / 625, Math.max(mid, W2 - mid) / 836, Math.min((H2 - f) / 316, f / 625 * 1.5)), X = mid - 836 * k, Y = f - 625 * k, u = Math.min(H2, f * 1.72) / 100;
-      x.fillStyle = "#2a0f2c";
+    get shot() {
+      return SHOTS[this.set];
+    }
+    get pic() {
+      return this.shot && this.pics[this.set];
+    }
+    painted(x, W2, H2) {
+      const S = this.shot, A = this.a, im = this.pic, f = A.horizon, mid = A.x + A.w / 2, half = S.w / 2, under = S.h - S.floor, k = Math.max(f / S.floor, Math.max(mid, W2 - mid) / half, Math.min((H2 - f) / under, f / S.floor * 1.5)), X = mid - half * k, Y = f - S.floor * k;
+      x.fillStyle = S.dark;
       x.fillRect(0, 0, W2, H2);
       x.imageSmoothingQuality = "high";
-      x.drawImage(im, X, Y, 1672 * k, 941 * k);
-      const end = Y + 941 * k;
+      x.drawImage(im, X, Y, S.w * k, S.h * k);
+      const end = Y + S.h * k;
       if (end < H2) {
         const g3 = x.createLinearGradient(0, end - 60 * k, 0, end + 40 * k);
-        g3.addColorStop(0, "#2a0f2c00");
-        g3.addColorStop(1, "#2a0f2c");
+        g3.addColorStop(0, S.dark + "00");
+        g3.addColorStop(1, S.dark);
         x.fillStyle = g3;
         x.fillRect(0, end - 60 * k, W2, H2);
       }
@@ -3221,8 +3331,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       }
       const at2 = (px, py, s, c) => [X + px * k, Y + py * k, 0, s * k, c];
       this.s = { x: 0, y: 0, w: W2, h: H2, band: A.band, fighters: A.fighters };
-      this.lamps = [];
-      this.candles = [at2(60, 330, 95, 3), at2(296, 320, 90, 1), at2(1370, 320, 90, 1), at2(1612, 330, 95, 3), at2(747, 440, 40, 3), at2(925, 440, 40, 3), at2(652, 395, 60, 3), at2(1033, 395, 60, 3), at2(785, 242, 46, 1), at2(893, 247, 46, 1)];
+      this.lamps = S.lamps.map(([px, py]) => [X + px * k, Y + py * k]);
+      this.candles = this.set === "jungle" ? [at2(60, 330, 95, 3), at2(296, 320, 90, 1), at2(1370, 320, 90, 1), at2(1612, 330, 95, 3), at2(747, 440, 40, 3), at2(925, 440, 40, 3), at2(652, 395, 60, 3), at2(1033, 395, 60, 3), at2(785, 242, 46, 1), at2(893, 247, 46, 1)] : [];
     }
     clear() {
       this.balls.length = 0;
@@ -3258,7 +3368,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       return [two ? X + (side ? 1 : -1) * (this.a.band ? this.a.w * 0.2 : this.z * 0.97) : X, Y];
     }
     paint(x, W2, H2) {
-      if (this.set === "jungle" && this.jungle) return this.shrine(x, W2, H2);
+      if (this.pic) return this.painted(x, W2, H2);
       const A = this.a, a = this.s = { x: 0, y: 0, w: W2, h: Math.min(H2, A.horizon * 1.72), band: A.band, fighters: A.fighters }, bottom = H2, f = A.horizon, bot = bottom, mid = A.x + A.w / 2, r = seeded(4242), u = a.h / 100;
       let g2 = x.createLinearGradient(0, a.y, 0, f);
       g2.addColorStop(0, "#1c0b14");
@@ -3484,7 +3594,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (this.L.title) for (const n of this.L.next) x.rect(n.x, n.y, n.w, n.h);
       x.clip("evenodd");
       x.globalCompositeOperation = "lighter";
-      const cols = this.flash > 0 ? [3, 0, 3, 0, 3] : this.heat > 1 ? [0, 0, 0, 0, 0] : [0, 1, 0, 1, 0];
+      const cols = this.flash > 0 ? [3, 0, 3, 0, 3] : this.heat > 1 ? [0, 0, 0, 0, 0] : this.set === "roxy" ? [0, 3, 0, 3, 0] : [0, 1, 0, 1, 0];
       this.lamps.forEach(([X, Y], i) => {
         const sw = calm ? 0 : Math.sin(t * (0.5 + i * 0.13) + i * 2) * 0.3 + (this.flash > 0 ? Math.sin(t * 5 + i) * 0.35 : 0), tx = X + (sw + (2 - i) * 0.07) * a.h, ty = a.y + a.h * 0.92, w = a.h * 0.11;
         const g2 = x.createLinearGradient(X, Y, tx, ty);
@@ -4518,6 +4628,33 @@ void main(){
         } };
       });
       {
+        const V2 = { css: "#7fb8e8", light: "#e8f4ff" }, who = (d) => this.own(d.side) || d.side === 1 && this.human?.(1), n_ = (n) => n + (n > 1 ? " takes" : " take");
+        bus2.on("FILM", (d) => {
+          if (who(d)) this.pop(d.side, "ROLLING!", "Every attack goes on the tape", V2, 7);
+          const o = { side: 1 - d.side };
+          if (who(o)) this.pop(o.side, "YOU ARE ON FILM!", "Every burst ruins a take", V2, 7);
+        });
+        bus2.on("FILM_TAKE", (d) => {
+          if (who(d)) this.feed("Take " + d.left + " is on tape", V2.light);
+        });
+        bus2.on("FILM_CUT", (d) => {
+          const l = this.L.b[d.side];
+          this.kick(d.side, 0.3);
+          this.spray(1, 2, l.x + l.w / 2, l.y + l.s * 0.5, l.s, 12, 1);
+          if (who(d)) this.pop(d.side, "TAKE RUINED!", d.left ? n_(d.left) + " left on the tape" : "The tape is empty", V2, 5);
+          else this.feed("They ruined a take! " + n_(d.left).replace(/^0.*/, "Tape empty"), V2.light);
+        });
+        bus2.on("FILM_PLAY", (d) => {
+          if (who(d)) this.pop(d.side, "TAKE TWO!", "+" + d.strength + " attack with your next drop", V2, 7);
+          const o = { side: 1 - d.side };
+          this.kick(o.side, 0.6);
+          if (who(o)) this.pop(o.side, "TAKE TWO!", d.strength + " more capsules are coming", V2, 7);
+        });
+        bus2.on("FILM_END", (d) => {
+          if (who(d)) this.feed("Nothing on the tape", V2.light);
+        });
+      }
+      {
         const V2 = { css: "#ff4fb8", light: "#ffe0f4" }, who = (d) => this.own(d.side) || d.side === 1 && this.human?.(1);
         bus2.on("HEX", (d) => who(d) && this.pop(d.side, "VOODOO TIME!", "Your bursts pin their tank", V2, 7));
         bus2.on("HEX_PIN", (d) => {
@@ -5156,6 +5293,46 @@ void main(){
         if (!d[0].s && d[3] > l.y + s * 0.5) this.parts.push({ kind: 2, x: d[2] - d[4] * 0.22, y: d[3] - d[4] * 0.24, vx: 0, vy: 0, a: 0, w: 1.4, r: s * 0.7, t: 0, life: 0.6, g: 0, soft: 1 });
       }
     }
+    // ---- Take Two!: the rival's tank seen through his viewfinder. Corners, a red light, and one little square for each take on the tape ----
+    finder(b) {
+      const f = b.rivals?.[1 - b.side];
+      if (!f?.film) return;
+      const x = this.x, l = this.L.b[b.side], s = l.s, left = f.film / CFG.film.ticks, m = s * 0.16, L = s * 0.62, calm = this.set.calm, X0 = l.x + m, X1 = l.x + l.w - m, Y0 = l.y + m, Y1 = l.y + l.h - m;
+      x.save();
+      x.globalAlpha = left < 0.2 && !calm && this.t * 8 % 2 < 1 ? 0.45 : 0.92;
+      x.lineCap = "square";
+      for (const [c, w2] of [["#05080a", s * 0.15], ["#e8f4ff", s * 0.07]]) {
+        x.strokeStyle = c;
+        x.lineWidth = w2;
+        x.beginPath();
+        for (const [px, py, i, j] of [[X0, Y0, 1, 1], [X1, Y0, -1, 1], [X0, Y1, 1, -1], [X1, Y1, -1, -1]]) {
+          x.moveTo(px + i * L, py);
+          x.lineTo(px, py);
+          x.lineTo(px, py + j * L);
+        }
+        x.stroke();
+      }
+      const r = s * 0.13, cy = Y0 + s * 0.3;
+      if (calm || this.t % 1 < 0.62) {
+        x.fillStyle = "#ff3b30";
+        x.beginPath();
+        x.arc(X0 + s * 0.32, cy, r, 0, 7);
+        x.fill();
+      }
+      const w = s * 0.24, n = f.takes.length;
+      for (let i = 0; i < Math.min(5, n); i++) {
+        const px = X1 - s * 0.2 - (i + 1) * w * 1.25;
+        x.fillStyle = "#05080a";
+        x.fillRect(px - 1.5, cy - w * 0.42 - 1.5, w + 3, w * 0.84 + 3);
+        x.fillStyle = "#7fb8e8";
+        x.fillRect(px, cy - w * 0.42, w, w * 0.84);
+      }
+      x.fillStyle = "#05080a";
+      x.fillRect(X0 + L * 1.3, Y1 - s * 0.05, l.w - m * 2 - L * 2.6, s * 0.1);
+      x.fillStyle = "#ff3b30";
+      x.fillRect(X0 + L * 1.3, Y1 - s * 0.05, (l.w - m * 2 - L * 2.6) * left, s * 0.1);
+      x.restore();
+    }
     // ---- Pin Cushion: a pin through every gem that hangs. It drops in from above, quivers, and works loose as the time runs out ----
     bent(side, x, y, s, up) {
       this.bents.push({ side, x, y, vx: (Math.random() - 0.5) * 300, vy: up ? -340 : -90, r: Math.random() * 2 - 1, w: Math.random() * 16 - 8, t: 0, z: s });
@@ -5342,6 +5519,7 @@ void main(){
       x.restore();
     }
     locks(b, draw, s) {
+      this.finder(b);
       const f = b.rivals?.[1 - b.side];
       if (!f?.crush) return;
       const x = this.x, l = this.L.b[b.side], left = clamp3(f.crush / CFG.crush.ticks, 0, 1), calm = this.set.calm;
@@ -5912,14 +6090,16 @@ void main(){
       this.lines = this.lines.filter(keep);
       const a = this.L.arena;
       {
-        const fz = a.band ? 15 : clamp3(a.w * 0.027, 15, 24), n = this.noFeed || a.band && this.mc ? [] : this.lines.slice(-1), base2 = a.band ? a.y + a.h * 0.9 - fz * 0.5 : a.y + a.h - fz * 0.7 - (this.club.bt > 0 ? this.club.z * 0.62 : 0);
+        const fz = a.band ? 15 : clamp3(a.w * 0.027, 15, 24), n = this.noFeed || a.band && this.mc ? [] : this.lines.slice(-1), base2 = a.band ? a.y + a.h * 0.97 - fz * 0.5 : a.y + a.h - fz * 0.7 - (this.club.bt > 0 ? this.club.z * 0.62 : 0);
         n.forEach((l, i) => {
           const Y = base2 - (n.length - 1 - i) * fz * 1.25, w = Math.min(a.w - 16, l.str.length * fz * 0.42 + 20);
           x.globalAlpha = Math.min(1, (l.life - l.t) * 2) * 0.72;
-          x.fillStyle = "#05080a";
-          x.fillRect(a.x + (a.w - w) / 2, Y - fz * 0.6, w, fz * 1.2);
+          if (!a.band) {
+            x.fillStyle = "#05080a";
+            x.fillRect(a.x + (a.w - w) / 2, Y - fz * 0.6, w, fz * 1.2);
+          }
           x.globalAlpha = Math.min(1, (l.life - l.t) * 2);
-          this.label(l.k, l.str, fz, l.c, null, a.x + a.w / 2, Y);
+          this.label(l.k, l.str, fz, l.c, a.band ? "#05080a" : null, a.x + a.w / 2, Y);
         });
       }
       for (const p of this.pops) {
@@ -6910,6 +7090,12 @@ void main(){
         this.play("metal", 0.8 * at2(d), 0.5);
       });
       bus2.on("TANK_FREE", (d) => this.play("metal", 0.5 * at2(d), 0.9));
+      bus2.on("FILM_TAKE", (d) => this.play("ui", 0.5 * at2(d), 0.7, pan(d)));
+      bus2.on("FILM_CUT", (d) => {
+        this.play("crack", 0.5 * at2(d), 1.5, pan(d));
+        this.play("clink", 0.4 * at2(d), 0.7, pan(d), 0.04);
+      });
+      bus2.on("FILM_PLAY", (d) => this.play("crack", 0.6 * at2(d), 0.8, pan(d)));
       bus2.on("HEX_PIN", (d) => {
         for (let i = 0; i < Math.min(5, d.strength); i++) {
           this.play("stab", 0.45 * at2(d), 1.5 + i * 0.12, pan(d), i * 0.05);
@@ -7127,10 +7313,11 @@ void main(){
   ];
 
   // src/poses.js
-  var POSES = { "F_cord": [620, 633, 383.1, 631], "F_over": [514, 726, 300.7, 723], "F_carve": [629, 619, 410.1, 617, -336.2, 53.7], "F_shove": [489, 658, 256.4, 656], "F_staple": [601, 670, 371.1, 668, -352.6, 376.9], "F_proud": [568, 683, 279.5, 680], "F_boot": [658, 686, 454.4, 684, -444.9, 383.8], "S_palm": [406, 660, 170.8, 657], "S_bite": [357, 660, 200.2, 657], "S_offer": [645, 645, 257.6, 641, 313.8, 477], "S_thrust": [618, 645, 277.4, 641, 321, 457.8], "S_crush": [310, 660, 146.8, 657], "S_cackle": [322, 660, 163.8, 657], "R_needles": [448, 712, 210.1, 708], "R_teeth": [499, 689, 213, 686], "R_frenzy": [546, 682, 215, 679, 238.1, 324.6], "R_twist": [464, 690, 210.9, 687, 140.4, 375.4], "R_fling": [520, 669, 221, 666, 293.1, 386], "R_trophy": [514, 694, 272.8, 690], "L_power": [579, 702, 277.3, 699.9], "L_kneel": [369, 598, 230.7, 596], "F_point": [573, 667, 336.3, 664, -329.1, 508], "F_roar": [465, 681, 195.7, 678, -129.7, 504.6], "F_laugh": [436, 641, 199.9, 639.8], "F_angry": [510, 698, 254.7, 697.1, -219.6, 466.2], "F_furious": [570, 689, 306, 688.4, -281.8, 437.8], "F_stressed": [479, 650, 273.1, 648.8], "F_tired": [368, 691, 183.2, 689.9], "F_beaten": [367, 656, 185, 655.2], "F_sad": [347, 691, 159.7, 690.5], "F_hit": [618, 645, 233.2, 644.2], "L_calm": [439, 663, 219.1, 661.7], "L_laugh": [538, 671, 313.7, 669.3], "L_angry": [550, 661, 217.7, 660.4], "L_furious": [630, 695, 246, 693.5], "L_stressed": [450, 679, 224.2, 677.5], "L_tired": [632, 647, 243.3, 645.9], "L_beaten": [534, 674, 167.5, 673.2], "L_sad": [499, 696, 160.6, 694.5], "L_windup": [489, 713, 240.5, 711.8], "L_swing": [608, 666, 249.3, 665.3, 328.3, 495.3], "L_jab": [547, 623, 204.7, 622.4, 295.5, 356.4], "L_heavy": [705, 694, 274.5, 692.3, 392.1, 310.2], "L_swing3": [686, 688, 269.2, 686.8, 344, 261.6], "L_upper": [384, 735, 173.7, 733.8, 148.8, 687], "L_kick": [607, 716, 220.1, 714.7, 361.2, 358.1], "L_launch": [651, 678, 288.8, 677.3], "L_wind": [579, 702, 277.3, 699.9], "L_block": [573, 723, 284.2, 721.2], "L_round": [732, 762, 309.1, 761.3, 393.5, 554.7], "L_flat": [726, 328, 360.5, 325.2], "F_saw": [599, 687, 348, 686, -329.4, 351.6], "F_calm2": [450, 662, 224.8, 660.9], "M_up": [528, 668, 284, 667], "M_down": [600, 621, 290.7, 620.3], "M_side": [637, 665, 291.4, 664.4], "r_run": [576, 382, 287.4, 381.7], "r_peck": [648, 474, 327.4, 472.8], "r_crow": [495, 649, 299, 648], "S_calm": [456, 643, 215.7, 641], "S_angry": [473, 638, 215.6, 636], "S_furious": [515, 642, 267.6, 639], "S_stressed": [407, 658, 229.7, 655], "S_tired": [499, 660, 259.2, 657], "S_beaten": [508, 652, 320.9, 649], "S_sad": [378, 650, 293.4, 648], "S_laugh": [596, 631, 259.2, 628], "S_cross": [383, 666, 205.8, 663], "S_hit": [531, 631, 337.6, 629], "S_block": [447, 666, 230.8, 665], "S_jab": [656, 623, 255, 621, 384.5, 414.3], "S_heavy": [652, 638, 287.3, 635, 352, 391.9], "S_mic": [600, 615, 292.8, 613, 291.3, 426.2], "S_wind": [507, 652, 237.9, 650], "S_windup": [583, 600, 313.8, 598], "S_kick": [717, 649, 274.3, 646, 420.7, 285.9], "S_round": [698, 632, 272.9, 629, 390.9, 360.7], "R_calm": [472, 688, 222.6, 685], "R_angry": [439, 678, 215.2, 675], "R_furious": [472, 692, 221.6, 689], "R_stressed": [504, 622, 251.5, 620], "R_tired": [492, 639, 255.5, 637], "R_beaten": [540, 597, 253.4, 595], "R_sad": [384, 644, 183.6, 642], "R_peace": [409, 666, 208.7, 664], "R_hit": [715, 643, 475.3, 640], "R_block": [473, 684, 219.9, 681], "R_jab": [582, 656, 227.2, 654, 346.7, 354.7], "R_heavy": [610, 641, 260, 639, 333.3, 226.9], "R_wind": [440, 657, 208.6, 655], "R_kick": [503, 666, 195.9, 664, 290.7, 154.2], "R_round": [623, 642, 278.7, 640, 329.1, 316.5], "R_low": [519, 597, 259.1, 594, 144.8, 53.3], "R_raise": [532, 738, 249.6, 736], "R_slam": [516, 625, 257.3, 623], "S_boom": [537, 635, 259.3, 633, 263.9, 351.2], "S_fire": [702, 649, 321.7, 647, 376.7, 441.2], "S_dance": [567, 689, 234.5, 687], "R_laugh": [510, 662, 209.1, 660], "R_claw": [792, 621, 231.1, 619, 538.3, 309.4], "R_throw": [575, 608, 219.2, 606, 346.9, 273.1], "R_stab": [522, 642, 193.3, 640, 300, 351], "S_air": [566, 616, 283, 608], "R_air": [783, 524, 391.5, 562], "S_flat": [673, 340, 336.5, 294], "R_flat": [728, 385, 364, 339] };
+  var POSES = { "C_kup": [534, 708, 326.2, 706], "C_kstab": [776, 650, 222.2, 648, 540.8, 434], "C_kslash": [633, 693, 170.8, 691, 449.2, 525], "C_khigh": [461, 877, 211.4, 875, 89.6, 663.2], "C_klow": [424, 611, 166.2, 609], "C_bottle": [541, 692, 333.2, 690], "C_slate": [619, 699, 411.2, 697], "C_clap": [706, 650, 222.2, 648, 417.8, 458], "C_film": [559, 675, 211.2, 671], "C_calm": [410, 683, 167.8, 681], "C_stressed": [400, 677, 186.8, 675], "C_round": [574, 630, 229.6, 627, 291.2, 553.2], "C_heavy": [586, 650, 222.2, 648, 347.2, 441.2], "C_angry": [394, 669, 167.8, 667], "C_furious": [424, 611, 166.2, 609], "C_tired": [342, 605, 165, 603], "C_beaten": [329, 668, 165, 666], "C_sad": [329, 633, 165, 629], "C_laugh": [462, 675, 211.2, 671], "C_chamber": [334, 694, 93.4, 692], "C_kick": [531, 672, 145.4, 670, 364, 321.6], "C_air": [705, 496, 383.8, 493], "C_flat": [829, 228, 405, 225], "C_kneel": [382, 631, 201.4, 629], "C_jab": [437, 693, 170.8, 691, 252, 506.4], "C_windup": [503, 651, 295.2, 649], "C_upper": [461, 698, 211.4, 696, 89.6, 663.2], "C_block": [426, 569, 202.6, 566], "C_hit": [705, 608, 323.4, 605], "F_cord": [620, 633, 383.1, 631], "F_over": [514, 726, 300.7, 723], "F_carve": [629, 619, 410.1, 617, -336.2, 53.7], "F_shove": [489, 658, 256.4, 656], "F_staple": [601, 670, 371.1, 668, -352.6, 376.9], "F_proud": [568, 683, 279.5, 680], "F_boot": [658, 686, 454.4, 684, -444.9, 383.8], "S_palm": [406, 660, 170.8, 657], "S_bite": [357, 660, 200.2, 657], "S_offer": [645, 645, 257.6, 641, 313.8, 477], "S_thrust": [618, 645, 277.4, 641, 321, 457.8], "S_crush": [310, 660, 146.8, 657], "S_cackle": [322, 660, 163.8, 657], "R_needles": [448, 712, 210.1, 708], "R_teeth": [499, 689, 213, 686], "R_frenzy": [546, 682, 215, 679, 238.1, 324.6], "R_twist": [464, 690, 210.9, 687, 140.4, 375.4], "R_fling": [520, 669, 221, 666, 293.1, 386], "R_trophy": [514, 694, 272.8, 690], "L_power": [579, 702, 277.3, 699.9], "L_kneel": [369, 598, 230.7, 596], "F_point": [573, 667, 336.3, 664, -329.1, 508], "F_roar": [465, 681, 195.7, 678, -129.7, 504.6], "F_laugh": [436, 641, 199.9, 639.8], "F_angry": [510, 698, 254.7, 697.1, -219.6, 466.2], "F_furious": [570, 689, 306, 688.4, -281.8, 437.8], "F_stressed": [479, 650, 273.1, 648.8], "F_tired": [368, 691, 183.2, 689.9], "F_beaten": [367, 656, 185, 655.2], "F_sad": [347, 691, 159.7, 690.5], "F_hit": [618, 645, 233.2, 644.2], "L_calm": [439, 663, 219.1, 661.7], "L_laugh": [538, 671, 313.7, 669.3], "L_angry": [550, 661, 217.7, 660.4], "L_furious": [630, 695, 246, 693.5], "L_stressed": [450, 679, 224.2, 677.5], "L_tired": [632, 647, 243.3, 645.9], "L_beaten": [534, 674, 167.5, 673.2], "L_sad": [499, 696, 160.6, 694.5], "L_windup": [489, 713, 240.5, 711.8], "L_swing": [608, 666, 249.3, 665.3, 328.3, 495.3], "L_jab": [547, 623, 204.7, 622.4, 295.5, 356.4], "L_heavy": [705, 694, 274.5, 692.3, 392.1, 310.2], "L_swing3": [686, 688, 269.2, 686.8, 344, 261.6], "L_upper": [384, 735, 173.7, 733.8, 148.8, 687], "L_kick": [607, 716, 220.1, 714.7, 361.2, 358.1], "L_launch": [651, 678, 288.8, 677.3], "L_wind": [579, 702, 277.3, 699.9], "L_block": [573, 723, 284.2, 721.2], "L_round": [732, 762, 309.1, 761.3, 393.5, 554.7], "L_flat": [726, 328, 360.5, 325.2], "F_saw": [599, 687, 348, 686, -329.4, 351.6], "F_calm2": [450, 662, 224.8, 660.9], "M_up": [528, 668, 284, 667], "M_down": [600, 621, 290.7, 620.3], "M_side": [637, 665, 291.4, 664.4], "r_run": [576, 382, 287.4, 381.7], "r_peck": [648, 474, 327.4, 472.8], "r_crow": [495, 649, 299, 648], "S_calm": [456, 643, 215.7, 641], "S_angry": [473, 638, 215.6, 636], "S_furious": [515, 642, 267.6, 639], "S_stressed": [407, 658, 229.7, 655], "S_tired": [499, 660, 259.2, 657], "S_beaten": [508, 652, 320.9, 649], "S_sad": [378, 650, 293.4, 648], "S_laugh": [596, 631, 259.2, 628], "S_cross": [383, 666, 205.8, 663], "S_hit": [531, 631, 337.6, 629], "S_block": [447, 666, 230.8, 665], "S_jab": [656, 623, 255, 621, 384.5, 414.3], "S_heavy": [652, 638, 287.3, 635, 352, 391.9], "S_mic": [600, 615, 292.8, 613, 291.3, 426.2], "S_wind": [507, 652, 237.9, 650], "S_windup": [583, 600, 313.8, 598], "S_kick": [717, 649, 274.3, 646, 420.7, 285.9], "S_round": [698, 632, 272.9, 629, 390.9, 360.7], "R_calm": [472, 688, 222.6, 685], "R_angry": [439, 678, 215.2, 675], "R_furious": [472, 692, 221.6, 689], "R_stressed": [504, 622, 251.5, 620], "R_tired": [492, 639, 255.5, 637], "R_beaten": [540, 597, 253.4, 595], "R_sad": [384, 644, 183.6, 642], "R_peace": [409, 666, 208.7, 664], "R_hit": [715, 643, 475.3, 640], "R_block": [473, 684, 219.9, 681], "R_jab": [582, 656, 227.2, 654, 346.7, 354.7], "R_heavy": [610, 641, 260, 639, 333.3, 226.9], "R_wind": [440, 657, 208.6, 655], "R_kick": [503, 666, 195.9, 664, 290.7, 154.2], "R_round": [623, 642, 278.7, 640, 329.1, 316.5], "R_low": [519, 597, 259.1, 594, 144.8, 53.3], "R_raise": [532, 738, 249.6, 736], "R_slam": [516, 625, 257.3, 623], "S_boom": [537, 635, 259.3, 633, 263.9, 351.2], "S_fire": [702, 649, 321.7, 647, 376.7, 441.2], "S_dance": [567, 689, 234.5, 687], "R_laugh": [510, 662, 209.1, 660], "R_claw": [792, 621, 231.1, 619, 538.3, 309.4], "R_throw": [575, 608, 219.2, 606, 346.9, 273.1], "R_stab": [522, 642, 193.3, 640, 300, 351], "S_air": [566, 616, 283, 608], "R_air": [783, 524, 391.5, 562], "S_flat": [673, 340, 336.5, 294], "R_flat": [728, 385, 364, 339] };
   var FX = { "X_gun": [220, 232, 110, 116], "X_staple": [144, 117, 72, 58.5], "X_bent": [140, 149, 70, 74.5], "X_gash": [158, 522, 79, 261], "X_gore": [533, 574, 266.5, 287], "X_chopshop": [1044, 795, 522, 397.5], "X_apple": [194, 239, 97, 119.5], "X_rot": [194, 239, 97, 119.5], "X_veins": [420, 570, 210, 285], "X_blast": [674, 733, 337, 366.5], "X_beam": [170, 156, 85, 78], "X_juice": [298, 399, 149, 199.5], "X_pin": [95, 373, 47.5, 186.5], "X_pinbent": [279, 354, 139.5, 177], "X_pinstuck": [258, 310, 129, 155], "X_doll": [284, 370, 142, 185], "X_dolldead": [325, 394, 162.5, 197], "X_pinhole": [278, 309, 139, 154.5], "X_pinflare": [331, 345, 165.5, 172.5], "X_pincushion": [721, 668, 360.5, 334], "X_goth1": [340, 686, 155.5, 688], "X_goth3": [409, 670, 237.8, 664.6], "X_goth2": [415, 684, 285.7, 671.8], "X_portal": [695, 758, 347.5, 379], "X_puff": [502, 541, 251, 270.5], "X_chupasay": [1180, 760, 590, 380], "X_fixher": [979, 601, 489.5, 300.5], "X_spit": [160, 160, 80, 96], "X_lava1": [556, 161, 221.8, 114], "X_lava2": [557, 425, 220.8, 376], "X_lava3": [557, 509, 220.8, 462], "X_chupa1": [536, 612, 221.8, 565], "X_chupa2": [695, 629, 296.8, 612], "X_chupa3": [740, 689, 273.8, 645], "X_chupa4": [761, 686, 252.8, 642], "X_chupa5": [765, 545, 408.8, 526], "X_chupa6": [524, 530, 299.8, 541], "X_chupa7": [1041, 854, 626.8, 811], "X_ball": [338, 203, 268.8, 94.4], "X_bullet": [98, 42, 49, 21], "X_flash": [126, 158, 4, 83.4], "X_skull": [249, 323, 124.5, 161.5], "X_splash": [323, 253, 161.5, 126.5], "X_thorn": [334, 149, -1, 94.1], "X_cloud": [1076, 204, 538, 102], "X_banner": [667, 341, 333.5, 170.5], "X_pit": [550, 320, 237, 268], "X_fire1": [405, 483, 141.6, 438.6], "X_fire2": [408, 483, 141.6, 438.6], "X_fire3": [410, 483, 141.6, 438.6], "X_boom1": [471, 483, 202.6, 438.6], "X_boom2": [471, 481, 202.6, 436.6], "X_open": [464, 662, 346, 645.6], "X_grip": [328, 534, 140, 524.6], "X_jeep1": [1003, 741, 437, 744.2, -291.2, 137.8, 291.2, 130], "X_jeep2": [1069, 766, 431, 763.2, -254.8, 137.8, 254.8, 137.8], "X_jeep3": [1074, 758, 448.1, 762.2, -266.5, 135.2, 266.5, 143], "X_head": [201, 230, 100, 115], "X_flask": [60, 84, 30, 42], "X_Rtop": [589, 462, 347.5, 705.6], "X_Rbot": [417, 333, 205.5, 327.6], "X_Stop": [509, 443, 233.6, 697], "X_Sbot": [413, 306, 203.6, 301] };
-  var CHEST = { "R_frenzy": [49, 355], "R_needles": [49, 380], "R_twist": [55, 363], "R_teeth": [49, 368], "R_trophy": [37, 351], "R_fling": [61, 362], "S_palm": [11, 351], "S_bite": [19, 375], "S_thrust": [43, 351], "S_offer": [7, 370], "S_crush": [22, 410], "S_cackle": [-11, 416], "S_calm": [28, 343], "S_angry": [24, 343], "S_stressed": [-5, 351], "S_furious": [75, 331], "S_tired": [28, 370], "S_beaten": [62, 364], "S_sad": [-56, 368], "S_laugh": [42, 330], "S_cross": [24, 328], "S_hit": [-30, 350], "S_block": [-10, 351], "S_jab": [37, 321], "S_mic": [28, 332], "S_heavy": [52, 326], "S_wind": [13, 316], "S_windup": [29, 335], "R_calm": [28, 335], "R_angry": [10, 325], "S_kick": [-10, 364], "S_round": [-17, 388], "R_furious": [28, 334], "R_stressed": [19, 302], "R_tired": [30, 308], "R_beaten": [28, 283], "R_sad": [10, 323], "R_block": [14, 332], "R_hit": [-97, 363], "R_peace": [33, 322], "R_wind": [-9, 304], "R_jab": [56, 330], "R_heavy": [51, 301], "R_kick": [47, 323], "R_raise": [37, 332], "R_low": [33, 278], "R_slam": [18, 313], "R_round": [-28, 316], "S_boom": [-65, 351], "S_fire": [41, 312], "S_dance": [74, 371], "R_laugh": [20, 292], "R_throw": [36, 309], "R_stab": [13, 274], "R_claw": [57, 249], "S_air": [118, 302], "R_air": [-146, 251] };
-  var MOUTH = { "R_needles": [271, 232], "R_teeth": [271, 216], "R_frenzy": [282, 210], "R_twist": [281, 203], "R_fling": [358, 214], "R_trophy": [316, 212], "S_palm": [268, 162], "S_bite": [260, 158], "S_thrust": [350, 160], "S_offer": [350, 168], "S_crush": [262, 168], "S_cackle": [262, 150], "F_cord": [290, 189], "F_over": [289, 311], "F_carve": [267, 194], "F_shove": [159, 195], "F_staple": [275, 190], "F_proud": [258, 161], "F_boot": [425, 171], "L_power": [290, 186], "L_kneel": [215, 150], "F_point": [289, 143], "F_roar": [266, 132], "F_laugh": [215, 183], "F_angry": [233, 190], "F_furious": [285, 182], "F_stressed": [233, 210], "F_tired": [103, 205], "F_beaten": [124, 235], "F_sad": [119, 208], "F_hit": [400, 168], "F_saw": [327, 200], "F_calm2": [195, 172], "L_calm": [262, 187], "L_laugh": [343, 165], "L_angry": [280, 188], "L_furious": [347, 183], "L_stressed": [284, 172], "L_tired": [364, 170], "L_beaten": [238, 197], "L_sad": [202, 180], "L_windup": [274, 225], "L_swing": [286, 190], "L_jab": [258, 185], "L_heavy": [413, 207], "L_swing3": [355, 180], "L_upper": [227, 222], "L_kick": [250, 198], "L_launch": [314, 123], "L_wind": [290, 186], "L_block": [309, 213], "L_round": [313, 196], "S_calm": [296, 174], "S_angry": [301, 172], "S_furious": [399, 194], "S_stressed": [247, 175], "S_tired": [305, 175], "S_beaten": [363, 177], "S_sad": [307, 173], "S_laugh": [390, 169], "S_cross": [265, 167], "S_hit": [252, 174], "S_block": [300, 188], "S_jab": [367, 170], "S_heavy": [368, 180], "S_mic": [405, 166], "S_wind": [320, 180], "S_windup": [430, 185], "S_kick": [287, 166], "S_round": [287, 170], "S_boom": [262, 183], "S_fire": [407, 193], "S_dance": [293, 178], "R_calm": [282, 222], "R_angry": [282, 225], "R_furious": [282, 222], "R_stressed": [292, 215], "R_tired": [378, 218], "R_beaten": [412, 245], "R_sad": [249, 208], "R_peace": [237, 203], "R_hit": [273, 131], "R_block": [282, 218], "R_jab": [344, 218], "R_heavy": [390, 228], "R_wind": [281, 213], "R_kick": [269, 207], "R_round": [280, 205], "R_low": [410, 285], "R_raise": [278, 277], "R_slam": [306, 228], "R_laugh": [279, 216], "R_claw": [304, 290], "R_throw": [338, 225], "R_stab": [265, 240], "S_air": [404, 188], "R_air": [126, 171], "S_flat": [87, 74], "R_flat": [65, 127] };
+  var CHEST = { "C_kup": [0, 344], "C_kstab": [0, 357], "C_kslash": [0, 366], "C_khigh": [0, 344], "C_klow": [0, 365], "C_bottle": [0, 344], "C_slate": [0, 344], "C_clap": [0, 357], "C_film": [0, 387], "C_calm": [-6, 379], "C_angry": [0, 378], "C_furious": [0, 365], "C_stressed": [0, 378], "C_tired": [0, 319], "C_beaten": [0, 375], "C_sad": [0, 330], "C_laugh": [0, 387], "C_chamber": [0, 366], "C_kick": [0, 355], "C_round": [0, 335], "C_air": [0, 268], "C_flat": [0, 134], "C_kneel": [0, 296], "C_jab": [0, 366], "C_windup": [0, 344], "C_heavy": [0, 357], "C_upper": [0, 344], "C_block": [0, 278], "C_hit": [0, 346], "R_frenzy": [49, 355], "R_needles": [49, 380], "R_twist": [55, 363], "R_teeth": [49, 368], "R_trophy": [37, 351], "R_fling": [61, 362], "S_palm": [11, 351], "S_bite": [19, 375], "S_thrust": [43, 351], "S_offer": [7, 370], "S_crush": [22, 410], "S_cackle": [-11, 416], "S_calm": [28, 343], "S_angry": [24, 343], "S_stressed": [-5, 351], "S_furious": [75, 331], "S_tired": [28, 370], "S_beaten": [62, 364], "S_sad": [-56, 368], "S_laugh": [42, 330], "S_cross": [24, 328], "S_hit": [-30, 350], "S_block": [-10, 351], "S_jab": [37, 321], "S_mic": [28, 332], "S_heavy": [52, 326], "S_wind": [13, 316], "S_windup": [29, 335], "R_calm": [28, 335], "R_angry": [10, 325], "S_kick": [-10, 364], "S_round": [-17, 388], "R_furious": [28, 334], "R_stressed": [19, 302], "R_tired": [30, 308], "R_beaten": [28, 283], "R_sad": [10, 323], "R_block": [14, 332], "R_hit": [-97, 363], "R_peace": [33, 322], "R_wind": [-9, 304], "R_jab": [56, 330], "R_heavy": [51, 301], "R_kick": [47, 323], "R_raise": [37, 332], "R_low": [33, 278], "R_slam": [18, 313], "R_round": [-28, 316], "S_boom": [-65, 351], "S_fire": [41, 312], "S_dance": [74, 371], "R_laugh": [20, 292], "R_throw": [36, 309], "R_stab": [13, 274], "R_claw": [57, 249], "S_air": [118, 302], "R_air": [-146, 251] };
+  var MOUTH = { "C_kup": [267, 179], "C_kstab": [359, 121], "C_kslash": [167, 126], "C_khigh": [158, 359], "C_klow": [291, 109], "C_bottle": [274, 163], "C_slate": [352, 170], "C_clap": [359, 121], "C_film": [221, 98], "C_calm": [198, 120], "C_angry": [196, 121], "C_furious": [291, 109], "C_stressed": [188, 117], "C_tired": [247, 123], "C_beaten": [191, 114], "C_sad": [225, 122], "C_laugh": [221, 98], "C_chamber": [172, 128], "C_kick": [210, 123], "C_round": [152, 119], "C_air": [171, 91], "C_flat": [134, 59], "C_kneel": [294, 132], "C_jab": [167, 126], "C_windup": [236, 122], "C_heavy": [359, 121], "C_upper": [158, 180], "C_block": [255, 121], "C_hit": [210, 88], "R_needles": [271, 232], "R_teeth": [271, 216], "R_frenzy": [282, 210], "R_twist": [281, 203], "R_fling": [358, 214], "R_trophy": [316, 212], "S_palm": [268, 162], "S_bite": [260, 158], "S_thrust": [350, 160], "S_offer": [350, 168], "S_crush": [262, 168], "S_cackle": [262, 150], "F_cord": [290, 189], "F_over": [289, 311], "F_carve": [267, 194], "F_shove": [159, 195], "F_staple": [275, 190], "F_proud": [258, 161], "F_boot": [425, 171], "L_power": [290, 186], "L_kneel": [215, 150], "F_point": [289, 143], "F_roar": [266, 132], "F_laugh": [215, 183], "F_angry": [233, 190], "F_furious": [285, 182], "F_stressed": [233, 210], "F_tired": [103, 205], "F_beaten": [124, 235], "F_sad": [119, 208], "F_hit": [400, 168], "F_saw": [327, 200], "F_calm2": [195, 172], "L_calm": [262, 187], "L_laugh": [343, 165], "L_angry": [280, 188], "L_furious": [347, 183], "L_stressed": [284, 172], "L_tired": [364, 170], "L_beaten": [238, 197], "L_sad": [202, 180], "L_windup": [274, 225], "L_swing": [286, 190], "L_jab": [258, 185], "L_heavy": [413, 207], "L_swing3": [355, 180], "L_upper": [227, 222], "L_kick": [250, 198], "L_launch": [314, 123], "L_wind": [290, 186], "L_block": [309, 213], "L_round": [313, 196], "S_calm": [296, 174], "S_angry": [301, 172], "S_furious": [399, 194], "S_stressed": [247, 175], "S_tired": [305, 175], "S_beaten": [363, 177], "S_sad": [307, 173], "S_laugh": [390, 169], "S_cross": [265, 167], "S_hit": [252, 174], "S_block": [300, 188], "S_jab": [367, 170], "S_heavy": [368, 180], "S_mic": [405, 166], "S_wind": [320, 180], "S_windup": [430, 185], "S_kick": [287, 166], "S_round": [287, 170], "S_boom": [262, 183], "S_fire": [407, 193], "S_dance": [293, 178], "R_calm": [282, 222], "R_angry": [282, 225], "R_furious": [282, 222], "R_stressed": [292, 215], "R_tired": [378, 218], "R_beaten": [412, 245], "R_sad": [249, 208], "R_peace": [237, 203], "R_hit": [273, 131], "R_block": [282, 218], "R_jab": [344, 218], "R_heavy": [390, 228], "R_wind": [281, 213], "R_kick": [269, 207], "R_round": [280, 205], "R_low": [410, 285], "R_raise": [278, 277], "R_slam": [306, 228], "R_laugh": [279, 216], "R_claw": [304, 290], "R_throw": [338, 225], "R_stab": [265, 240], "S_air": [404, 188], "R_air": [126, 171], "S_flat": [87, 74], "R_flat": [65, 127] };
+  Object.assign(FX, { "X_tiedL": [714, 694, 268, 682], "X_tiedLb": [714, 694, 268, 682], "X_tiedLc": [714, 694, 268, 682], "X_tiedLh": [534, 340, 200, 272], "X_tiedF": [548, 711, 270, 699], "X_tiedFb": [548, 711, 270, 699], "X_tiedFc": [548, 711, 270, 699], "X_tiedFh": [368, 340, 160, 286], "X_tiedS": [679, 680, 334, 668], "X_tiedSb": [679, 680, 334, 668], "X_tiedSc": [679, 680, 334, 668], "X_tiedSh": [499, 340, 284, 276], "X_tiedR": [564, 664, 286, 652], "X_tiedRb": [564, 664, 286, 652], "X_tiedRc": [564, 664, 286, 652], "X_tiedRh": [384, 340, 214, 282], "X_kaboom1": [471, 483, 202.6, 438.6], "X_kaboom2": [471, 481, 202.6, 436.6], "X_hole": [550, 320, 237, 268], "X_blade": [446, 156, 265, 81], "X_camcorder": [386, 236, 190, 130], "X_tripod": [386, 676, 172, 652], "X_bottle": [180, 386, 90, 220], "X_bulb": [136, 266, 68, 8] });
 
   // src/letters.js
   var LETTERS = { L_power: [192, 335, 82, 99], L_kneel: [200, 318, 82, 102], L_angry: [183, 344, 76, 90], L_beaten: [128, 291, 87, 124], L_block: [225, 329, 97, 114], L_calm: [165, 329, 82, 98], L_flat: [332, 91, 99, 90], L_furious: [205, 305, 116, 130], L_heavy: [244, 281, 143, 129], L_jab: [161, 353, 70, 85], L_kick: [154, 339, 91, 97], L_laugh: [288, 339, 76, 96], L_launch: [306, 233, 131, 152], L_round: [232, 272, 127, 145], L_sad: [131, 315, 89, 112], L_stressed: [174, 327, 95, 104], L_swing: [212, 285, 94, 123], L_swing3: [198, 295, 104, 120], L_tired: [212, 289, 100, 117], L_upper: [152, 377, 79, 99], L_wind: [192, 335, 82, 99], L_windup: [203, 327, 93, 127], X_jeep1: [350, 366, 176, 66], X_jeep2: [343, 384, 184, 74], X_jeep3: [341, 384, 186, 74] };
@@ -7270,11 +7457,11 @@ void main(){
     }
     // ---- pictures: poses load in the order they are likely to be needed ----
     load() {
-      const names = [...Object.keys(POSES), ...Object.keys(FX), "Z_jungle"].filter((n) => n !== "X_flask");
+      const names = [...Object.keys(POSES), ...Object.keys(FX), "Z_jungle", "Z_roxy", "Z_basement"].filter((n) => n !== "X_flask" && (TEST || !ROSTER[n[0]]?.soon));
       this.jobs = [...names, ...names.filter((n) => ROSTER[n[0]]).flatMap((n) => [1, 2, 3].map((k) => n + k))];
       this.left = this.total = this.jobs.length;
       const next = () => {
-        const on = (n2) => this.a.some((a) => a.w === n2[0]) ? 0 : /_(calm2?|laugh)$|^F_proud$|^S_boom$|^Z_jungle$/.test(n2) ? 1 : n2[1] === "_" && !/\d$/.test(n2) ? 2 : 3;
+        const on = (n2) => this.a.some((a) => a.w === n2[0]) ? 0 : /_(calm2?|laugh)$|^F_proud$|^S_boom$|^Z_/.test(n2) ? 1 : n2[1] === "_" && !/\d$/.test(n2) ? 2 : 3;
         let at2 = 0;
         for (let i2 = 1; i2 < this.jobs.length; i2++) if (on(this.jobs[i2]) < on(this.jobs[at2])) at2 = i2;
         const [n] = this.jobs.splice(at2, 1);
@@ -7288,7 +7475,7 @@ void main(){
         i.onload = () => {
           this.img[n] = i;
           for (const a of this.a) if (n.startsWith(a.pose)) a.key = "";
-          if (n === "Z_jungle") this.onScene?.(i);
+          if (n[0] === "Z") this.onScene?.(i, n.slice(2));
           if (n === "X_head") this.view.headPic = i;
           this.view.pics = this.img;
           fin();
@@ -7326,6 +7513,7 @@ void main(){
       Object.assign(a, { x: a.home, y: 0, vx: 0, vy: 0, rot: 0, w_: 0, pose: ROSTER[a.w].idle, at: 9, hold: 0, jig: 0, flash: 0, down: 0, air: false, out: false, tx: null, act: 0, taunt: 0, combo: 0, comboT: 0, choke: 0, moodT: 0, z: 0, hide: false, squash: 0, saw: 0, key: "", face: 0, lift: 0, tilt: 0, press: 0, sink: false, sick: 0, spikes: 0, sawn: 0, pins: 0 });
     }
     fresh(match2) {
+      this.room = this.cam = null;
       if (match2) this.a.forEach((a) => {
         a.dmg = a.bump = a.scars = a.mark = 0;
       });
@@ -7465,6 +7653,21 @@ void main(){
       on("JACKPOT", (d) => {
         me(d).turn.spec = true;
         if (live()) this.aura(me(d), 0.8);
+      });
+      on("FILM", (d) => {
+        if (live() && this.view.m && !this.view.m.lesson) this.lands.push({ k: "film", side: d.side, t: 0 });
+      });
+      on("FILM_PLAY", (d) => {
+        if (live()) this.lands.push({ k: "encore", side: d.side, n: d.left, t: 0 });
+      });
+      on("FILM_CUT", (d) => {
+        const v = me(d), a = this.a[1 - d.side];
+        if (!live()) return;
+        if (idle(v)) this.cheer(v, 0.7);
+        if (idle(a)) {
+          this.put(a, "C_angry", 0.6);
+          a.jig = 0.5;
+        }
       });
       on("HEX", (d) => {
         if (live() && this.view.m && !this.view.m.lesson) this.lands.push({ k: "pins", side: d.side, t: 0 });
@@ -7740,6 +7943,8 @@ void main(){
       if (l.k !== "junk") this.a.forEach((a) => this.up(a));
       if (l.k === "block") return this.block(l.side);
       if (l.k === "clash") return this.clash(l.p);
+      if (l.k === "film") return this.takeTwo(this.a[l.side], this.a[1 - l.side]);
+      if (l.k === "encore") return this.encore(this.a[l.side], this.a[1 - l.side], l.n);
       if (l.k === "pins") return this.pinCushion(this.a[l.side], this.a[1 - l.side]);
       if (l.k === "fruit") return this.forbidden(this.a[l.side], this.a[1 - l.side]);
       if (l.k === "chop") return this.chopShop(this.a[l.side], this.a[1 - l.side]);
@@ -8803,6 +9008,7 @@ void main(){
         this.landing = 0.25;
         this.dkT = 0;
         this.pal = null;
+        this.room = this.cam = null;
         a.act = 0;
         a.face = 0;
         a.tx = null;
@@ -9183,6 +9389,581 @@ void main(){
         this.word("CARVED UP!", v.x - 80 * d, -780, 130, "#ff2f25");
       });
     }
+    // ---- SCUM ----
+    clapper(a, v, p) {
+      const d = a.dir;
+      a.act = 0.75;
+      this.landing = Math.max(this.landing, 0.6);
+      this.put(a, "C_slate", 0.2);
+      this.snd("heavewhoosh", 0.5, 1.1);
+      this.later(0.17, () => {
+        this.reach(a, v, "C_clap", 70);
+        this.put(a, "C_clap", 0.4);
+        this.hit(v, "heavy", { by: a, p: p * 1.05, dir: d, y: -500 });
+        this.snd("clang", 0.5, 1.5);
+        this.snd("smack", 1, 1.5);
+        this.spark(v.x - 40 * d, -500, 14, "#fff");
+        this.word("ACTION!", v.x * 0.6, -790, 120, "#ffd23f");
+      });
+    }
+    slasher(a, v, p) {
+      const d = a.dir;
+      a.act = 0.85;
+      this.landing = Math.max(this.landing, 0.7);
+      this.put(a, "C_klow", 0.16);
+      this.snd("stab", 0.5, 1.5);
+      this.later(0.14, () => {
+        this.reach(a, v, "C_kslash", 150);
+        this.put(a, "C_kslash", 0.22);
+        this.hit(v, "claw", { by: a, p: p * 0.8, dir: d, y: -440, hold: true });
+        this.slash(v.x, -440, 28 * d, 620);
+        this.gush(v.x, -440, 22, d, 1.1);
+      });
+      this.later(0.3, () => this.put(a, "C_kup", 0.14));
+      this.later(0.44, () => {
+        this.reach(a, v, "C_kstab", 190);
+        this.put(a, "C_kstab", 0.36);
+        this.hit(v, "claw", { by: a, p, dir: d, y: -360 });
+        this.slash(v.x, -380, -32 * d, 760);
+        this.gush(v.x, -380, 34, d, 1.2);
+        this.splashLens(0.8);
+      });
+    }
+    ejectBlade(a, v, p) {
+      const d = a.dir;
+      a.act = 1;
+      this.landing = Math.max(this.landing, 0.85);
+      a.tx = clamp4(v.x - 900 * d, -this.half + 130, this.half - 130);
+      this.put(a, "C_kstab", 0.34);
+      this.snd("ui", 0.8, 1.6);
+      this.later(0.3, () => {
+        const X = a.x + 430 * d, Y = -434;
+        this.put(a, "C_heavy", 0.5);
+        a.vx = -240 * d;
+        this.snd("shot", 0.9, 1.3);
+        this.snd("heavewhoosh", 0.8, 1.7);
+        this.spark(X, Y, 14, "#ffe9a0");
+        this.burst(X, Y, 120, "#ffe13a");
+        this.shake(0.4);
+        const T = 0.1;
+        this.shoot("X_blade", [X, Y], [v.x - 30 * d, -400], T, { d, s: 0.66 });
+        this.later(T, () => {
+          this.hit(v, "stab", { by: a, p: p * 1.3, dir: d, y: -400 });
+          this.hit(v, "heavy", { by: a, p, dir: d, y: -400, quiet: true });
+          this.gush(v.x, -400, 46, d, 1.3);
+          this.gush(v.x, -400, 18, -d, 0.9);
+          this.splashLens(1);
+          this.prop("X_blade", { x: v.x, y: -400, d, s: 0.66, life: 0.75, fade: 0.12, fn: (q) => {
+            q.x = v.x - 95 * d;
+            q.y = v.y - 395;
+            q.r = -0.06 * d;
+          } });
+        });
+      });
+    }
+    jagerBomb(a, v, p) {
+      const d = a.dir;
+      a.act = 1.1;
+      this.landing = Math.max(this.landing, 1);
+      a.tx = clamp4(v.x - 720 * d, -this.half + 130, this.half - 130);
+      this.put(a, "C_bottle", 0.36);
+      this.snd("glug", 0.8, 0.9);
+      this.later(0.34, () => {
+        this.put(a, "C_heavy", 0.5);
+        this.snd("heavewhoosh", 0.8, 1.1);
+        const T = 0.26;
+        this.shoot("X_bottle", [a.x + 250 * d, -520], [v.x, -440], T, { s: 0.62, w: 26 * d, arc: 120, r: 3 });
+        this.later(T, () => {
+          this.hit(v, "bolt", { by: a, p: p * 0.85, dir: d, y: -430 });
+          this.snd("shatter", 1, 0.9);
+          this.snd("sizzle", 0.8, 0.8);
+          this.blast(v, 1.05);
+          this.embers(v.x, -400, 34, ["#ff7a1a", "#ffd23f", "#9fe86a", "#fff3b0"]);
+          ["X_kaboom1", "X_kaboom2"].forEach((n, i) => this.prop(n, { x: v.x, y: 30, s: 1.35, life: 0.13, t: -i * 0.13 }));
+          for (let i = 0; i < 4; i++) this.prop("X_fire" + (i % 3 + 1), { x: v.x, y: 30, s: 1.35 - i * 0.16, life: 0.12, t: -0.26 - i * 0.11, back: 1 });
+          this.shake(1.2);
+          this.word("CHEERS!", v.x * 0.6, -800, 140, "#ff9a2b");
+        });
+      });
+    }
+    filming(v) {
+      const f = this.view.m?.boards[1 - v.i];
+      return !!f && f.film > 0;
+    }
+    // Take Two!: the slate, the camera, two cuts for the lens. The tripod stays on them for as long as it films
+    takeTwo(a, v) {
+      const d = a.dir, len = 2.5;
+      this.super = a.i;
+      this.hush?.(1200);
+      a.act = v.act = len;
+      a.tx = a.home;
+      v.tx = v.x = v.home;
+      this.front = a.i;
+      this.put(a, "C_slate", 0.5);
+      a.squash = -0.1;
+      this.put(v, v.w + "_stressed", 1.4);
+      this.snd("laugh", 0.6, 0.7);
+      if (!this.props.some((p) => p.n === "X_tripod" && p.life > p.t)) this.prop("X_tripod", { x: -30 * d, y: -46, d, s: 0.52, life: 99, back: 1, fn: (p) => {
+        if (p.t > 3 && !this.filming(v)) p.life = 0;
+      } });
+      this.later(0.32, () => {
+        this.put(a, "C_clap", 0.3);
+        this.snd("clonk", 1, 1.5);
+        this.snd("smack", 0.7, 1.4);
+      });
+      this.later(0.7, () => {
+        this.put(a, "C_film", 0.7);
+        this.record(len - 0.75);
+        this.zx = v.x;
+        this.zoom = 1.12;
+      });
+      this.later(1.3, () => {
+        this.static();
+        this.put(a, "C_khigh", 0.2);
+      });
+      ["C_kslash", "C_kstab"].forEach((n, i) => this.later(1.42 + i * 0.3, () => {
+        this.reach(a, v, n, 160);
+        this.put(a, n, 0.28);
+        this.hit(v, i ? "stab" : "claw", { by: a, p: 1.25, dir: d, y: -420 + i * 40, hold: true });
+        this.slash(v.x, -400, i ? 24 : -32, 640);
+        this.gush(v.x, -400, 28, d, 1.1);
+      }));
+      this.later(2.1, () => {
+        this.static();
+        a.x = a.tx = a.home;
+        this.put(a, "C_laugh", 0.5);
+        this.snd("laugh", 0.9, 0.65);
+      });
+      this.later(len + 0.02, () => {
+        this.super = -1;
+        this.landing = 0.15;
+        a.act = v.act = 0;
+        a.hold = 0;
+      });
+    }
+    encore(a, v, n) {
+      const d = a.dir, P = ["C_kslash", "C_kick", "C_kstab", "C_heavy", "C_kslash"], k = clamp4(n + 1, 2, 5), t0 = 0.5, len = t0 + k * 0.2 + 0.75;
+      this.super = a.i;
+      a.act = v.act = len;
+      v.tx = v.x = v.home;
+      a.tx = a.home;
+      this.front = a.i;
+      this.record(len - 0.1);
+      this.cam.play = 1;
+      this.static();
+      this.put(a, "C_laugh", 0.4);
+      this.put(v, v.w + "_stressed", 0.6);
+      for (let i = 0; i < k; i++) this.later(t0 + i * 0.2, () => {
+        const last2 = i === k - 1, q = last2 ? "C_kstab" : P[i];
+        if (!last2) this.static(0.035);
+        this.reach(a, v, q, q[2] === "k" && q !== "C_kick" ? 160 : 40);
+        this.put(a, q, 0.19);
+        this.hit(v, last2 ? "heavy" : i & 1 ? "heavy" : "claw", { by: a, p: last2 ? 1.6 : 1, dir: d, y: -470 + i * 40, hold: !last2 });
+        this.gush(v.x, -400, last2 ? 50 : 22, d, 1.1);
+        if (last2) this.shake(1.3);
+      });
+      this.later(len, () => {
+        this.super = -1;
+        this.landing = 0.25;
+        a.act = v.act = 0;
+        a.hold = 0;
+        a.tx = a.home;
+      });
+    }
+    // his basement: one bulb, one chair, a shelf of tapes. While room is set, the stage is down there.
+    down(on, tape) {
+      this.static();
+      if (!on) {
+        this.room = null;
+        return;
+      }
+      this.room = { t: 0 };
+      if (tape) this.record(tape);
+    }
+    cellar(x, dt) {
+      const R = this.room;
+      if (!R) return;
+      R.t += dt;
+      const im = this.img.Z_basement;
+      x.fillStyle = "#0b090c";
+      x.fillRect(-4e3, -4e3, 8e3, 8e3);
+      if (!im) return;
+      x.save();
+      x.scale(1, -1);
+      x.drawImage(im, 0, 0, 1600, 660, -1040, 1040, 2080, 858);
+      x.restore();
+      x.drawImage(im, 0, 700, 1600, 300, -1040, 255, 2080, 390);
+      x.drawImage(im, -1040, -1040, 2080, 1300);
+    }
+    bulbLight(x) {
+      if (!this.room) return;
+      const im = this.img.X_bulb, r = this.set.calm ? 0 : Math.sin(this.room.t * 2.6) * 0.13, flick = this.set.calm || this.room.t % 1.7 > 0.1 ? 1 : 0.55, L = 330, bx = -Math.sin(r) * L, by = -1050 + Math.cos(r) * L, g2 = x.createRadialGradient(bx * 1.6, by + 330, 120, bx * 1.6, by + 330, 900);
+      g2.addColorStop(0, `rgba(4,2,6,${(1 - flick) * 0.4})`);
+      g2.addColorStop(0.55, `rgba(4,2,6,${0.1 + (1 - flick) * 0.4})`);
+      g2.addColorStop(1, "rgba(4,2,6,.72)");
+      x.fillStyle = g2;
+      x.fillRect(-4e3, -4e3, 8e3, 8e3);
+      x.save();
+      x.globalCompositeOperation = "lighter";
+      const h = x.createRadialGradient(bx, by, 0, bx, by, 520);
+      h.addColorStop(0, `rgba(255,214,130,${0.55 * flick})`);
+      h.addColorStop(0.25, `rgba(255,170,70,${0.16 * flick})`);
+      h.addColorStop(1, "rgba(255,150,40,0)");
+      x.fillStyle = h;
+      x.fillRect(bx - 520, by - 520, 1040, 1040);
+      x.restore();
+      if (im) {
+        x.save();
+        x.translate(0, -1050);
+        x.rotate(r);
+        x.fillStyle = "#0b0a0d";
+        x.fillRect(-5, -600, 10, 760);
+        x.drawImage(im, -68, 130);
+        x.restore();
+      }
+    }
+    tie(v, X, life) {
+      const flip = v.w === "L" ? 1 : v.dir === ROSTER[v.w].nat ? 1 : -1, p = this.prop("X_tied" + v.w, { x: X, y: 0, d: flip, s: 1, life, back: 1, jig: 0, fn: (q, dt) => {
+        q.jig *= Math.exp(-dt * 8);
+        const k = this.set.calm ? 0 : q.jig;
+        q.r = Math.sin(q.t * 46) * 0.035 * k + Math.sin(q.t * 9) * 6e-3;
+        q.x = X + Math.sin(q.t * 61) * 9 * k;
+      } });
+      return p;
+    }
+    knife(a, v, c, X, i, d, big) {
+      const y = -410 + i * 53 % 130 - 40;
+      a.x = a.tx = X - d * (big ? 520 : 500 - i % 3 * 14);
+      this.put(a, "C_kstab", 9);
+      a.tilt = 0.25 * d;
+      c.jig = 1.5;
+      this.freeze(big ? 0.16 : 0.035);
+      this.shake(big ? 1.4 : 0.6);
+      this.snd("gore", this.loud(a.i) * 0.9, 1 + i % 4 * 0.07);
+      this.snd("stab", this.loud(a.i) * 0.8, 0.9 + i % 3 * 0.1);
+      this.gush(X, y, big ? 70 : 24, d, 1.1);
+      this.gush(X, y, big ? 40 : 14, -d, 0.9);
+      this.spark(X - 60 * d, y, 5, "#ffd9d9");
+      this.zoom = 1 + Math.min(0.2, 0.05 + i * 0.012);
+      this.zx = X;
+      if (i % 2 || big) this.splashLens(big ? 1.8 : 0.8 + i * 0.07);
+      v.bump = Math.min(0.4, v.bump + 0.03);
+      this.count(a, 1);
+      this.talk = null;
+    }
+    scene(a, v, S, d, n, t0) {
+      const X = 190 * d, W2 = v.w;
+      let c;
+      this.put(a, "C_furious", 1);
+      this.put(v, W2 + "_stressed", 1);
+      S(t0, () => {
+        this.dkT = 1;
+        this.dark = 1;
+        this.snd("clonk", 1, 0.5);
+        this.snd("bass", 0.8, 0.6);
+      });
+      S(t0 + 0.3, () => {
+        this.down(1);
+        v.hide = true;
+        v.air = false;
+        v.y = v.rot = v.vx = v.vy = 0;
+        v.x = v.tx = X;
+        a.x = a.tx = X - d * 640;
+        a.face = 0;
+        this.put(a, "C_film", 9);
+        c = this.chair = this.tie(v, X, 99);
+        this.dkT = 0;
+        this.dark = 0;
+        this.snd("laugh", 0.8, 0.7);
+        this.say(a, "Smile for the camera.");
+      });
+      S(t0 + 1, () => {
+        this.static();
+        this.talk = null;
+        a.said = true;
+        a.comboT = Math.max(a.comboT, 0.1);
+        this.record(99);
+        this.snd("ui", 1, 0.6);
+        this.put(a, "C_klow", 9);
+        a.x = a.tx = X - d * 470;
+        c.jig = 0.7;
+      });
+      let t = t0 + 1.42;
+      S(t - 0.2, () => this.put(a, "C_khigh", 9));
+      for (let i = 0; i < n; i++) {
+        const g2 = Math.max(0.13, 0.34 - i * 0.035);
+        S(t, () => {
+          this.knife(a, v, c, X, i, d);
+          if (i === 3) {
+            c.n = "X_tied" + W2 + "b";
+            this.static();
+          }
+        });
+        S(t + g2 * 0.5, () => {
+          a.tilt = 0;
+          this.put(a, i & 1 ? "C_kup" : "C_khigh", 9);
+        });
+        t += g2;
+      }
+      return t;
+    }
+    finalTake(a, v) {
+      const d = a.dir, S = (t, f) => this.later(t, f), end = this.scene(a, v, S, d, 9, 0.05);
+      S(end + 0.12, () => {
+        this.put(a, "C_kup", 9);
+        this.snd("heavewhoosh", 1, 0.5);
+      });
+      S(end + 0.5, () => this.knife(a, v, this.chair, 190 * d, 9, d, 1));
+      S(end + 0.62, () => this.word("CUT!", 0, -800, 190, "#ffd23f"));
+      S(end + 0.95, () => {
+        a.tilt = 0;
+        this.down(0);
+        this.cam = null;
+        this.chair.life = 0;
+        v.hide = false;
+        v.x = v.home;
+        a.x = a.tx = v.x - 330 * d;
+        this.put(a, "C_heavy", 0.5);
+        this.hit(v, "upper", { by: a, p: 1.6, dir: d, y: -420 });
+        this.gush(v.x, -400, 60, d, 1.3);
+        this.gibs(v.x, -400, 7, d);
+        if (!this.set.calm) this.white = 0.3;
+      });
+    }
+    basementHell(a, v) {
+      const d = a.dir, X = v.home, G = X * 0.55, C = ["#ff5a1a", "#ffd23f", "#c4000f"];
+      this.put(a, "C_klow", 1);
+      this.put(v, v.w + "_stressed", 1.2);
+      this.snd("laugh", 0.9, 0.6);
+      const hole = (life, z) => this.prop("X_hole", { x: X, y: 34, s: z, life, back: 1, fade: 0.2, fn: (p) => {
+        p.s = z * out(Math.min(1, p.t * 5));
+      } });
+      this.later(0.3, () => {
+        hole(1, 1.4);
+        this.shake(1.2);
+        this.snd("boom", 1, 0.6);
+        this.dust(X, 18);
+      });
+      this.later(0.42, () => {
+        v.x = X;
+        v.sink = true;
+        this.put(v, ROSTER[v.w].hurt, 1);
+        this.snd("heavewhoosh", 1, 0.5);
+        this.prop(null, { life: 0.5, fn: (p) => {
+          v.y = 820 * (p.t / 0.5) ** 2;
+          v.x = X + Math.sin(p.t * 50) * 6;
+        } });
+        a.sink = true;
+        a.x = a.tx = X - 210 * d;
+        this.put(a, "C_kstab", 1);
+        this.prop(null, { life: 0.5, t: -0.1, fn: (p) => {
+          a.y = 820 * (p.t / 0.4) ** 2;
+        } });
+      });
+      this.later(1, () => {
+        this.down(1);
+        a.sink = v.sink = false;
+        a.y = v.y = 0;
+        v.x = v.tx = G + 120 * d;
+        a.x = a.tx = v.x - 420 * d;
+        this.put(a, "C_furious", 1);
+        this.put(v, v.w + "_stressed", 1);
+        this.snd("clonk", 1, 0.5);
+      });
+      ["C_kslash", "C_kstab", "C_kick", "C_kslash", "C_kstab", "C_kstab"].forEach((n, i) => {
+        const t = 1.28 + i * 0.19;
+        this.later(t - 0.08, () => i && this.put(a, i & 1 ? "C_kup" : "C_khigh", 0.3));
+        this.later(t, () => {
+          v.act = 2;
+          v.y = 0;
+          v.air = false;
+          this.reach(a, v, n, n === "C_kick" ? 40 : 170);
+          this.put(a, n, 0.3);
+          this.hit(v, i > 3 ? "claw" : "stab", { by: a, p: 1.1, dir: d, y: -470 + i * 37, hold: true });
+          this.slash(v.x, -430 + i * 14, i & 1 ? -34 : 30, 640);
+          this.gush(v.x, -400, 26, i & 1 ? -d : d, 1.1);
+          v.x = v.tx = G + 120 * d;
+          if (i & 1) this.splashLens(1);
+        });
+      });
+      this.later(2.5, () => {
+        this.down(0);
+        hole(0.9, 1.4);
+        a.x = a.tx = a.home;
+        a.hide = true;
+        v.x = X;
+        v.y = -30;
+        this.hit(v, "bolt", { by: a, p: 1.6, dir: d, y: -200 });
+        v.vx = 90 * d;
+        v.vy = -1900;
+        v.w_ = 8 * d;
+        this.gibs(X, -120, 8, 1);
+        this.gush(X, -120, 70, d, 1.4);
+        this.embers(X, -200, 40, C);
+        this.word("BASEMENT HELL!", X * 0.5, -760, 120, "#ff9a2b");
+        this.shake(1.6);
+        if (!this.set.calm) this.white = 0.3;
+      });
+      this.later(2.75, () => {
+        a.hide = false;
+        a.x = a.tx = X * 0.1;
+        a.sink = true;
+        this.put(a, "C_laugh", 2);
+        this.snd("laugh", 1, 0.65);
+        this.prop(null, { life: 0.22, fn: (p) => {
+          a.y = 700 * (1 - out(Math.min(1, p.t / 0.2)));
+        } });
+        hole(0.5, 0.9).x = X * 0.1;
+      });
+      this.later(3.05, () => {
+        a.sink = false;
+        a.y = 0;
+      });
+    }
+    record(t) {
+      this.cam = { t: 0, life: t, cut: 0 };
+      this.snd("ui", 0.8, 0.6);
+    }
+    // the stage is seen through his camcorder
+    static(t = 0.16) {
+      if (this.cam) this.cam.cut = t;
+      this.snd("crack", 0.5, 1.6);
+    }
+    finalCut(a, v, o, S, d) {
+      this.put(a, "C_furious", 9);
+      const X = 190 * d, W2 = v.w, end = this.scene(a, v, S, d, 8, 0.5);
+      S(end + 0.15, () => {
+        this.put(a, "C_kup", 9);
+        this.snd("heavewhoosh", 1, 0.45);
+      });
+      S(end + 0.62, () => {
+        a.x = a.tx = X - d * 440;
+        this.put(a, "C_kslash", 9);
+        this.slash(X, -470, 3 * d, 1900);
+        this.snd("axe", 1, 0.9);
+        this.snd("crunch", 1.2, 0.7);
+        this.snd("gore", 1.2, 0.8);
+        this.freeze(0.3);
+        this.white = this.set.calm ? 0 : 0.35;
+        this.shake(2);
+        this.chair.n = "X_tied" + W2 + "c";
+        this.chair.jig = 1.5;
+        this.gush(X, -500, 90, d, 1.5);
+        this.gush(X, -500, 60, -d, 1.2);
+        this.fount = { x: X, y: -480, t: 1.5 };
+        this.splashLens(2);
+        this.prop("X_tied" + W2 + "h", { x: X, y: -520, d: this.chair.d, s: 1, life: 0.55, vx: -120 * d, vy: -1250, w: -7 * d, fn: (p, dt) => {
+          p.vy += 3400 * dt;
+          if (Math.random() < 0.7) this.gush(p.x, p.y, 2, 0, 0.5);
+        } });
+      });
+      S(end + 1.2, () => {
+        this.static();
+        a.x = a.tx = X - d * 640;
+        this.put(a, "C_laugh", 9);
+        this.snd("laugh", 1.1, 0.65);
+        this.prop("X_tied" + W2 + "h", { d: this.chair.d, s: W2 === "R" ? 0.72 : 0.8, life: 99, fn: (p) => {
+          const P = POSES.C_laugh;
+          p.x = a.x + d * (414 - P[2]);
+          p.y = -(P[3] - 214) + Math.sin(p.t * 9) * 6;
+          p.r = Math.sin(p.t * 9) * 0.05;
+          if (Math.random() < 0.12) this.gush(p.x, p.y + 20, 1, 0, 0.1);
+        } });
+        this.shoutOut(o, "THAT IS A WRAP!");
+      });
+      S(end + 2.3, () => this.snd("laugh", 0.9, 0.58));
+    }
+    tape(x, X, Y, w, h, dt) {
+      const c = this.cam;
+      if (!c) return;
+      c.t += dt;
+      c.cut = Math.max(0, c.cut - dt);
+      if (c.t > c.life || this.super < 0 && !this.over) {
+        this.cam = null;
+        return;
+      }
+      const calm = this.set.calm, al = Math.min(1, c.t * 6, (c.life - c.t) * 6), z = clamp4(Math.min(w, h * 1.4) * 0.05, 9, 26), m = z * 0.8;
+      x.save();
+      x.beginPath();
+      x.rect(X, Y, w, h);
+      x.clip();
+      x.globalAlpha = al;
+      x.globalCompositeOperation = "color";
+      x.fillStyle = "rgba(120,140,150,.3)";
+      x.fillRect(X, Y, w, h);
+      x.globalCompositeOperation = "source-over";
+      const g2 = x.createRadialGradient(X + w / 2, Y + h / 2, Math.min(w, h) * 0.3, X + w / 2, Y + h / 2, Math.max(w, h) * 0.68);
+      g2.addColorStop(0, "rgba(0,0,0,0)");
+      g2.addColorStop(1, `rgba(0,0,0,${this.room ? 0.3 : 0.5})`);
+      x.fillStyle = g2;
+      x.fillRect(X, Y, w, h);
+      this.snow ||= canvas(128, 128, (q) => {
+        const d = q.createImageData(128, 128);
+        for (let i = 0; i < d.data.length; i += 4) {
+          const v = Math.random() * 255;
+          d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+          d.data[i + 3] = 255;
+        }
+        q.putImageData(d, 0, 0);
+      });
+      const n = (s) => {
+        x.globalAlpha = al * s;
+        const q = Math.max(150, w / 4), ox = calm ? 0 : Math.random() * q, oy = calm ? 0 : Math.random() * q;
+        x.imageSmoothingEnabled = false;
+        for (let i = X - ox; i < X + w; i += q) for (let j = Y - oy; j < Y + h; j += q) x.drawImage(this.snow, i, j, q, q);
+        x.imageSmoothingEnabled = true;
+      };
+      n(0.06);
+      if (c.cut > 0) n(calm ? 0.15 : 0.55);
+      x.globalAlpha = al * 0.16;
+      x.fillStyle = "#000";
+      for (let j = Y; j < Y + h; j += 4) x.fillRect(X, j, w, 1.4);
+      if (!calm) {
+        x.globalAlpha = al * 0.1;
+        x.fillStyle = "#fff";
+        x.fillRect(X, Y + c.t * 0.37 % 1 * h, w, h * 0.035);
+      }
+      x.globalAlpha = al * 0.9;
+      x.strokeStyle = "#f2f5f8";
+      x.lineWidth = Math.max(1.5, z * 0.13);
+      const L = z * 1.5;
+      for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+        const px = i ? X + w - m : X + m, py = j ? Y + h - m : Y + m;
+        x.beginPath();
+        x.moveTo(px + (i ? -L : L), py);
+        x.lineTo(px, py);
+        x.lineTo(px, py + (j ? -L : L));
+        x.stroke();
+      }
+      const f = c.t * 30 | 0, two = (q) => String(q).padStart(2, "0"), T = Y + h - m - z * 0.75;
+      x.font = `800 ${z}px ${FONT3}`;
+      x.textBaseline = "middle";
+      x.lineJoin = "round";
+      x.lineWidth = z * 0.22;
+      x.strokeStyle = "#000";
+      const put = (s, px, q) => {
+        x.textAlign = q;
+        x.strokeText(s, px, T);
+        x.fillStyle = "#f2f5f8";
+        x.fillText(s, px, T);
+      };
+      put(c.play ? "PLAY" : "REC", X + m + z * 1.6, "left");
+      put(`00:0${f / 30 | 0}:${two(f % 30)}`, X + w - m - z * 0.5, "right");
+      if (c.play) {
+        x.fillStyle = "#f2f5f8";
+        x.beginPath();
+        x.moveTo(X + m + z * 0.7, T - z * 0.38);
+        x.lineTo(X + m + z * 1.4, T);
+        x.lineTo(X + m + z * 0.7, T + z * 0.38);
+        x.fill();
+      } else if (calm || c.t % 1 < 0.6) {
+        x.fillStyle = "#ff3b30";
+        x.beginPath();
+        x.arc(X + m + z, T, z * 0.34, 0, 7);
+        x.fill();
+      }
+      x.restore();
+    }
     reach(a, v, pose, deep) {
       const c = POSES[pose]?.[4] ? Math.abs(POSES[pose][4]) * a.dir : a.dir * 260, to = v.x - a.dir * (95 - deep) - c;
       a.trail = a.x;
@@ -9260,13 +10041,14 @@ void main(){
       a.comboT = 2.1;
       a.pop = 1;
       const was = a.combo - n, w = WORDS.findLast((w2) => w2[0] > was && w2[0] <= a.combo) || (a.combo > 30 && (a.combo / 10 | 0) > (was / 10 | 0) ? [25, a.combo + " HITS!"] : null);
-      if (w) this.word(w[1], this.a[1 - a.i].x * 0.5, -800, Math.min(150, 96 + a.combo * 3), HOT[Math.min(4, WORDS.indexOf(w) < 0 ? 4 : WORDS.indexOf(w))]);
+      if (w && !this.cam?.play) this.word(w[1], this.a[1 - a.i].x * 0.5, -800, Math.min(150, 96 + a.combo * 3), HOT[Math.min(4, WORDS.indexOf(w) < 0 ? 4 : WORDS.indexOf(w))]);
     }
     // ---- match point ----
     win(side, last2) {
       const a = this.a[side], v = this.a[1 - side], R = ROSTER[a.w], [wind, heavy, round] = R.ko;
       this.q = [];
       this.props = [];
+      this.room = this.cam = null;
       this.super = -1;
       this.theme = 0;
       this.pal = null;
@@ -10232,6 +11014,7 @@ void main(){
         x.fillStyle = `rgba(6,0,10,${this.dark})`;
         x.fillRect(-4e3, -4e3, 8e3, 8e3);
       }
+      this.cellar(x, this.tick || 0);
       for (const a of this.a) if (a.choke && !this.over) {
         const al = Math.min(1, a.choke * 4);
         x.fillStyle = `rgba(255,246,214,${0.15 * al})`;
@@ -10264,7 +11047,7 @@ void main(){
         x.drawImage(im, -P[2], -P[3]);
         x.restore();
       };
-      if (!this.over) for (const a of this.a) this.platter(x, a);
+      if (!this.over && !this.room) for (const a of this.a) this.platter(x, a);
       this.draws(x, 0);
       const [p, q] = this.a, first = this.front === 1 ? [p, q] : [q, p];
       if (c && !c.bird) {
@@ -10281,6 +11064,7 @@ void main(){
         bird();
       }
       this.draws(x, 1);
+      this.bulbLight(x);
       for (let k = 0; k < 2; k++) {
         x.fillStyle = k ? RED[1] : RED[0];
         x.beginPath();
@@ -10587,6 +11371,7 @@ void main(){
         if (!a.out && a.down <= 0) this.say(a, l.s);
       }
       if (this.over) this.over.t += dt;
+      this.tick = dt;
       this.view.finale = !!this.over;
       if (this.stop > 0) {
         this.stop -= dt;
@@ -10612,12 +11397,14 @@ void main(){
         x.fillRect(A.x, A.y, A.w, A.h);
       }
       x.save();
+      const near = this.room && !A.band ? 1.27 : 1;
       x.translate(cx + sx, f.y + sy);
-      x.scale(k * z, k * z);
+      x.scale(k * z * near, k * z * near);
       x.translate(-this.zx * (z - 1), 0);
       this.world(x);
       x.restore();
       this.drawLens(x, A.x, A.y, A.w, A.h);
+      this.tape(x, A.x, A.y, A.w, A.h, dt);
       for (const a of this.a) if (a.comboT > 0 && a.combo > 1) {
         const n = a.combo + " HITS", gap = A.y + A.h - A.floor, s = (A.band ? Math.min(24, gap * 0.72) : clamp4(A.w * 0.085, 17, 62)) * (1 + (this.set.calm ? 0 : a.pop * (A.band ? 0.16 : 0.55))), al = Math.min(1, a.comboT * 3), Y = A.band ? A.floor + gap * 0.56 : A.clear + s * 0.35, R = a.i, X = R ? A.x + A.w - 8 : A.x + 8, c = A.band ? "#ffd23f" : HOT[Math.min(4, 1 + (a.combo / 4 | 0))];
         this.text(x, n, X, Y, s, c, 0, al, R ? "right" : "left");
@@ -10706,10 +11493,18 @@ void main(){
       x.fillStyle = "#08020a";
       x.globalAlpha = u;
       x.fillRect(0, 0, w, h);
-      const s = Math.max(w / A.w, h / A.h), J = V2.club.set === "jungle" && V2.club.jungle;
+      const s = Math.max(w / A.w, h / A.h), J = V2.club.pic, S = V2.club.shot;
       if (J) {
-        const q = Math.max(w / 1672, fy / 770, (h - fy) / 171) * 1.02;
-        x.drawImage(J, w / 2 - 836 * q + sx * 0.4, fy - 770 * q + sy * 0.4, 1672 * q, 941 * q);
+        const q = Math.max(w / S.w, fy / S.foot, S.fade ? 0 : (h - fy) / (S.h - S.foot)) * 1.02;
+        x.drawImage(J, w / 2 - S.w / 2 * q + sx * 0.4, fy - S.foot * q + sy * 0.4, S.w * q, S.h * q);
+        const E = fy + (S.h - S.foot) * q + sy * 0.4;
+        if (S.fade && E < h + 20) {
+          const g2 = x.createLinearGradient(0, E - 70 * q, 0, E - 4);
+          g2.addColorStop(0, S.dark + "00");
+          g2.addColorStop(1, S.dark);
+          x.fillStyle = g2;
+          x.fillRect(0, E - 70 * q, w, h);
+        }
       } else x.drawImage(V2.bg, A.x * V2.dpr, A.y * V2.dpr, A.w * V2.dpr, A.h * V2.dpr, w / 2 - A.w * s / 2 + sx * 0.4, fy - (A.floor - A.y) * s + sy * 0.4, A.w * s, A.h * s);
       {
         const M = MOOD[V2.mood?.who];
@@ -10728,12 +11523,16 @@ void main(){
       x.fillStyle = `rgba(20,0,10,${0.45 * u})`;
       x.fillRect(0, 0, w, h);
       if (this.rays > 0 && !this.set.calm) this.raysAt(x, w / 2 + this.rx * k, fy - 330 * k, Math.max(w, h), Math.max(w, h), this.rays < 0.3);
-      x.translate(w / 2 + sx, fy + sy);
-      x.scale(k * z, k * z);
+      {
+        const near = this.room && tall ? 1.3 : 1;
+        x.translate(w / 2 + sx, fy + sy);
+        x.scale(k * z * near, k * z * near);
+      }
       this.world(x);
       x.restore();
       x.save();
       this.drawLens(x, 0, 0, w, h);
+      this.tape(x, 0, h * (tall ? 0.06 : 0.07) * u, w, h * (1 - (tall ? 0.12 : 0.14) * u), this.tick || 0);
       if (this.white > 0 && !this.set.calm) {
         x.fillStyle = `rgba(255,255,255,${Math.min(1, this.white * 1.6)})`;
         x.fillRect(0, 0, w, h);
@@ -10747,7 +11546,8 @@ void main(){
         const u2 = o.t - (o.t0 ||= o.t);
         this.text(x, o.say, w / 2, bar + Math.min(w * 0.065, 66), Math.min(w * 0.1, h * 0.13, 100) * (this.set.calm ? 1 : 1 + Math.max(0, 0.14 - u2) * 6 + 0.02 * Math.sin(u2 * 20)), "#ff2f25", -0.03, 1);
       }
-      if (o.t > 4.2) this.text(x, ROSTER[this.a[o.side].w].name.toUpperCase() + " WINS", w / 2, h - bar - Math.min(w * 0.05, 40), Math.min(w * 0.08, 58), "#ffe13a", 0, Math.min(1, (o.t - 4.2) * 4));
+      const won = ROSTER[this.a[o.side].w].wonAt || 4.2;
+      if (o.t > won) this.text(x, ROSTER[this.a[o.side].w].name.toUpperCase() + " WINS", w / 2, h - bar - Math.min(w * 0.05, 40), Math.min(w * 0.08, 58), "#ffe13a", 0, Math.min(1, (o.t - won) * 4));
       x.restore();
     }
   };
@@ -10816,6 +11616,7 @@ void main(){
     ["runF", "Last saw standing", "Finish the run as Freakshow", (c) => c.run && c.who === "F"],
     ["runS", "Roadkill", "Finish the run as Lilith", (c) => c.run && c.who === "S"],
     ["runR", "Sacrifice", "Finish the run as Razakel", (c) => c.run && c.who === "R"],
+    ["runC", "Snuff film", "Finish the run as SCUM", (c) => c.run && c.who === "C"],
     ["pure", "No second chances", "Finish the run without a retry", (c) => c.run && !c.cont]
   ].map(([id, name, how, test]) => ({ id, name, how, test }));
   var RANK = ["", "WARM", "HOT", "FREAKY", "INSANE", "BIO FREAK"];
@@ -10872,12 +11673,13 @@ void main(){
     { name: "The toxic yard", line: "Do not touch the barrels.", cpu: "tough", speed: "normal", tint: "rgba(70,200,40,.15)" },
     { name: "The main event", line: "Everybody came to see somebody bleed.", cpu: "boss", speed: "hard", tint: "rgba(190,40,220,.17)" }
   ];
-  var RIVALS = { L: ["F", "S", "R", "F"], F: ["L", "R", "S", "L"], S: ["L", "R", "F", "L"], R: ["F", "S", "L", "F"] };
+  var RIVALS = { L: ["S", "R", "C", "F"], F: ["R", "S", "C", "L"], S: ["L", "R", "F", "C"], R: ["F", "S", "L", "C"], C: ["S", "L", "R", "F"] };
   var ENDING = {
     L: { title: "King of the coop", lines: ["The last saw goes quiet.", "The cock climbs on top of the speakers and screams at the lights.", "Nobody in the building argues with him. Or with Lyonz."], pose: "L_laugh", pal: "M_side" },
     F: { title: "Last saw standing", lines: ["Feathers are still coming down.", "Freakshow lets the chainsaw run until the tank is empty.", "Then the crowd starts asking for one more."], pose: "F_laugh", pal: "F_saw" },
     S: { title: "Dancing in the bloodsplatter", lines: ["The Jeep is parked in what used to be the front row.", "Lilith turns the boombox all the way up and dances on the hood.", "Nobody asks for the keys."], pose: "S_laugh", pal: "S_dance" },
-    R: { title: "Surprise. Sacrifice.", lines: ["The floor finally closes.", "Razakel counts the dolls. There are more than there were this morning.", "One of them is still trying to rap."], pose: "R_laugh", pal: "R_peace" }
+    R: { title: "Surprise. Sacrifice.", lines: ["The floor finally closes.", "Razakel counts the dolls. There are more than there were this morning.", "One of them is still trying to rap."], pose: "R_laugh", pal: "R_peace" },
+    C: { title: "That is a wrap", lines: ["The red light on the camera goes out.", "SCUM wipes his hands on his jersey and takes the tape.", "The Gorefather never needs a second take."], pose: "C_laugh", pal: "C_furious" }
   };
 
   // src/screens.js
@@ -10889,7 +11691,7 @@ void main(){
     return e;
   };
   var num2 = (n) => Math.round(n).toLocaleString("en-US");
-  var ABOUT = { L: { tag: "Brings a live cock to a fist fight", finish: "Chopped in half" }, F: { tag: "Never met a problem a chainsaw could not solve", finish: "Sawed in half" }, S: { tag: "Turn it up, then get out of the road", finish: "Run over with the Jeep" }, R: { tag: "Something under the bed does what she says", finish: "Dragged under" } };
+  var ABOUT = { L: { tag: "Brings a live cock to a fist fight", finish: "Chopped in half" }, F: { tag: "Never met a problem a chainsaw could not solve", finish: "Sawed in half" }, S: { tag: "Turn it up, then get out of the road", finish: "Run over with the Jeep" }, R: { tag: "Something under the bed does what she says", finish: "Dragged under" }, C: { tag: "The Gorefather. Leader of LSP. Nobody leaves the plaza", finish: "Final cut" } };
   var Screens = class {
     constructor(fight2, set2, sfx2) {
       Object.assign(this, { fight: fight2, set: set2, sfx: sfx2, jobs: [], raf: 0 });
@@ -10913,7 +11715,7 @@ void main(){
     select(kind) {
       const S = this.set;
       $("sel-title").textContent = kind === "2p" ? "1 v 1: pick your fighters" : "Pick your fighter";
-      $("sel-note").textContent = kind === "run" ? "Four fights, each tougher than the last." : kind === "2p" ? "Two controllers: each player picks with their own." : "Four fighters. Pick yours, then pick who gets hurt.";
+      $("sel-note").textContent = kind === "run" ? "Four fights, each tougher than the last." : kind === "2p" ? "Two controllers: each player picks with their own." : (ORDER.length === 5 ? "Five" : "Four") + " fighters. Pick yours, then pick who gets hurt.";
       this.kind = kind;
       $("sel-level").hidden = kind !== "cpu";
       $("sel-go").textContent = kind === "run" ? "Start the run" : "Fight";
@@ -10939,7 +11741,7 @@ void main(){
         b.setAttribute("aria-pressed", on);
         this.art(b.querySelector(".art"), on ? k + "_laugh" : ROSTER[k].idle);
       }
-      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (R.team ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". The Goth Girl makes their gems fall for him." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["Special", R.moves[R.special - 1].name], ["Freak Meter", R.superName], ["6 chain", R.six || R.grand[0]], ["Finisher", ABOUT[w].finish]].map(([k, v]) => {
+      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (SHE(w) ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". The Goth Girl makes their gems fall for him." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "C" ? ". Films his attacks and plays them back." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["Special", R.moves[R.special - 1].name], ["Freak Meter", R.superName], ["6 chain", R.six || R.grand[0]], ["Finisher", ABOUT[w].finish]].map(([k, v]) => {
         const r = el2("span", "mv");
         r.append(el2("i", "", k), el2("em", "", v));
         return r;
@@ -10972,7 +11774,7 @@ void main(){
     face(w) {
       const c = this.fight.portrait(ROSTER[w].idle, 0), h = Math.round(c.height * 0.42), o = document.createElement("canvas");
       o.width = o.height = 72;
-      const [fx2] = { L: [0.5], F: [0.5], S: [0.62], R: [0.6] }[w];
+      const [fx2] = { L: [0.5], F: [0.5], S: [0.62], R: [0.6], C: [0.5] }[w];
       o.getContext("2d").drawImage(c, c.width * fx2 - h / 2, 0, h, h, 0, 0, 72, 72);
       o.setAttribute("aria-hidden", "true");
       return o;
@@ -11098,7 +11900,10 @@ void main(){
     }
     toast(m) {
       const e = $("toast");
-      e.replaceChildren(this.medal(m));
+      const p = el2("div", "pill");
+      p.append(el2("i"), el2("b", "", m.name));
+      p.title = m.how;
+      e.replaceChildren(p);
       e.hidden = false;
       e.classList.remove("in");
       void e.offsetWidth;
@@ -11106,7 +11911,7 @@ void main(){
       clearTimeout(this.tt);
       this.tt = setTimeout(() => {
         e.hidden = true;
-      }, 2600);
+      }, 2200);
       this.sfx("medal", 0.9);
     }
     // ---- how to play ----
@@ -11237,10 +12042,10 @@ void main(){
     document.body.style.setProperty("--k", Math.min(1.5, Math.max(1, h / 390)));
     const a = view.L.arena, c = $2("coach").style;
     {
-      const t = $2("toast").style, tw = Math.min(260, a.w - 12);
-      t.width = tw + "px";
-      t.left = a.x + (a.w - tw) / 2 + "px";
-      t.top = a.y + 6 + "px";
+      const t = $2("toast").style, b1 = view.L.b[1], nx = view.L.next[0], up = view.L.tall;
+      t.width = (up ? nx.w : a.w) + "px";
+      t.left = (up ? nx.x : a.x) + "px";
+      t.top = (up ? b1.y + b1.h + 19 : a.y + 4) + "px";
     }
     const n = view.L.next[0];
     if (view.L.tall) {
@@ -11267,7 +12072,7 @@ void main(){
   };
   var clear = () => pads.forEach((p) => p.clear());
   function begin(players, names, opt = {}) {
-    match = new Match(bus, { seed: seed2(), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "R"), ...opt });
+    match = new Match(bus, { seed: seed2(), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "R"), films: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "C"), ...opt });
     view.names = names;
     view.shown = [0, 0];
     acc = 0;
@@ -11287,10 +12092,10 @@ void main(){
   var fighting = () => mode === "play" && lesson < 0;
   var stand = (w, q, tint = null) => {
     foe = q;
-    const jungle = SHE(w) || SHE(q);
-    fight.cast(w, q, jungle ? null : tint);
+    const home = [w, q].map((k) => LSP(k) ? "roxy" : SHE(k) ? "jungle" : ""), set_ = home[0] || home[1] || "club";
+    fight.cast(w, q, set_ === "club" ? tint : null);
     songs?.cast(w, q);
-    view.club.scene(jungle ? "jungle" : "club");
+    view.club.scene(set_);
   };
   var sfx = (n, g2 = 1, r = 1, d = 0) => {
     const q = audio.quiet;
@@ -12191,7 +12996,7 @@ void main(){
         view.punch = Math.max(view.punch, 0.8);
         audio.play("boom", 0.7, 0.9, 0, 0.3);
       }
-      const how = micHow, css = { L: "#d9b3ff", F: "#ffb04a", S: "#b9ff5c", R: "#ff9de6" }[w], N = nameOf(w).toUpperCase(), tell = () => flip ? view.flash(N + (how === "record" ? " STEALS THE MIC!" : " HAS THE MIC!"), "Rap battle: ♫ " + title2, css) : view.pop(human(1) ? seat : 0, N, "♫ " + title2, { css, light: "#fff" }, 7);
+      const how = micHow, css = { L: "#d9b3ff", F: "#ffb04a", S: "#b9ff5c", R: "#ff9de6", C: "#7fb8e8" }[w], N = nameOf(w).toUpperCase(), tell = () => flip ? view.flash(N + (how === "record" ? " STEALS THE MIC!" : " HAS THE MIC!"), "Rap battle: ♫ " + title2, css) : view.pop(human(1) ? seat : 0, N, "♫ " + title2, { css, light: "#fff" }, 7);
       if (match.phase === "count" && match.t > 0 || rounds.up) songNote = tell;
       else tell();
     };
@@ -12206,7 +13011,7 @@ void main(){
     view.listen(bus);
     audio.listen(bus, human);
     fight.listen(bus);
-    fight.onScene = (im) => view.club.photo(im);
+    fight.onScene = (im, name) => view.club.photo(im, name);
     fight.load();
     sync();
     if (d?.match) {
