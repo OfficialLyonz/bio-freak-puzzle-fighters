@@ -180,7 +180,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <p id="pin-how"><b>Pin Cushion! (Razakel only).</b> Her 6 hit move: chain 6 or more and the rival's tank becomes her voodoo doll for 12 seconds. The spots she just burst get pinned over there, and every new burst of hers pins the same spots again. A pinned gem hangs in the air and cannot join a Reactor, so holes open up under it. Way out: burst a pinned gem to pull the pin and throw it back for +2 attack. When time runs out, the pins drop and everything falls.</p>
 <p id="fruit-how"><b>Forbidden Fruit! (Lilith only).</b> Her 6 hit move: chain 6 or more and three poison apples grow in the rival's tank for 12 seconds. An apple joins any color it touches, so it is a tempting way to finish a big crystal. But if an apple goes off in a burst, that burst's attack hits the one who bit it. Way out: burst crystals right beside an apple, without it, to knock it loose. Left alone, apples rot and seal the crystals around them.</p>
 <p id="chop-how"><b>Chop Shop! (Freakshow only).</b> His 6 hit move: chain 6 or more and he saws the rival's tank down the middle. The two halves trade places and get stapled back together. For 12 seconds nothing joins across the cut, and a Reactor on the line falls apart. Every burst he makes rips out a staple for +2 attack. Hit by it? Burst crystals that touch the cut to pull the staples yourself. When all six are out, the tank is whole again.</p>
-<p id="crush-how"><b>I Can Fix Her! (Lyonz only).</b> His 6 hit move: chain 6 or more and the Goth Girl shows up before the combo lands. For 12 seconds up to five of the rival's gems, in the colour they have most of, fall for him: a locked heart sits on them, so they cannot join or burst. Every burst he makes breaks a heart, and bursting her colour breaks them all. Each broken heart is +1 attack, or +2 when her colour breaks it, and the gem seals up. Hit by it? Burst beside a heart to set it free.</p>
+<p id="crush-how"><b>I Can Fix Her! (Lyonz only).</b> She shows up when he is getting hurt: once enough attacks have landed on him, the Goth Girl steps in and picks him back up. For 10 seconds up to three of the rival's gems, in the colour they have most of, fall for him: a locked heart sits on them, so they cannot join or burst. Every burst he makes breaks a heart, and bursting her colour breaks them all. Each broken heart is +1 attack, and the gem seals up. Hit by it? Burst beside a heart to set it free.</p>
 <p id="rally-how"><b>Saw Rally (Team LSP only).</b> One of their gems in every 7 pairs carries the LSP logo. Burst it and its saw blade drops on top of the rival's crystals. Every pair that lands, it grinds down one row and seals the gems it touches. The number in the middle is how many pairs are left before it hits the floor and blows. Burst anything right beside the blade and it flies back to the other tank, one size bigger. Every return makes the blast worse: 2 capsules at size 1, up to 10 at size 5. It can come back to its owner too.</p>
 <p id="heads-how"><b>Shrunken heads (Lilith and Razakel only).</b> Some of her gems wear a head. Burst one and it eats the rival's fullest crystal, leaves one small gem behind and hangs on her necklace. A 2 chain eats two, a 3 chain eats three, and a 4 chain or longer also shrinks the rival's whole tank for 10 seconds. Burst the same colour as a head she is wearing and it slams them as extra attack. Hit by one? Burst the small gem first and you get that power back.</p>
 <p id="credits"><b>Music.</b> The winning fighter's songs play, and each one carries on from where it was cut off.<br>Lyonz: CHICKENHEADS; The Goth Girl In Fishnets Can Spit In My Mouth.<br>Freakshow: Underground Massacre; Let The Chainsaw Sing (feat. Plan Z).<br>Lilith The Sinful: Bullets N Bass; Forbidden Fruit.<br>Razakel: Surprise, Sacrifice!; Lois Lane (with The Slice Girls).<br>SCUM: The Gorefather; PIGS (feat. Insane Poetry).<br>Smallz One: Victim; Lately.<br><b>Sounds.</b> Many fight sounds are edited and layered from "Oculus Audio Pack 01" by Oculus VR, LLC (developers.meta.com/vr/downloads/package/oculus-audio-pack-1), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Others come from public domain recordings.</p><p>Touching crystals of one colour share their liquid. At 100% they burst. A 2 by 2 square fuses into a Reactor that holds 125% and hits harder. Bursts splash +10 onto other colours, and leave a droplet worth +8 to your next crystal. Sealed capsules open after three turns, or when you burst beside them. Every group you burst locks its colour into the Blood Reels on stage. Three of a kind is a jackpot: +30 Freak Meter. Three different is a mix: +8. It is never luck, only what you burst. Your Freak Meter fires at 100%. You lose when the green entry lane is blocked. After 45 seconds, attacks start to grow. After two and a half minutes comes the Meltdown: capsules rain on both tanks.</p></section>
@@ -583,12 +583,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // Only the one without the mic is dealt record gems: turn `first` of the round, `back` turns after losing the mic, then `every` turns. `lead` and `stay` keep the winner's song from flickering.
     // Burst it in a turn that chains `chain` or more and it also skips to your other song and lifts your attacks by `boost`. The rival's own record takes it all back.
     record: { first: 6, back: 4, every: 9, lead: 5, stay: 540, ticks: 900, chain: 3, boost: 1.25 },
-    // I Can Fix Her!, only for Lyonz: a 6 hit combo brings the Goth Girl. For `ticks` up to `most` of the rival's gems of the colour they have most of fall for him:
+    // I Can Fix Her!, only for Lyonz: taking hits brings the Goth Girl: once `hurt` capsules have landed on him since her last visit she steps in. For `ticks` up to `most` of the rival's gems of the colour they have most of fall for him:
     // locked, they neither join nor burst. Each of his bursts breaks one heart, her colour breaks them all: `pay` attack each, `payHers` in her colour, and the gem seals up
     // for `seal` turns. The rival frees one by bursting beside it.
-    crush: { size: 6, ticks: 720, most: 5, pay: 1, payHers: 2, seal: 1 },
+    crush: { hurt: 36, ticks: 600, most: 3, pay: 1, payHers: 1, seal: 1 },
     // Near misses: a turn that reaches `from` but not the trick takes one off what the next trick needs, `most` off at the lowest (6, then 5, then 4). The trick itself puts it back to 6.
-    near: { from: 3, most: 2 },
+    near: { size: 6, from: 3, most: 2 },
     // Chop Shop!, only for Freakshow: a 6 hit combo saws the rival's tank in half. The halves trade places and are stapled back together for `ticks`. Nothing joins across the cut.
     // Each of his bursts rips out a staple for `pay` attack; the rival pulls one with every group burst against the cut. No staples left, and the tank is whole again.
     // `room`: rows that must be free above the half that lands under the entry lane, or the halves stay where they are.
@@ -693,7 +693,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       superName: "Revenge of the Cock",
       superAct: "monsterRooster",
       superLen: 2.55,
-      six: "I Can Fix Her!"
+      hit: "I Can Fix Her!"
     },
     F: {
       name: "Freakshow",
@@ -872,7 +872,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       nat: 1,
       color: "#eb8cc0",
       ink: "#ff9ed2",
-      idle: "O_calm",
+      pet: true,
+      idle: "O_smoke",
       guard: "O_block",
       hurt: "O_hit",
       air: "O_air",
@@ -891,7 +892,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       finishLen: 7.8,
       wonAt: 6.1,
       taunt: "You can hear the purr from backstage.",
-      wind: ["O_chamber", "O_clawup", "O_clawup", "O_furious", "O_furious", "O_chamber", "O_clawup"],
+      wind: ["O_chamber", "O_clawup", "O_clawup", "O_angry", "O_block", "O_chamber", "O_clawup"],
+      fury: "O_block",
+      // her _furious picture is the web pull: only for Tangled Up
       quick: [{ pose: "O_kick", kind: "kick" }, { pose: "O_claw", kind: "claw", deep: 40 }, { pose: "O_round", kind: "kick", deep: 40 }],
       moves: [
         { name: "Low Kick", pose: "O_kick", kind: "kick" },
@@ -2162,7 +2165,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var TICK = 1e3 / 60;
   var Board = class {
     constructor(side, level) {
-      Object.assign(this, { side, level, primedTrick: 0, tank: emptyTank(), pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, director: false, film: 0, takes: [], encore: 0, witch: false, prowl: 0, prowlOn: false, cat: null, paw: 0, pawT: -1, scared: 0, rally: false, blade: null, bladeIn: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, crush: 0, crushC: 0, size: 0, fused: 0, broke: 0, input: { soft: false } });
+      Object.assign(this, { side, level, primedTrick: 0, hurt: 0, tank: emptyTank(), pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, director: false, film: 0, takes: [], encore: 0, witch: false, prowl: 0, prowlOn: false, cat: null, paw: 0, pawT: -1, scared: 0, rally: false, blade: null, bladeIn: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, crush: 0, crushC: 0, size: 0, fused: 0, broke: 0, input: { soft: false } });
     }
     link(bus2, seq, flags) {
       for (const [k, v] of [["bus", bus2], ["seq", seq], ["flags", flags]]) Object.defineProperty(this, k, { value: v, configurable: true, writable: true });
@@ -2448,14 +2451,11 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     }
     // ---- I Can Fix Her! ----
     get need() {
-      return CFG.crush.size - this.primedTrick;
+      return CFG.near.size - this.primedTrick;
     }
     // the chain that brings the trick right now
     fixHer() {
-      if (this.crush) {
-        this.crush = CFG.crush.ticks;
-        return;
-      }
+      this.hurt = 0;
       const n = [0, 0, 0, 0];
       for (const g2 of this.foe.tank.g) if (g2 && !g2.s && !g2.r) n[g2.c]++;
       this.crush = CFG.crush.ticks;
@@ -2843,11 +2843,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         this.foe.curse.push({ n: Math.min(CFG.heads.most, this.chain), sq: this.chain >= CFG.heads.squeeze ? 1 : 0 });
         this.bite = 0;
       }
-      if (this.foe && (this.goth || this.saws || this.eve || this.hexer || this.director || this.witch)) {
+      if (this.foe && (this.saws || this.eve || this.hexer || this.director || this.witch)) {
         const s = this.size + (this.fused > 1 ? 1 : 0), N = CFG.near;
         if (s >= this.need) {
           this.primedTrick = 0;
-          if (this.goth) this.fixHer();
           if (this.saws) this.chopShop();
           if (this.eve) this.tempt();
           if (this.hexer) this.cushion();
@@ -2902,6 +2901,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         }
       }
       this.emit("GARBAGE_RECEIVE", { strength: n });
+      if (this.goth && this.foe && !this.crush && (this.hurt += n) >= CFG.crush.hurt) this.fixHer();
       this.after = "garbage";
       this.fall(d, ids, 14, starts);
     }
@@ -8503,7 +8503,7 @@ void main(){
       on("REACTOR_FUSE", (d) => {
         const a = me(d);
         if (live() && idle(a)) {
-          this.put(a, a.w + "_furious", 0.7);
+          this.put(a, ROSTER[a.w].fury || a.w + "_furious", 0.7);
           this.aura(a, 0.7);
           this.ring(a.x, -20, 420, "#ffe13a");
         }
@@ -9224,6 +9224,51 @@ void main(){
         this.muzzle(a, v, p * 0.95, true);
       });
     }
+    pets(dt) {
+      for (const a of this.a) {
+        if (!ROSTER[a.w].pet) {
+          a.pet = null;
+          continue;
+        }
+        const busy = this.super >= 0 || this.over || this.room || a.out || this.landing > 0 && a.hide, B = this.view.m?.boards[a.i], out2 = B?.prowl > 0 || B?.prowlOn, d = a.dir, spot = a.home - 222 * d, gone = a.home - 900 * d, p = a.pet ||= { x: spot, al: 0, d, run: 0 };
+        if (out2) {
+          p.x = gone;
+          p.al = 0;
+          continue;
+        }
+        p.al += ((busy ? 0 : 1) - p.al) * (1 - Math.exp(-dt * 9));
+        const to = a.air || a.down > 0 ? spot - 90 * d : spot, k = to - p.x, v = Math.min(Math.abs(k), dt * 950);
+        p.go = Math.abs(k) > 6;
+        if (p.go) {
+          p.x += Math.sign(k) * v;
+          p.run += dt * 14;
+          p.d = Math.sign(k);
+        } else p.d = d;
+        if (a.pose === "O_smoke" && !busy && !a.air && a.down <= 0 && this.much && (p.puff = (p.puff || 0) - dt) <= 0) {
+          p.puff = 0.16;
+          this.bits.push({ k: "q", x: a.x + 99 * d, y: a.y - 516, vx: rnd3(14, -14), vy: rnd3(-70, -110), r: rnd3(7, 4), t: 0, life: rnd3(1.9, 1.2) });
+        }
+      }
+    }
+    petDraw(x) {
+      this.litCats();
+      for (const a of this.a) {
+        const p = a.pet;
+        if (!p || p.al < 0.02) continue;
+        const n = p.go ? ["Ycat4", "Ycat1", "Ycat3", "Ycat1"][Math.floor(p.run) % 4] : "Ycat1", im = this.img[n], P = FX[n], b = this.set.calm || p.go ? 0 : Math.sin(this.t * 2.7 + a.i) * 0.014;
+        if (!im) continue;
+        x.save();
+        x.globalAlpha = p.al;
+        x.fillStyle = "rgba(0,0,0,.42)";
+        x.beginPath();
+        x.ellipse(p.x, 4, 96, 13, 0, 0, 7);
+        x.fill();
+        x.translate(p.x, 4);
+        x.scale(p.d * 0.74, 0.74 * (1 + b));
+        x.drawImage(im, -P[2], -P[3]);
+        x.restore();
+      }
+    }
     catRuns(from, to, y0, time, o = {}) {
       const F2 = ["Ycat4", "Ycat1", "Ycat3", "Ycat1"], d = Math.sign(to - from);
       return this.prop("Ycat4", { x: from, y: y0, d, s: 1, vx: (to - from) / time, life: time, fn: (p) => {
@@ -9447,7 +9492,7 @@ void main(){
         this.word("TANGLED UP!", v.home * 0.5, -800, 120, "#ff9ed2", 1.1);
       });
       S2(1.3, () => {
-        this.put(a, "O_pull", 0.7);
+        this.put(a, "O_pull", 0.6);
         this.snd("squeal", 0.15, 0.7);
         this.prop(null, { life: 0.5, fn: (p) => {
           const u = smooth(Math.min(1, p.t / 0.45));
@@ -9456,9 +9501,27 @@ void main(){
           a.jig = 0.3;
         } });
       });
-      S2(1.55, () => {
-        this.put(a, "O_furious", 0.3);
-      });
+      {
+        const T = -1050, end = (p) => {
+          const u = smooth(clamp6((p.t - 0.55) / 0.16, 0, 1)), k = a.jig && p.t < 0.5 ? Math.sin(p.t * 70) * 5 : 0;
+          return [mix2(a.home + 72 * d, a.home + 20 * d, u), mix2(-304 + k, 8, u)];
+        };
+        S2(1.24, () => this.prop("X_thread", { life: 99, back: 1, fn: (p) => {
+          if (c.life < 99) p.life = 0;
+        }, draw: (x, p, im) => {
+          const [X0, Y0] = end(p), X1 = c.px, Y1 = T - 420, sag = 210 * (1 - smooth(clamp6(p.t / 0.2, 0, 1))) + 6 * Math.sin(p.t * 38) * Math.max(0, 1 - p.t), n = 26, at2 = (u) => [mix2(X0, X1, u), mix2(Y0, Y1, u) + Math.sin(u * Math.PI) * sag];
+          let q = at2(0);
+          for (let i = 1; i <= n; i++) {
+            const r = at2(i / n), L = Math.hypot(r[0] - q[0], r[1] - q[1]);
+            x.save();
+            x.translate(q[0], q[1]);
+            x.rotate(Math.atan2(r[1] - q[1], r[0] - q[0]) - Math.PI / 2);
+            x.drawImage(im, 0, i * 50, im.width, Math.min(L, 60), -9, 0, 18, L + 1);
+            x.restore();
+            q = r;
+          }
+        } }));
+      }
       const bat = (i, last2) => {
         const s = Math.sin(sw.a), cx = c.px - s * 950 * Z;
         v.x = v.tx = cx;
@@ -10355,6 +10418,11 @@ void main(){
         }
         x.globalAlpha = (p.al ?? 1) * (p.fade ? clamp6(Math.min(p.t / p.fade * 2, (p.life - p.t) / p.fade), 0, 1) : 1);
         if (p.add) x.globalCompositeOperation = "lighter";
+        if (p.draw) {
+          p.draw(x, p, im);
+          x.restore();
+          continue;
+        }
         const k = p.pulse && !this.set.calm ? 1 + Math.max(0, 0.16 - p.t) * 5 + 0.025 * Math.sin(p.t * 24) : 1;
         x.translate(p.x, p.y);
         x.rotate(p.r);
@@ -11418,9 +11486,9 @@ void main(){
       if (o.ko) v.out = true;
       const heavy = big > 0.55;
       this.wet = [X, Y, dir];
-      if (this.t - (this.wave0 ?? -9) > 0.8) {
-        this.wave0 = this.t;
-        this.wave = (this.wave || 0) + 1;
+      if (this.t - (this.blowT ?? -9) > 0.8) {
+        this.blowT = this.t;
+        this.blow = (this.blow || 0) + 1;
       }
       if (K.blood) {
         this.bloody(v, Y, heavy ? 2 : 1, big);
@@ -11888,7 +11956,7 @@ void main(){
       const cap = 420 * this.much, kx = this.reachOf(X, dir);
       for (let i = 0; i < n && this.blood.length < cap; i++) {
         const up = i % 4 === 0, low = i % 4 === 1, a = up ? -Math.PI / 2 + rnd3(0.6, -0.6) : rnd3(0.95, -0.75), v = rnd3(1500, 180) * pow;
-        this.blood.push({ x: X, y: Y, vx: (up ? Math.cos(a) * v * 0.6 : Math.cos(a) * v * dir) * kx * (low ? 0.22 : 1), vy: Math.sin(a) * v * (low ? 0.4 : 1) - 170, r: 3 + Math.random() ** 2.8 * 19, f: rnd3(66, -12), n: this.wave });
+        this.blood.push({ x: X, y: Y, vx: (up ? Math.cos(a) * v * 0.6 : Math.cos(a) * v * dir) * kx * (low ? 0.22 : 1), vy: Math.sin(a) * v * (low ? 0.4 : 1) - 170, r: 3 + Math.random() ** 2.8 * 19, f: rnd3(66, -12), n: this.blow });
       }
     }
     spark(X, Y, n, c) {
@@ -12029,7 +12097,7 @@ void main(){
         a.bed = null;
         return;
       }
-      if (!a.bed || a.bed.gone) a.bed = this.pool(a.x, 34, this.wave || (this.wave = 1));
+      if (!a.bed || a.bed.gone) a.bed = this.pool(a.x, 34, this.blow || (this.blow = 1));
       a.bed.to = Math.min(112, a.bed.to + dt * 95);
       a.bed.x += (a.x - a.bed.x) * (1 - Math.exp(-dt * 3));
     }
@@ -12092,7 +12160,7 @@ void main(){
         const back2 = Math.random() < 0.22 ? -1 : 1, a = -rnd3(1.25, 0.12), v = rnd3(1750, 800) * (0.62 + p * 0.3), m = 9, z = rnd3(12, 6), kx = this.reachOf(X, dir * back2);
         for (let i = 0; i < m && this.blood.length < cap; i++) {
           const q = Math.random(), u = v * (1 - q * 0.55), b = a + rnd3(0.13, -0.13) * (0.4 + q);
-          this.blood.push({ x: X, y: Y, vx: Math.cos(b) * u * dir * back2 * kx, vy: Math.sin(b) * u, r: 2 + z * Math.random() ** 1.6, f: rnd3(66, -12), n: this.wave });
+          this.blood.push({ x: X, y: Y, vx: Math.cos(b) * u * dir * back2 * kx, vy: Math.sin(b) * u, r: 2 + z * Math.random() ** 1.6, f: rnd3(66, -12), n: this.blow });
         }
       }
       this.mist(X, Y, 10 + p * 12, dir);
@@ -12157,7 +12225,7 @@ void main(){
       if (d > 0.82) return w + "_beaten";
       if (d > 0.64) return w + (a.behind && Math.sin(this.t * 0.9 + a.i) > 0.2 ? "_sad" : "_tired");
       if (d > 0.46) return w + "_stressed";
-      if (a.meter >= 80) return w + "_furious";
+      if (a.meter >= 80) return ROSTER[w].fury || w + "_furious";
       if (d > 0.2) return w + "_angry";
       return ROSTER[w].idle;
     }
@@ -12371,6 +12439,7 @@ void main(){
         a.wets = a.wets.filter((w) => w.t < 8);
       }
       for (const a of this.a) this.seep(a, dt);
+      this.pets(dt);
       for (const p of this.pools) {
         p.t += dt;
         if (p.t > 9 && !this.over) p.gone ||= 0.01;
@@ -12642,6 +12711,7 @@ void main(){
       };
       if (!this.over && !this.room) for (const a of this.a) this.platter(x, a);
       this.draws(x, 0);
+      if (!this.room) this.petDraw(x);
       const [p, q] = this.a, first = this.front === 1 ? [p, q] : [q, p];
       if (c && !c.bird) {
         this.body(x, p);
@@ -12682,7 +12752,13 @@ void main(){
         x.save();
         x.translate(b.x, b.y);
         x.globalAlpha = Math.min(1, (1 - u) * 3) * (b.k === "d" ? 0.26 : 1);
-        if (b.k === "m") {
+        if (b.k === "q") {
+          x.globalAlpha = Math.min(1, u * 6) * (1 - u) * 0.34;
+          x.fillStyle = "#d9d3dd";
+          x.beginPath();
+          x.arc(Math.sin(b.t * 3 + b.r) * 16 * u, 0, b.r + 24 * u, 0, TAU7);
+          x.fill();
+        } else if (b.k === "m") {
           x.fillStyle = "#c4152c";
           x.beginPath();
           x.arc(0, 0, b.r, 0, TAU7);
@@ -13327,7 +13403,7 @@ void main(){
         b.setAttribute("aria-pressed", on);
         this.art(b.querySelector(".art"), on ? k + "_laugh" : ROSTER[k].idle);
       }
-      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (SHE(w) ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". The Goth Girl makes their gems fall for him." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "C" ? ". Films his attacks and plays them back. His logo gems drop a saw blade in their tank." : "") + (w === "O" ? ". Her black cat walks on their stack and swats their gems away. Her logo gems drop a saw blade in their tank." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["Special", R.moves[R.special - 1].name], ["Freak Meter", R.superName], ["6 chain", R.six || R.grand[0]], ["Finisher", ABOUT[w].finish]].map(([k, v]) => {
+      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (SHE(w) ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". Hit him enough and the Goth Girl steps in: their gems fall for him." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "C" ? ". Films his attacks and plays them back. His logo gems drop a saw blade in their tank." : "") + (w === "O" ? ". Her black cat walks on their stack and swats their gems away. Her logo gems drop a saw blade in their tank." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["Special", R.moves[R.special - 1].name], ["Freak Meter", R.superName], R.hit ? ["When hit", R.hit] : ["6 chain", R.six || R.grand[0]], ["Finisher", ABOUT[w].finish]].map(([k, v]) => {
         const r = el2("span", "mv");
         r.append(el2("i", "", k), el2("em", "", v));
         return r;
@@ -13368,8 +13444,9 @@ void main(){
     // ---- versus card ----
     versus(who, foe2, top, title2, line, done) {
       this.stop();
-      this.art($("vs-a"), who + "_furious", 0, 1);
-      this.art($("vs-b"), foe2 + "_furious", 0, -1);
+      const mad = (w) => ROSTER[w].fury ? w + "_angry" : w + "_furious";
+      this.art($("vs-a"), mad(who), 0, 1);
+      this.art($("vs-b"), mad(foe2), 0, -1);
       $("vs-an").textContent = ROSTER[who].name;
       $("vs-bn").textContent = ROSTER[foe2].name;
       $("vs-top").textContent = top;
