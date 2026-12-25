@@ -173,7 +173,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <p id="chop-how"><b>Chop Shop! (Freakshow only).</b> His 6 hit move: chain 6 or more and he saws the rival's tank down the middle. The two halves trade places and get stapled back together. For 12 seconds nothing joins across the cut, and a Reactor on the line falls apart. Every burst he makes rips out a staple for +2 attack. Hit by it? Burst crystals that touch the cut to pull the staples yourself. When all six are out, the tank is whole again.</p>
 <p id="crush-how"><b>I Can Fix Her! (Lyonz only).</b> His 6 hit move: chain 6 or more and the Goth Girl shows up before the combo lands. For 12 seconds up to five of the rival's gems, in the colour they have most of, fall for him: a locked heart sits on them, so they cannot join or burst. Every burst he makes breaks a heart, and bursting her colour breaks them all. Each broken heart is +1 attack, or +2 when her colour breaks it, and the gem seals up. Hit by it? Burst beside a heart to set it free.</p>
 <p id="heads-how"><b>Shrunken heads (Lilith and Razakel only).</b> Some of her gems wear a head. Burst one and it eats the rival's fullest crystal, leaves one small gem behind and hangs on her necklace. A 2 chain eats two, a 3 chain eats three, and a 4 chain or longer also shrinks the rival's whole tank for 10 seconds. Burst the same colour as a head she is wearing and it slams them as extra attack. Hit by one? Burst the small gem first and you get that power back.</p>
-<p id="credits"><b>Music.</b> The winning fighter's songs play, and each one carries on from where it was cut off.<br>Lyonz: CHICKENHEADS; The Goth Girl In Fishnets Can Spit In My Mouth.<br>Freakshow: Underground Massacre; Let The Chainsaw Sing (feat. Plan Z).<br>Lilith The Sinful: Bullets N Bass; Forbidden Fruit.<br>Razakel: Surprise, Sacrifice!; Lois Lane (with The Slice Girls).</p><p>Touching crystals of one colour share their liquid. At 100% they burst. A 2 by 2 square fuses into a Reactor that holds 125% and hits harder. Bursts splash +10 onto other colours, and leave a droplet worth +8 to your next crystal. Sealed capsules open after three turns, or when you burst beside them. Every group you burst locks its colour into the Blood Reels on stage. Three of a kind is a jackpot: +30 Freak Meter. Three different is a mix: +8. It is never luck, only what you burst. Your Freak Meter fires at 100%. You lose when the green entry lane is blocked. After 45 seconds, attacks start to grow. After two and a half minutes comes the Meltdown: capsules rain on both tanks.</p></section>
+<p id="credits"><b>Music.</b> The winning fighter's songs play, and each one carries on from where it was cut off.<br>Lyonz: CHICKENHEADS; The Goth Girl In Fishnets Can Spit In My Mouth.<br>Freakshow: Underground Massacre; Let The Chainsaw Sing (feat. Plan Z).<br>Lilith The Sinful: Bullets N Bass; Forbidden Fruit.<br>Razakel: Surprise, Sacrifice!; Lois Lane (with The Slice Girls).<br><b>Sounds.</b> Many fight sounds are edited and layered from "Oculus Audio Pack 01" by Oculus VR, LLC (developers.meta.com/vr/downloads/package/oculus-audio-pack-1), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Others come from public domain recordings.</p><p>Touching crystals of one colour share their liquid. At 100% they burst. A 2 by 2 square fuses into a Reactor that holds 125% and hits harder. Bursts splash +10 onto other colours, and leave a droplet worth +8 to your next crystal. Sealed capsules open after three turns, or when you burst beside them. Every group you burst locks its colour into the Blood Reels on stage. Three of a kind is a jackpot: +30 Freak Meter. Three different is a mix: +8. It is never luck, only what you burst. Your Freak Meter fires at 100%. You lose when the green entry lane is blocked. After 45 seconds, attacks start to grow. After two and a half minutes comes the Meltdown: capsules rain on both tanks.</p></section>
 <section id="s-settings" hidden><h1>Settings</h1><button class="main" data-do="back">Done</button>
 <div class="vol"><label for="vol-glass">Glass</label><input type="range" id="vol-glass" max="100"></div><div class="vol"><label for="vol-music">Music</label><input type="range" id="vol-music" max="100"></div><div class="vol"><label for="vol-reactions">Reactions</label><input type="range" id="vol-reactions" max="100"></div><div class="vol"><label for="vol-buttons">Buttons</label><input type="range" id="vol-buttons" max="100"></div>
 <label class="opt"><input type="checkbox" id="o-mute"><span>Mute everything</span></label><label class="opt"><input type="checkbox" id="o-rumble"><span>Controller rumble</span></label><label class="opt"><input type="checkbox" id="o-auto"><span>Fire specials automatically at 100%</span></label><fieldset class="trio"><legend>Touch controls</legend><label><input type="radio" name="ctl2" id="cs-buttons" value="buttons"><span>Buttons</span></label><label><input type="radio" name="ctl2" id="cs-slim" value="slim"><span>Slim</span></label><label><input type="radio" name="ctl2" id="cs-swipe" value="swipe"><span>Swipe</span></label></fieldset><div id="r-turn"><label class="opt"><input type="checkbox" id="o-turn"><span>Full screen when the phone is sideways</span></label></div><div id="r-buzz"><label class="opt"><input type="checkbox" id="o-buzz"><span>Vibration</span></label></div>
@@ -794,7 +794,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       top: "X_Stop",
       legs: "X_Sbot",
       clash: "S_heavy",
-      voice: "airhorn",
+      voice: "lilith",
       voiceRate: 1,
       charge: "S_windup",
       ko: ["S_wind", "S_heavy", "S_round"],
@@ -6788,7 +6788,7 @@ void main(){
 
   // src/samples.js
   var import_meta = {};
-  var SET = { crow: 4, squawk: 6, hook: 1 };
+  var SET = { crow: 4, squawk: 6, hook: 1, lilith: 3, cackle: 2, laugh: 2, smack: 4, punch: 3, crunch: 3, gore: 3, axe: 3, clang: 3, boom: 2, heavewhoosh: 3, sawrev: 2, sawcut: 3, engine: 1, burnout: 1, thunder: 2, roar: 2 };
   var NAMES = Object.entries(SET).flatMap(([k, n]) => Array.from({ length: n }, (_, i) => k + i));
   var bytes = (u) => {
     const s = atob(u.slice(u.indexOf(",") + 1)), b = new Uint8Array(s.length);
@@ -6826,7 +6826,7 @@ void main(){
   }
 
   // src/audio.js
-  var CH = { glass: ["clink", "heavy", "tick", "roll", "glug", "crackle", "shatter", "splash", "crack"], reactions: ["chime", "bass", "metal", "power", "ready", "cancel", "clonk", "hum", "collide", "count", "go", "laugh", "latch", "jackpot", "ping", "smack", "punch", "crunch", "gore", "boom", "axe", "clang", "heavewhoosh", "sawrev", "sawcut", "crow", "squawk", "shriek", "ding", "crowd", "stamp", "tally", "medal", "fanfare", "swell", "scrawl", "squeal", "airhorn", "cackle", "shot", "sizzle", "thunder", "engine", "roar", "scratch"], music: ["kick", "snare", "hat", "box", "choir", "stab"], buttons: ["move", "rotate", "blocked", "whoosh", "ui"] };
+  var CH = { glass: ["clink", "heavy", "tick", "roll", "glug", "crackle", "shatter", "splash", "crack"], reactions: ["chime", "bass", "metal", "power", "ready", "cancel", "clonk", "hum", "collide", "count", "go", "laugh", "latch", "jackpot", "ping", "smack", "punch", "crunch", "gore", "boom", "axe", "clang", "heavewhoosh", "sawrev", "sawcut", "crow", "squawk", "shriek", "ding", "crowd", "stamp", "tally", "medal", "fanfare", "swell", "scrawl", "squeal", "airhorn", "lilith", "burnout", "cackle", "shot", "sizzle", "thunder", "engine", "roar", "scratch"], music: ["kick", "snare", "hat", "box", "choir", "stab"], buttons: ["move", "rotate", "blocked", "whoosh", "ui"] };
   var OF = {};
   for (const k in CH) for (const n of CH[k]) OF[n] = k;
   var NOTE = [0, 3, 7, 10];
@@ -6856,8 +6856,15 @@ void main(){
         lim.ratio.value = 10;
         lim.attack.value = 2e-3;
         lim.release.value = 0.12;
-        lim.connect(x.destination);
+        const soft = x.createWaveShaper(), trim2 = x.createGain();
+        trim2.gain.value = 0.25;
+        soft.curve = Float32Array.from({ length: 4097 }, (_, i) => {
+          const v = (i / 2048 - 1) * 4, m = Math.abs(v);
+          return m < 0.6 ? v : Math.sign(v) * (0.6 + 0.38 * Math.tanh((m - 0.6) / 0.38));
+        });
+        lim.connect(trim2).connect(soft).connect(x.destination);
         this.lim = lim;
+        this.out = soft;
         const ir = x.createBuffer(2, x.sampleRate * 0.7 | 0, x.sampleRate);
         for (let c = 0; c < 2; c++) {
           const d = ir.getChannelData(c);
@@ -6903,11 +6910,13 @@ void main(){
       if (this.ch) for (const k in this.ch) this.ch[k].gain.setTargetAtTime(this.set.mute ? 0 : (this.set.vol[k] / 100) ** 1.6 * 1.3, this.ctx.currentTime, 0.015);
     }
     play(name, gain = 1, rate = 1, pan = 0, delay = 0) {
-      const x = this.ctx, set2 = this.bank[name];
+      const x = this.ctx, set2 = this.bank[name] || this.bank[{ lilith: "cackle", burnout: "squeal" }[name]];
       if (this.quiet || !set2 || x?.state !== "running") return;
       const now = x.currentTime;
       this.live = this.live.filter((t) => now - t < 0.05);
-      if (this.live.length > 15 && !["clonk", "power", "punch", "boom", "axe", "crow", "swell", "squeal", "airhorn", "cackle", "thunder", "engine", "roar", "scratch"].includes(name)) return;
+      if (this.live.length > 15 && !["clonk", "power", "punch", "boom", "axe", "crow", "swell", "squeal", "airhorn", "lilith", "burnout", "laugh", "cackle", "thunder", "engine", "roar", "scratch"].includes(name)) return;
+      if (this.real?.[name] && !delay && now - (this.when ||= {})[name] < 0.03) return;
+      if (!delay) (this.when ||= {})[name] = now;
       (this.log ||= {})[name] = (this.log[name] || 0) + 1;
       this.live.push(now);
       let i = Math.random() * set2.length | 0;
@@ -6917,7 +6926,7 @@ void main(){
       const s = x.createBufferSource(), g2 = x.createGain();
       s.buffer = set2[i];
       s.playbackRate.value = rate * (1 + (Math.random() - 0.5) * 0.04);
-      g2.gain.value = gain * (this.real?.[name] ? 1.8 : 1);
+      g2.gain.value = gain * (!this.real?.[name] ? 1 : name === "crow" || name === "squawk" ? 1.8 : 1.25);
       s.connect(g2);
       let o = g2;
       if (x.createStereoPanner) {
@@ -7098,7 +7107,7 @@ void main(){
       bus2.on("FILM_PLAY", (d) => this.play("crack", 0.6 * at2(d), 0.8, pan(d)));
       bus2.on("HEX_PIN", (d) => {
         for (let i = 0; i < Math.min(5, d.strength); i++) {
-          this.play("stab", 0.45 * at2(d), 1.5 + i * 0.12, pan(d), i * 0.05);
+          this.play("axe", 0.45 * at2(d), 1.5 + i * 0.12, pan(d), i * 0.05);
           this.play("ping", 0.3 * at2(d), 1.1 + i * 0.1, pan(d), i * 0.05);
         }
       });
@@ -7686,7 +7695,7 @@ void main(){
           this.put(v, ROSTER[v.w].hurt, 0.3);
           v.jig = 0.8;
         }
-        this.snd("stab", 0.5 * this.loud(v.i), 1.3);
+        this.snd("axe", 0.5 * this.loud(v.i), 1.3);
       });
       on("HEX_PULL", (d) => {
         const v = me(d), a = this.a[1 - v.i];
@@ -7857,10 +7866,16 @@ void main(){
       return moveSize(chain, reactors, n);
     }
     cheer(a, s = 1.3) {
-      const R = ROSTER[a.w];
       this.put(a, a.w + "_laugh", s);
-      this.snd(R.voice, 0.5 * this.loud(a.i), R.voiceRate);
+      this.jeer(a, 0.5);
     }
+    jeer(a, g2, r = 1) {
+      const R = ROSTER[a.w];
+      if (this.t < (a.heh || 0) && this.t > (a.heh || 0) - 3) return;
+      a.heh = this.t + (R.team ? 2.3 : 0.9);
+      this.snd(R.voice, g2 * this.loud(a.i), R.voiceRate * r);
+    }
+    // one laugh at a time from each fighter
     soon(a, f, tries = 12) {
       this.later(0.3, () => {
         if (!a.act && !a.air && !a.out && a.down <= 0 && this.super < 0 && !this.landing && !this.over) f();
@@ -7927,7 +7942,7 @@ void main(){
       if (R.saw) {
         a.saw = 1;
         this.snd("sawrev", 0.7 * this.loud(side));
-      } else this.snd(R.voice, 0.6 * this.loud(side), R.voiceRate * 0.85);
+      } else this.jeer(a, 0.6, R.voice === "lilith" ? 1 : 0.85);
       this.ring(a.x, -20, big ? 620 : 420, R.color);
       if (big) this.shake(0.5);
     }
@@ -8004,6 +8019,7 @@ void main(){
     land(l) {
       const a = this.a[l.side], v = this.a[1 - l.side], R = ROSTER[a.w], k = clamp4(l.tier + (l.reactors > 1 ? 1 : 0), 1, 7);
       a.act = 0;
+      if (R.team === "Team S.H.E.") this.jeer(a, 0.55);
       if (l.sup) {
         if (k > 1) this.lands.unshift({ ...l, sup: false, spec: false, t: 0 });
         return this.superMove(l.side, l.reactors);
@@ -8325,7 +8341,7 @@ void main(){
         this.beam(X, v.x, -455, 0.3, d, 0.8);
         this.hit(v, "heavy", { by: a, p: 1.5, dir: d, y: -440, hold: true });
         this.blast(v, 0.55);
-        this.snd("stab", 0.7, 1.2);
+        this.snd("axe", 0.7, 1.2);
         this.shake(0.9);
       });
       this.later(2, () => {
@@ -8506,18 +8522,19 @@ void main(){
         return mix2(x0, x1, e ? out(u) : smooth(u)) * d;
       };
       this.put(a, "S_windup", 1);
-      this.snd("airhorn", 0.9);
+      this.snd("lilith", 0.8);
       this.put(v, v.w + "_stressed", 1.2);
       a.tx = -d * 1500;
       let was = -1900 * d, hit = false, over = 0;
       this.later(0.3, () => {
-        this.snd("engine", 1, 0.85);
+        this.snd("engine", 0.9);
         this.dust(a.x, 12);
       });
       this.later(0.72, () => {
         a.hide = true;
       });
-      this.later(1.75, () => this.snd("engine", 0.9, 1.15));
+      this.later(0.68, () => this.snd("burnout", 1));
+      this.later(1.6, () => this.snd("burnout", 0.8, 0.85));
       const J = this.prop("X_jeep1", { x: was, d, s: 0.92, life: 2.4, t: -0.35, fn: (p, dt) => {
         was = p.x;
         p.x = at2(p.t);
@@ -8563,7 +8580,7 @@ void main(){
         a.x = -d * (this.half - 130);
         a.tx = a.home;
         this.put(a, "S_laugh", 1.6);
-        this.snd("airhorn", 0.7, 1.12);
+        this.snd("lilith", 0.8);
       });
     }
     // ---- Razakel ----
@@ -8708,7 +8725,7 @@ void main(){
       this.later(1.02, () => {
         this.put(a, "R_twist", 0.72);
         a.squash = 0.12;
-        this.snd("stab", 1, 0.8);
+        this.snd("axe", 1, 0.8);
         this.hit(v, "stab", { by: a, p: 1.5, dir: d, y: SPIKES[0][1] - 380, hold: true });
         this.stick(v, 1);
         this.poke(v, 0, d);
@@ -8761,7 +8778,7 @@ void main(){
       this.later(2.74, () => {
         this.hit(v, "heavy", { by: a, p: 1.9, dir: d, y: -400, hold: true });
         this.flare(v, 1.5, d);
-        this.snd("stab", 1.1, 0.9);
+        this.snd("axe", 1.1, 0.9);
         this.snd("gore", 1, 0.9);
         this.snd("boom", 0.9, 1);
         this.freeze(0.16);
@@ -9411,7 +9428,7 @@ void main(){
       a.act = 0.85;
       this.landing = Math.max(this.landing, 0.7);
       this.put(a, "C_klow", 0.16);
-      this.snd("stab", 0.5, 1.5);
+      this.snd("axe", 0.5, 1.5);
       this.later(0.14, () => {
         this.reach(a, v, "C_kslash", 150);
         this.put(a, "C_kslash", 0.22);
@@ -9640,7 +9657,7 @@ void main(){
       this.freeze(big ? 0.16 : 0.035);
       this.shake(big ? 1.4 : 0.6);
       this.snd("gore", this.loud(a.i) * 0.9, 1 + i % 4 * 0.07);
-      this.snd("stab", this.loud(a.i) * 0.8, 0.9 + i % 3 * 0.1);
+      this.snd("axe", this.loud(a.i) * 0.8, 0.9 + i % 3 * 0.1);
       this.gush(X, y, big ? 70 : 24, d, 1.1);
       this.gush(X, y, big ? 40 : 14, -d, 0.9);
       this.spark(X - 60 * d, y, 5, "#ffd9d9");
@@ -10091,7 +10108,7 @@ void main(){
       this.put(a, R.glare, 9);
       this.put(v, v.w + "_beaten", 1);
       this.snd("boom", 1, 0.7);
-      this.snd("stab", 0.9, 0.8);
+      this.snd("axe", 0.9, 0.8);
       const S = (t, f) => this.later(t, f);
       S(0.4, () => this.put(v, v.w + "_sad", 0.7));
       S(1.05, () => {
@@ -10216,14 +10233,14 @@ void main(){
       };
       S(0.1, () => {
         this.put(a, "S_windup", 9);
-        this.snd("airhorn", 0.9);
+        this.snd("lilith", 0.8);
       });
       S(0.62, () => {
         this.poof(a.x, -200, 0);
         this.dust(a.x, 12);
         a.tx = -1500 * d;
         a.act = 99;
-        this.snd("engine", 1, 0.8);
+        this.snd("engine", 0.9);
       });
       let was = -1700 * d;
       const J = this.prop("X_jeep1", { x: was, y: 0, d, s: 0.92, life: 99, t: -1.05, fn: (p, dt) => {
@@ -10238,7 +10255,8 @@ void main(){
       S(1.4, () => {
         a.hide = true;
       });
-      S(1.95, () => this.snd("engine", 1, 1.15));
+      S(1.6, () => this.snd("burnout", 1));
+      S(2.68, () => this.snd("burnout", 0.8, 0.85));
       S(2.16, () => {
         J.n = "X_jeep2";
         v.x = 150 * d;
@@ -10275,17 +10293,17 @@ void main(){
         this.snd("boom", 0.9, 0.8);
         for (let i = 0; i < 16; i++) this.splat(v.x + rnd3(260, -260), rnd3(50, -14), rnd3(34, 12));
       };
-      S(3, () => this.snd("engine", 1, 0.95));
+      S(3, () => this.snd("engine", 0.9, 0.92));
       S(3.24, () => crush(false));
       S(3.4, () => crush(true));
       S(3.42, () => this.shoutOut(o, "ROADKILL!"));
       S(3.95, () => {
         J.n = "X_jeep3";
-        this.snd("airhorn", 1);
+        this.snd("lilith", 1);
         this.snd("crowd", 0.8);
         this.shake(0.4);
       });
-      S(4.9, () => this.snd("airhorn", 0.7, 1.12));
+      S(4.9, () => this.snd("burnout", 0.5));
     }
     // Razakel calls something up through the floor
     hellBelow(a, v, o, S, d) {
