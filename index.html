@@ -115,13 +115,13 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 #title{position:fixed;inset:0;z-index:2;overflow:hidden;background:#120a1c;isolation:isolate}#title canvas{position:absolute;inset:0;width:100%;height:100%}#t-bg{object-fit:cover;object-position:50% 70%;opacity:0;transition:opacity .5s}#t-bg.in{opacity:1}
 #t-glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 34%,#1a0b28e0,#1a0b2890 60%,#0000),linear-gradient(#07040cb0,#07040c30 45%,#07040ce0)}#t-gems img{will-change:translate,rotate;position:absolute;top:-90px;animation:gemfall 9s linear infinite,gemspin 6s linear infinite}@keyframes gemfall{to{translate:0 calc(100vh + 180px)}}@keyframes gemspin{to{rotate:360deg}}
 #t-logo{position:absolute;left:50%;top:1.5vh;height:min(50vh,45vw);transform:translateX(-50%);animation:logoin .7s cubic-bezier(.2,1.5,.4,1) both}@keyframes logoin{from{opacity:0;scale:2.2}}
-#t-cast .who{position:absolute;bottom:2vh;width:27vw;height:47vh;opacity:0}#t-cast .who.in{opacity:1;animation:castin .5s cubic-bezier(.2,1.1,.4,1) both}#t-cast canvas{object-fit:contain;object-position:50% 100%}#t-cast .f{left:-1vw}#t-cast .l{left:18vw}#t-cast .s{right:18vw;height:43vh}#t-cast .r{right:-1vw}#t-cast .s,#t-cast .r{--x:30vw}@keyframes castin{from{transform:translateX(var(--x,-30vw));opacity:0}}
+#t-cast .who.in{opacity:1;animation:castin .5s cubic-bezier(.2,1.1,.4,1) both}#t-cast canvas{object-fit:contain;object-position:50% 100%}@keyframes castin{from{transform:translateX(var(--x,-30vw));opacity:0}}
 #t-start{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);padding:10px 26px;background:none;font:800 clamp(30px,7.4vmin,64px)/1 var(--head);text-transform:uppercase;white-space:nowrap;color:#fff;-webkit-text-stroke:.16em #0a0610;paint-order:stroke fill;text-shadow:0 4px 0 #000,0 0 18px #a8ff4f;animation:startblink 1.1s steps(1) infinite}@keyframes startblink{0%{color:#fff}50%{color:#a8ff4f}}
 #title:not([data-m=start]) #t-start{display:none}#title[data-m=back] #t-logo,#title[data-m=back] #t-cast{display:none}.gate #panel{visibility:hidden}
-#title[data-m=menu] #t-logo{height:min(38vh,30vw);top:1.5vh}#title[data-m=menu] #t-cast .who{height:50vh;width:24vw}#title[data-m=menu] .l{left:12vw}#title[data-m=menu] .s{right:12vw;height:45vh}
+#title[data-m=menu] #t-logo{height:min(38vh,30vw);top:1.5vh}
 .titled #panel{top:auto;bottom:max(10px,2vh);margin:0 auto;padding:0 6px;background:none;box-shadow:none;max-height:58vh;overflow:visible auto}.titled #s-home h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.titled #s-home>p:not(#turn){display:none}.titled #s-home .two button{background:#0b0a12e6;box-shadow:0 0 0 1.5px #ffffff3d inset,0 3px 0 #0009}.titled #s-home legend{text-shadow:0 1px 3px #000,0 0 8px #000}.titled #turn{text-align:center;margin:0 0 6px;text-shadow:0 1px 3px #000,0 0 8px #000}
-.up #t-logo{height:auto;width:min(98vw,46vh);top:7vh}.up #t-cast .who{bottom:20vh;width:46vw;height:27vh}.up #t-cast .f{left:-4vw;bottom:43vh}.up #t-cast .r{right:-4vw;bottom:43vh}.up #t-cast .l{left:6vw;bottom:17vh}.up #t-cast .s{right:6vw;height:25vh;bottom:17vh}.up #t-start{bottom:6vh}
-.up #title[data-m=menu] #t-logo{height:auto;width:min(92vw,42vh);top:1.5vh}.up #title[data-m=menu] #t-cast .who{width:34vw;height:19vh;bottom:auto;top:calc(1.5vh + min(43vw,20vh))}.up #title[data-m=menu] .f{left:-3vw}.up #title[data-m=menu] .l{left:21vw}.up #title[data-m=menu] .s{right:21vw}.up #title[data-m=menu] .r{right:-3vw}
+.up #t-logo{height:auto;width:min(98vw,46vh);top:7vh}.up #t-start{bottom:6vh}
+.up #title[data-m=menu] #t-logo{height:auto;width:min(92vw,42vh);top:1.5vh}
 .calm #title *{animation:none!important;transition:none!important}.calm #t-gems{display:none}
 .titled #turn{font-size:14px}@media(max-height:700px){.up.titled #panel{max-height:62vh}.up.titled #panel button{min-height:42px;padding:4px}.up.titled #panel .main{height:50px}.up.titled fieldset span{height:40px}.up.titled fieldset{margin:6px 0 0}.up.titled .two{gap:6px;margin-top:8px}}
 @media(max-height:480px){body:not(.up) #title[data-m=menu] #t-logo{height:min(34vh,30vw);top:0}.titled:not(.up) #panel{width:min(450px,52vw);bottom:6px;max-height:66vh}.titled:not(.up) #panel .main{height:42px;min-height:0;font-size:24px}.titled:not(.up) #s-home .two{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px;margin-top:4px}.titled:not(.up) #s-home .two button{min-height:38px}.titled:not(.up) #s-home fieldset{grid-column:1/-1;position:relative;margin:7px 0 0;padding-left:112px}.titled:not(.up) #s-home legend{position:absolute;left:0;top:7px;padding:0;font-size:15px}.titled:not(.up) #s-home fieldset span{height:36px;font-size:18px}.titled:not(.up) #s-home #h-new{grid-column:1/-1}}
@@ -137,23 +137,29 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 #panel #sel-cards:has(.C){grid-template-columns:repeat(5,minmax(0,1fr))}#foe-list:has(>:nth-child(5)):not(:has(>:nth-child(6))){grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:640px){#panel #sel-cards:has(.C){grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#panel #sel-cards:has(.C) .card{padding:4px 1px 6px}#panel #sel-cards:has(.C) .card b{font-size:15px}#foe-list:has(>:nth-child(5)):not(:has(>:nth-child(6))){grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* SCUM stands in the middle of the title screen, one step behind the others */
-#t-cast .f{left:-3vw}#t-cast .l{left:13vw}#t-cast .s{right:13vw}#t-cast .r{right:-3vw}#t-cast .c{left:36.5vw;bottom:11vh;height:38vh;z-index:-1}#t-cast{isolation:isolate}
-#title[data-m=menu] .f{left:-3vw}#title[data-m=menu] .l{left:9vw}#title[data-m=menu] .s{right:9vw}#title[data-m=menu] .r{right:-3vw}#title[data-m=menu] #t-cast .c{display:none}
-.up #t-cast .f{left:-7vw;bottom:44vh}.up #t-cast .r{right:-7vw;bottom:44vh}.up #t-cast .l{left:-3vw;bottom:15vh}.up #t-cast .s{right:-3vw;bottom:15vh}.up #t-cast .c{left:27vw;bottom:32vh;height:25vh;z-index:0}
-.up #title[data-m=menu] .f{left:-5vw}.up #title[data-m=menu] .l{left:14vw}.up #title[data-m=menu] .s{right:14vw}.up #title[data-m=menu] .r{right:-5vw}.up #title[data-m=menu] #t-cast .c{display:block;left:33vw;bottom:auto;height:17vh}
+#t-cast{isolation:isolate}
+
+
+
 
 /* six fighters */
 #panel #sel-cards:has(.O){grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:640px){#panel #sel-cards:has(.O){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#panel #sel-cards:has(.O) .card{padding:4px 2px 6px}#panel #sel-cards:has(.O) .art{height:clamp(66px,11vh,130px)}#panel #sel-cards:has(.O) .card b{font-size:17px}}
-#t-cast.six .c{left:29vw}#t-cast.six .o{right:29vw;left:auto;bottom:11vh;height:36vh;z-index:-1;--x:30vw}
-#title[data-m=menu] #t-cast.six .c,#title[data-m=menu] #t-cast.six .o{display:block;bottom:27vh;height:42vh;width:20vw;z-index:-1}#title[data-m=menu] #t-cast.six .c{left:4vw}#title[data-m=menu] #t-cast.six .o{right:4vw}
+
+
 #foe-list:has(>:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:640px){#foe-list:has(>:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
-.up #t-cast.six .c{left:16vw}.up #t-cast.six .o{right:16vw;bottom:32vh;height:24vh;z-index:0}.up #title[data-m=menu] #t-cast.six .c{left:23vw}.up #title[data-m=menu] #t-cast.six .o{display:block;right:23vw;bottom:auto;height:16vh}
+
 #panel .card.G{background:linear-gradient(200deg,#8a6a12,#1a1030)}
 #panel #sel-cards:has(.G){grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 @media(max-width:640px){#panel #sel-cards:has(.G){grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#panel #sel-cards:has(.G) .card b{font-size:16px}}
 #foe-list:has(>:nth-child(7)){grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#panel #foe-list:has(>:nth-child(7)) .foe{padding-left:4px;padding-right:4px;font-size:15px;gap:4px}
 @media(max-width:640px){#foe-list:has(>:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* the title line-up: --cx middle of the fighter, --b feet, --h height. Three stand behind, four in front */
+#t-cast{isolation:isolate}#t-cast .who{position:absolute;opacity:0;left:calc(var(--cx)*1vw);width:30vw;margin-left:-15vw;bottom:calc(var(--b)*1vh);height:calc(var(--h)*1vh);--b:2;--h:47}
+#t-cast .f{--cx:9.5}#t-cast .l{--cx:25}#t-cast .s{--cx:75;--h:43;--x:30vw}#t-cast .r{--cx:90;--x:30vw}#t-cast .c,#t-cast .g,#t-cast .o{z-index:-1;--b:11;--h:37}#t-cast .c{--cx:38.5}#t-cast .g{--cx:50.5;--x:0vw}#t-cast .o{--cx:61.5;--x:30vw}
+#title[data-m=menu] #t-cast .f{--cx:8}#title[data-m=menu] #t-cast .l{--cx:21}#title[data-m=menu] #t-cast .s{--cx:79}#title[data-m=menu] #t-cast .r{--cx:92}#title[data-m=menu] #t-cast .c{--cx:14;--b:27;--h:42}#title[data-m=menu] #t-cast .o{--cx:86;--b:27;--h:42}#title[data-m=menu] #t-cast .g{--b:14;--h:46}
+.up #t-cast .who{width:56vw;margin-left:-28vw;--h:27;--b:15}.up #t-cast .l{--cx:20}.up #t-cast .g{--cx:52;z-index:1;--b:13;--h:27}.up #t-cast .s{--cx:82;--h:26}.up #t-cast .c,.up #t-cast .f,.up #t-cast .r,.up #t-cast .o{--b:41;--h:24;z-index:-1}.up #t-cast .f{--cx:14}.up #t-cast .c{--cx:40}.up #t-cast .o{--cx:63}.up #t-cast .r{--cx:86}
+.up #title[data-m=menu] #t-cast .who{bottom:auto;top:calc(1.5vh + min(43vw,20vh) + var(--d,0)*1vh);--h:18;z-index:-1}.up #title[data-m=menu] #t-cast .f{--cx:13}.up #title[data-m=menu] #t-cast .c{--cx:39}.up #title[data-m=menu] #t-cast .o{--cx:62}.up #title[data-m=menu] #t-cast .r{--cx:86}.up #title[data-m=menu] #t-cast .l,.up #title[data-m=menu] #t-cast .g,.up #title[data-m=menu] #t-cast .s{z-index:1;--d:14;--h:22}.up #title[data-m=menu] #t-cast .l{--cx:20}.up #title[data-m=menu] #t-cast .g{--cx:52}.up #title[data-m=menu] #t-cast .s{--cx:82}
 </style></head><body>
 <div id="room" aria-hidden="true"><canvas id="bg"></canvas><i></i><i></i></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-label="Two crystal tanks, yours on the left"></canvas>
 <button id="pause" aria-label="Pause"><i></i><i></i></button>
@@ -980,13 +986,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var SHE = (w) => w === "S" || w === "R";
 
   // src/title.js
-  var CAST = [["F_proud", "f", 0], ["L_laugh", "l", 0], ["S_boom", "s", -1], ["R_laugh", "r", -1], ["C_furious", "c", 0], ["O_grin", "o", -1]].filter((c) => ORDER.includes(c[0][0]));
+  var CAST = [["F_proud", "f", 0], ["L_laugh", "l", 0], ["S_boom", "s", -1], ["R_laugh", "r", -1], ["C_furious", "c", 0], ["O_grin", "o", -1], ["G_laugh", "g", 0]].filter((c) => ORDER.includes(c[0][0]));
   var Title = class {
     constructor(fight2, set2, sfx2) {
       Object.assign(this, { fight: fight2, set: set2, sfx: sfx2, on: false, key: "" });
       this.root = document.getElementById("title");
       this.cast = document.getElementById("t-cast");
-      if (CAST.length > 5) this.cast.classList.add("six");
       for (const [, k] of CAST) {
         const d = document.createElement("div");
         d.className = "who " + k;
