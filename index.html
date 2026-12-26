@@ -10259,7 +10259,7 @@ void main(){
       this.jobs = [...names, ...names.filter((n) => ROSTER[n[0]]).flatMap((n) => [1, 2, 3].map((k) => n + k))];
       this.left = this.total = this.jobs.length;
       const next = () => {
-        const on = (n2) => this.a.some((a) => a.w === n2[0]) ? 0 : /_(calm2?|laugh)$|^F_proud$|^S_boom$|^Z_/.test(n2) ? 1 : n2[1] === "_" && !/\d$/.test(n2) ? 2 : 3;
+        const on = (n2) => ROSTER[n2[0]]?.idle === n2 || this.wants?.[n2] ? -1 : this.a.some((a) => a.w === n2[0]) ? 0 : /_(calm2?|laugh)$|^F_proud$|^S_boom$|^Z_/.test(n2) ? 1 : n2[1] === "_" && !/\d$/.test(n2) ? 2 : 3;
         let at2 = 0;
         for (let i2 = 1; i2 < this.jobs.length; i2++) if (on(this.jobs[i2]) < on(this.jobs[at2])) at2 = i2;
         const [n] = this.jobs.splice(at2, 1);
@@ -10272,6 +10272,11 @@ void main(){
         };
         i.onload = () => {
           this.img[n] = i;
+          const W2 = this.wants?.[n];
+          if (W2) {
+            delete this.wants[n];
+            W2.forEach((f) => f());
+          }
           for (const a of this.a) if (n.startsWith(a.pose)) a.key = "";
           if (n[0] === "Z") this.onScene?.(i, n.slice(2));
           if (n === "X_head") this.view.headPic = i;
@@ -15019,11 +15024,27 @@ void main(){
       x.clearRect(X, Y, w, h);
       x.drawImage(c, X, Y);
     }
+    when(pose, f) {
+      if (this.img[pose]) f();
+      else ((this.wants ||= {})[pose] ||= []).push(f);
+    }
+    // the menus can open before a picture is in: it is fetched next and drawn when it lands
     portrait(pose, dmg = 0, dir = 0) {
       const flip = dir && dir !== ROSTER[pose[0]]?.nat;
       const P2 = POSES[pose], im = this.img[pose];
-      if (!P2 || !im) return canvas(4, 4, () => {
+      if (!P2) return canvas(4, 4, () => {
       });
+      if (!im) {
+        const c = canvas(4, 4, () => {
+        });
+        this.when(pose, () => {
+          const n = this.portrait(pose, dmg, dir);
+          c.width = n.width;
+          c.height = n.height;
+          c.getContext("2d").drawImage(n, 0, 0);
+        });
+        return c;
+      }
       const d = this.set.gore ? clamp9(dmg * 3.1, 0, 3) : 0;
       return canvas(P2[0], P2[1], (x) => {
         if (flip) {
@@ -15950,10 +15971,13 @@ void main(){
       }));
     }
     face(w) {
-      const c = this.fight.portrait(ROSTER[w].idle, 0), h = Math.round(c.height * 0.42), o = document.createElement("canvas");
+      const o = document.createElement("canvas");
       o.width = o.height = 72;
       const [fx2] = { L: [0.5], F: [0.5], S: [0.62], R: [0.6], C: [0.5], O: [0.52], G: [0.52] }[w];
-      o.getContext("2d").drawImage(c, c.width * fx2 - h / 2, 0, h, h, 0, 0, 72, 72);
+      this.fight.when(ROSTER[w].idle, () => {
+        const c = this.fight.portrait(ROSTER[w].idle, 0), h = Math.round(c.height * 0.42);
+        o.getContext("2d").drawImage(c, c.width * fx2 - h / 2, 0, h, h, 0, 0, 72, 72);
+      });
       o.setAttribute("aria-hidden", "true");
       return o;
     }
