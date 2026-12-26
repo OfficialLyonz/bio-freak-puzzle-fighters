@@ -253,6 +253,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <p><b>Playing as Volt.</b> Finish the Freak Tower and he is yours. The bar along the top of his tank is his battery. It is always running down, and every gem you burst charges it. While there is charge he hits harder than anyone. On empty he is weak until your next burst. His 4 chain trick is Blackout: the lights go off in the rival's tank for 10 seconds. They see the pair that is falling, where it lands, and the rest when lightning strikes or they burst something.</p>
 <p><b>Playing as the Cock.</b> Clear floor 10 of No Way Out and he is yours. You have to beat him to get him: he is what is waiting on that floor. His 4 chain trick is Rotten Eggs: three gems in the rival's tank turn into eggs. The number on an egg is how many turns are left. Burst a gem right beside one to smash it. If it hatches, the chick eats up to two gems around it, and sealed capsules drop in on top. A full Freak Meter is Cock-a-Doodle-Doom.</p>
 <p><b>Tournament Tower.</b> Pick a fighter and climb. Every floor is one round against somebody new, and your wounds come up the stairs with you. Some floors have a house rule: Dirty Glass, Loaded, Leaky Roof or Trap Door. The map tells you before you fight. The roof is best of three, and Volt is waiting there. If you are G8WAYY or Volt, it is Lyonz. In No Way Out you get one life, and somebody with feathers owns floor 10.</p>
+<p><b>How tough.</b> On Easy the computer&#39;s attacks land at less than half strength, and on Normal at a bit over half. Hard and Freak hit you with everything.</p>
 <p><b>Fighter mastery.</b> Every fighter has five challenges of their own. One star brings new trash talk, three stars a second outfit, and five stars a gold name and a gold glow. You will find them under Trophies and where you pick your fighter. They count in the run, the tower and against the computer.</p>
 <p><b>Challenge a friend.</b> After a fight against the computer, Challenge a friend makes a link with your best round inside it. Whoever opens it plays one round with the same crystals in the same order against the same rival. The highest score wins. The link holds the score, the fighters and the name you type, and nothing else.</p>
 <p><b>Playing on another device.</b> Your progress is kept by the browser you play in. Trophies has a save code: type it in on another phone or computer and your fighters, trophies, mastery stars and best scores are there too.</p>
@@ -706,6 +707,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // rounds stay short: attacks grow by 100% every 35 s after the first 45
     melt: { after: 150, every: 6, grow: 30 },
     // sudden death: capsules rain on both tanks alike, one more each 30 s
+    gentle: { easy: 0.45, normal: 0.6 },
+    // how hard the computer's attacks land on a real player. Nothing else about it is different
     winsNeeded: 2,
     countStep: 45,
     goTicks: 34,
@@ -3409,6 +3412,11 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.encore = 0;
       this.venom = 0;
       this.swung = this.broke = 0;
+      if (this.gentle) {
+        const n = this.outgoing * this.gentle + (this.owed || 0);
+        this.outgoing = Math.floor(n + 1e-9);
+        this.owed = n - this.outgoing;
+      }
       this.done = true;
       this.phase = "exchange";
     }
@@ -3759,6 +3767,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       Object.defineProperty(this, "seq", { value: new Sequence(this.seed, this.lesson?.pairs?.map((p) => p.map(([c, q]) => ({ c: "RGBY".indexOf(c), q })))), configurable: true, writable: true, enumerable: false });
       this.boards.forEach((b) => {
         b.link(this.bus, this.seq, this.flags);
+        b.gentle = this.players[1 - b.side] === "human" ? CFG.gentle[this.players[b.side]] || 0 : 0;
         Object.defineProperty(b, "rivals", { value: this.boards, configurable: true, writable: true });
       });
       Object.defineProperty(this, "cpus", { value: this.players.map((p, i) => p === "human" || p === "idle" ? null : new Cpu(this.boards[i], p, this.seed + i * 101 + this.boards[i].turn * 7)), configurable: true, writable: true });
