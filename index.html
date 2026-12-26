@@ -183,6 +183,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 #panel .card.K{background:linear-gradient(200deg,#c4460a,#1c0503)}
 #panel #sel-cards:has(.K){grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}#panel #sel-cards:has(.K) .card b{font-size:clamp(16px,1.9vw,26px)}
 @media(max-width:640px){#panel #sel-cards:has(.K){grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#panel #sel-cards:has(.K) .card b{font-size:14px}}
+/* save code */
+#s-save label{display:block;margin:14px 0 6px}#s-save .code{display:block;width:100%;box-sizing:border-box;min-height:52px;padding:8px 12px;border:2px solid #ffffff3a;border-radius:10px;background:#0009;color:#f3ffd0;font:600 18px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;text-transform:uppercase}#s-save .code{margin-bottom:10px}#s-save .code:focus{outline:3px solid #a6ff4a;outline-offset:2px}#s-save .code::placeholder{color:#ffffff66}#code-say{min-height:1.5em;font-weight:600;color:#c8ff7a}#s-save .fine{font-size:14px;opacity:.8}
+@media(max-width:640px){#s-save .code{font-size:16px;letter-spacing:0;padding:8px 4px}}
+@media(max-width:358px){#s-save #code-out{font-size:12.5px}}
 </style></head><body>
 <div id="room" aria-hidden="true"><canvas id="bg"></canvas><i></i><i></i></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-label="Two crystal tanks, yours on the left"></canvas>
 <button id="pause" aria-label="Pause"><i></i><i></i></button>
@@ -199,7 +203,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <section id="s-select" hidden><h1 id="sel-title">Pick your fighter</h1><p id="sel-note"></p><div id="sel-tower" hidden><fieldset><legend>Which tower</legend><label><input type="radio" name="tower" id="tk-low" value="low"><span>Short<small>5 floors</small></span></label><label><input type="radio" name="tower" id="tk-freak" value="freak"><span>Freak<small>8 floors</small></span></label><label><input type="radio" name="tower" id="tk-endless" value="endless"><span>No Way Out<small>Endless</small></span></label></fieldset><p id="tw-how"></p></div><div id="sel-cards"></div><div id="sel-info" aria-live="polite"></div><div id="sel-foe"><b id="foe-name">Rival</b><div id="foe-list"></div></div><div id="sel-pads" hidden><span><b>P1</b> <em id="pad-0"></em></span><span><b>P2</b> <em id="pad-1"></em></span><button id="pad-swap">Swap</button></div><div id="sel-level"><fieldset class="four"><legend>How tough</legend><label><input type="radio" name="level" id="lv-easy" value="easy"><span>Easy</span></label><label><input type="radio" name="level" id="lv-normal" value="normal"><span>Normal</span></label><label><input type="radio" name="level" id="lv-hard" value="hard"><span>Hard</span></label><label><input type="radio" name="level" id="lv-freak" value="freak"><span>Freak</span></label></fieldset></div><button class="main" data-do="go" id="sel-go">Fight</button><button data-do="home">Back</button></section>
 <section id="s-vs" hidden><p id="vs-top"></p><h1 id="vs-title"></h1><p id="vs-line"></p><div class="ring"><div class="side a"><div id="vs-a"></div><b id="vs-an"></b></div><strong>VS</strong><div class="side b"><div id="vs-b"></div><b id="vs-bn"></b></div></div><button data-do="skipvs" class="main">Fight</button></section>
 <section id="s-tower" hidden><h1 id="tw-title"></h1><p id="tw-note"></p><div id="tw-map"></div><div id="tw-side"><div id="tw-foe"></div><div id="tw-txt"><h2 id="tw-name"></h2><p><b id="tw-room"></b> <span id="tw-line"></span></p><div id="tw-rules"></div></div></div><div id="tw-foot"><button class="main" data-do="towergo" id="tw-go">Fight</button><div class="two"><button data-do="newtower">New tower</button><button data-do="home">Main screen</button></div></div></section>
-<section id="s-trophies" hidden><h1>Trophies</h1><p id="t-count"></p><div class="bar"><i id="t-bar"></i></div><button class="main" data-do="home">Back</button><div id="t-list"></div></section>
+<section id="s-trophies" hidden><h1>Trophies</h1><p id="t-count"></p><div class="bar"><i id="t-bar"></i></div><button class="main" data-do="home">Back</button><button data-do="save" data-n="trophies">Save code: play on another device</button><div id="t-list"></div></section>
 <section id="s-learn" hidden><h1 id="l-title">How to play</h1><p id="l-note"></p><button class="main" data-do="lesson" id="l-main">Start</button><div id="l-list"></div><div class="two"><button data-do="how">Controls and rules</button><button data-do="practice">Practice tank</button><button data-do="home" class="wide">Back</button></div></section>
 <section id="s-ending" hidden><div id="confetti" aria-hidden="true"></div><div id="e-stage"><div id="e-pal"></div><div id="e-hero"></div></div><h1 id="e-title"></h1><div id="e-lines"></div><p id="e-stats"></p><div id="e-medals"></div><button class="main" data-do="newrun" id="e-again">Run it again</button><div class="two"><button data-do="trophies">Trophies</button><button data-do="home">Main screen</button></div></section>
 <section id="s-pause" hidden><h1>Paused</h1><button class="main" data-do="resume">Resume</button><div class="two"><button data-do="restart" id="p-again">Restart</button><button data-do="settings">Settings</button><button data-do="home">Main screen</button><button data-full>Full screen</button></div></section>
@@ -224,8 +228,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <p><b>Playing as Volt.</b> Finish the Freak Tower and he is yours. The bar along the top of his tank is his battery. It is always running down, and every gem you burst charges it. While there is charge he hits harder than anyone. On empty he is weak until your next burst. His 6 hit move is Blackout: the lights go off in the rival's tank for 10 seconds. They see the pair that is falling, where it lands, and the rest when lightning strikes or they burst something.</p>
 <p><b>Playing as the Cock.</b> Clear floor 10 of No Way Out and he is yours. You have to beat him to get him: he is what is waiting on that floor. His 6 hit move is Rotten Eggs: three gems in the rival's tank turn into eggs. The number on an egg is how many turns are left. Burst a gem right beside one to smash it. If it hatches, the chick eats up to two gems around it, and sealed capsules drop in on top. A full Freak Meter is Cock-a-Doodle-Doom.</p>
 <p><b>Tournament Tower.</b> Pick a fighter and climb. Every floor is one round against somebody new, and your wounds come up the stairs with you. Some floors have a house rule: Dirty Glass, Loaded, Leaky Roof or Trap Door. The map tells you before you fight. The roof is best of three, and Volt is waiting there. If you are G8WAYY or Volt, it is Lyonz. In No Way Out you get one life, and somebody with feathers owns floor 10.</p>
+<p><b>Playing on another device.</b> Your progress is kept by the browser you play in. Trophies has a save code: type it in on another phone or computer and your fighters, trophies and best scores are there too.</p>
 <p id="credits"><b>Music.</b> The winning fighter's songs play, and each one carries on from where it was cut off.<br>Lyonz: CHICKENHEADS; The Goth Girl In Fishnets Can Spit In My Mouth.<br>Freakshow: Underground Massacre; Let The Chainsaw Sing (feat. Plan Z).<br>Lilith The Sinful: Bullets N Bass; Forbidden Fruit.<br>Razakel: Surprise, Sacrifice!; Lois Lane (with The Slice Girls).<br>SCUM: The Gorefather; PIGS (feat. Insane Poetry).<br>Smallz One: Victim; Lately.<br>G8WAYY: Floorboards; Pigs Ina Blanket (feat. Freakshow).<br>Volt: the same songs as G8WAYY.<br>The Cock: Revenge of the Cock.<br>Lyonz against G8WAYY or Volt: REVENGE (feat. G8WAYY).<br><b>Sounds.</b> Many fight sounds are edited and layered from "Oculus Audio Pack 01" by Oculus VR, LLC (developers.meta.com/vr/downloads/package/oculus-audio-pack-1), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Others come from public domain recordings.</p><p>Touching crystals of one colour share their liquid. At 100% they burst. A 2 by 2 square fuses into a Reactor that holds 125% and hits harder. Bursts splash +10 onto other colours, and leave a droplet worth +8 to your next crystal. Sealed capsules open after three turns, or when you burst beside them. Every group you burst locks its colour into the Blood Reels on stage. Three of a kind is a jackpot: +30 Freak Meter. Three different is a mix: +8. It is never luck, only what you burst. Your Freak Meter fires at 100%. You lose when the green entry lane is blocked. After 45 seconds, attacks start to grow. After two and a half minutes comes the Meltdown: capsules rain on both tanks.</p></section>
-<section id="s-settings" hidden><h1>Settings</h1><button class="main" data-do="back">Done</button>
+<section id="s-save" hidden><h1>Save code</h1><p>Your game saves by itself on this device. To carry on somewhere else, take this code with you. It holds your unlocked fighters, trophies, lessons and best scores.</p>
+<label for="code-out">Your code</label><input type="text" id="code-out" class="code" readonly><button class="main" data-do="copycode" id="code-copy">Copy code</button>
+<label for="code-in">Got a code? Type it here</label><input type="text" id="code-in" class="code" maxlength="80" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><button data-do="usecode">Load code</button><p id="code-say" role="status"></p><p class="fine">Loading a code never takes anything away. The code changes as you earn more, so grab a new one before you switch. A tower climb or a run in progress stays on this device.</p><button data-do="saveback">Back</button></section>
+<section id="s-settings" hidden><h1>Settings</h1><button class="main" data-do="back">Done</button><button data-do="save" data-n="settings">Save code: play on another device</button>
 <div class="vol"><label for="vol-glass">Glass</label><input type="range" id="vol-glass" max="100"></div><div class="vol"><label for="vol-music">Music</label><input type="range" id="vol-music" max="100"></div><div class="vol"><label for="vol-reactions">Reactions</label><input type="range" id="vol-reactions" max="100"></div><div class="vol"><label for="vol-buttons">Buttons</label><input type="range" id="vol-buttons" max="100"></div>
 <label class="opt"><input type="checkbox" id="o-mute"><span>Mute everything</span></label><label class="opt"><input type="checkbox" id="o-rumble"><span>Controller rumble</span></label><label class="opt"><input type="checkbox" id="o-auto"><span>Fire specials automatically at 100%</span></label><fieldset class="trio"><legend>Touch controls</legend><label><input type="radio" name="ctl2" id="cs-buttons" value="buttons"><span>Buttons</span></label><label><input type="radio" name="ctl2" id="cs-slim" value="slim"><span>Slim</span></label><label><input type="radio" name="ctl2" id="cs-swipe" value="swipe"><span>Swipe</span></label></fieldset><div id="r-turn"><label class="opt"><input type="checkbox" id="o-turn"><span>Full screen when the phone is sideways</span></label></div><div id="r-buzz"><label class="opt"><input type="checkbox" id="o-buzz"><span>Vibration</span></label></div>
 <fieldset><legend>Effects</legend><label><input type="radio" name="fx" id="fx-0" value="0"><span>Low</span></label><label><input type="radio" name="fx" id="fx-1" value="1"><span>Normal</span></label><label><input type="radio" name="fx" id="fx-2" value="2"><span>High</span></label></fieldset>
@@ -406,8 +414,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           if (a.asleep && b.asleep) continue;
           const dx = b.x - a.x, dy = b.y - a.y, R = a.r + b.r, d2 = dx * dx + dy * dy;
           if (d2 >= R * R || d2 < 1e-9) continue;
-          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ia = 1 / a.m, ib = 1 / b.m, sum = ia + ib, rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
-          const deep = Math.max(0, R - d - SLOP) * 0.3 / sum;
+          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, ia = 1 / a.m, ib = 1 / b.m, sum2 = ia + ib, rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
+          const deep = Math.max(0, R - d - SLOP) * 0.3 / sum2;
           if (!a.asleep) {
             a.x -= nx * deep * ia;
             a.y -= ny * deep * ia;
@@ -427,12 +435,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
             s.vy -= ny * vn * q;
             continue;
           }
-          const J = -(1 + (-vn > 1 ? e0 : 0)) * vn / sum, slowA = a.vx * a.vx + a.vy * a.vy < b.vx * b.vx + b.vy * b.vy, ga = slowA && -vn > 1 ? push : 1, gb = !slowA && -vn > 1 ? push : 1;
+          const J = -(1 + (-vn > 1 ? e0 : 0)) * vn / sum2, slowA = a.vx * a.vx + a.vy * a.vy < b.vx * b.vx + b.vy * b.vy, ga = slowA && -vn > 1 ? push : 1, gb = !slowA && -vn > 1 ? push : 1;
           a.vx -= nx * J * ia * ga;
           a.vy -= ny * J * ia * ga;
           b.vx += nx * J * ib * gb;
           b.vy += ny * J * ib * gb;
-          const tx = -ny, ty = nx, vt = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty - a.w * a.r - b.w * b.r, jt = clamp(-vt / (sum * 3), -0.35 * J, 0.35 * J);
+          const tx = -ny, ty = nx, vt = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty - a.w * a.r - b.w * b.r, jt = clamp(-vt / (sum2 * 3), -0.35 * J, 0.35 * J);
           a.vx -= tx * jt * ia;
           a.vy -= ty * jt * ia;
           b.vx += tx * jt * ib;
@@ -6839,11 +6847,11 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (n === 1) R.length = 0;
       R[n - 1] = { c, t: 0, spin: 0.32 };
     }
-    win(side, mix4) {
+    win(side, mix5) {
       const R = this.reels[side];
-      R.win = mix4 ? 0.9 : 2.6;
-      R.mix = mix4;
-      if (!mix4) this.flash = 1;
+      R.win = mix5 ? 0.9 : 2.6;
+      R.mix = mix5;
+      if (!mix5) this.flash = 1;
     }
     draw(x, dt, two, gem) {
       const a = this.a, v = this.v, t = v.t, calm = v.set.calm, b = calm ? 0 : this.beat;
@@ -8502,7 +8510,7 @@ void main(){
       x.textAlign = "center";
       x.textBaseline = "middle";
       x.lineJoin = "round";
-      const num3 = (str, X, Y, z, col = "#fff") => {
+      const num4 = (str, X, Y, z, col = "#fff") => {
         x.font = `800 ${z}px ${FONT3}`;
         x.lineWidth = z * 0.24;
         x.strokeStyle = "#06090dee";
@@ -8511,9 +8519,9 @@ void main(){
         x.fillText(str, X, Y);
       };
       for (const [c, o, X, Y, z, big2] of draw) if (c.s) {
-        if (!c.pg && !c.eg && !this.rally.hides(b.side, X, Y)) num3(c.s, X, Y + s * 0.02, s * 0.6, "#ffe08a");
+        if (!c.pg && !c.eg && !this.rally.hides(b.side, X, Y)) num4(c.s, X, Y + s * 0.02, s * 0.6, "#ffe08a");
       } else if (big2 && !l.tiny) {
-        num3(Math.floor(Math.min(o.lv, 1.2) * 100) + "%", X, Y + s * 0.62, Math.max(13, s * 0.34));
+        num4(Math.floor(Math.min(o.lv, 1.2) * 100) + "%", X, Y + s * 0.62, Math.max(13, s * 0.34));
       }
       if (!l.tiny && s >= 28 && !b.wave) {
         const tagged = /* @__PURE__ */ new Set();
@@ -8521,18 +8529,18 @@ void main(){
           const L = b.levels[c.i];
           if (c.s || c.r || !L || L.f < 0.8 || L.n < 2 || tagged.has(c.c + "/" + L.f)) continue;
           tagged.add(c.c + "/" + L.f);
-          num3(Math.floor(L.f * 100) + "%", PX(cx), PY(cy + 0.3), Math.max(12, s * 0.29));
+          num4(Math.floor(L.f * 100) + "%", PX(cx), PY(cy + 0.3), Math.max(12, s * 0.29));
         }
       }
       if (this.set.marks) {
-        for (const [c, o, X, Y, z] of draw) if (!c.s) num3("RGBA"[c.c], X - z * 0.3, Y - z * 0.28, Math.max(11, z * 0.24));
+        for (const [c, o, X, Y, z] of draw) if (!c.s) num4("RGBA"[c.c], X - z * 0.3, Y - z * 0.28, Math.max(11, z * 0.24));
       }
       if (f) for (const g2 of f.groups) {
         if (!g2.full && !g2.fuse && g2.cells.length < 2) continue;
         const u = f.units.find((v) => v.c === g2.c);
         if (!u) continue;
         const str = g2.full ? "BURST" : g2.fuse ? "FUSE " + g2.pct + "%" : g2.pct + "%", X = clamp10(PX(u.x), l.x + s * 1.1, l.x + l.w - s * 1.1), Y = Math.max(l.y + s * 0.3, PY(Math.max(CFG.hidden, u.y)) - s * 0.02);
-        num3(g2.sick && g2.full ? "POISON" : g2.knock ? "KNOCK BACK" : str, X, Y, Math.max(14, s * (g2.full || g2.fuse ? 0.46 : 0.38)), g2.sick && g2.full ? "#a6ff4a" : g2.full ? "#fff2a0" : g2.fuse ? "#cbff9a" : "#fff");
+        num4(g2.sick && g2.full ? "POISON" : g2.knock ? "KNOCK BACK" : str, X, Y, Math.max(14, s * (g2.full || g2.fuse ? 0.46 : 0.38)), g2.sick && g2.full ? "#a6ff4a" : g2.full ? "#fff2a0" : g2.fuse ? "#cbff9a" : "#fff");
       }
       if (human2 && this.set.preview && b.phase === "play" && !l.tiny) {
         this.spots ||= [];
@@ -8549,7 +8557,7 @@ void main(){
             x.lineTo(a, c + e * q);
           }
           x.stroke();
-          num3("REACTOR SPOT", clamp10(X + s, l.x + s * 1.3, l.x + l.w - s * 1.3), Y - s * 0.22, Math.max(14, s * 0.36), PAL[r.c].light);
+          num4("REACTOR SPOT", clamp10(X + s, l.x + s * 1.3, l.x + l.w - s * 1.3), Y - s * 0.22, Math.max(14, s * 0.36), PAL[r.c].light);
         }
       }
       if (this.hot[b.side] > 0) {
@@ -17996,6 +18004,74 @@ void main(){
     }
   };
 
+  // src/save.js
+  var WON = "chain3 chain5 chain7 reactor jackpot clear block send super comeback score win flawless hard freak gradS learn runL runF runS runR runC runO runV runK towLow towFreak towTen pure".split(" ");
+  var LEARNED = ["Fill", "Reactor", "Splash", "Aftertaste", "Capsules", "Block", "Freak Meter"];
+  var AZ = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  var BEST = [["score", 24], ["chain", 6], ["jackpots", 6]];
+  var num3 = (v) => Number.isFinite(+v) ? Math.max(0, Math.floor(+v)) : 0;
+  var sum = (b) => {
+    let h = 2166136261;
+    for (const x of b) h = Math.imul(h ^ x + 1, 16777619) >>> 0;
+    return (h ^ h >>> 15) & 32767;
+  };
+  var mix4 = (b, k) => {
+    let r = k * 7919 + 13 >>> 0;
+    return b.map((x) => {
+      r = Math.imul(r, 1664525) + 1013904223 >>> 0;
+      return x ^ r >>> 27 & 1;
+    });
+  };
+  function pack2(s) {
+    const b = [], put = (v, n) => {
+      v = Math.min(v, 2 ** n - 1);
+      for (let i = n - 1; i >= 0; i--) b.push(Math.floor(v / 2 ** i) % 2);
+    };
+    put(1, 3);
+    put(WON.length, 6);
+    for (const t2 of WON) put(s.trophies?.[t2] ? 1 : 0, 1);
+    put(LEARNED.length, 4);
+    for (const l of LEARNED) put(s.learned?.[l] ? 1 : 0, 1);
+    for (const [k2, n] of BEST) put(num3(s.best?.[k2]), n);
+    put(num3(s.tower?.best), 8);
+    while (b.length % 5) b.push(0);
+    const k = sum(b), out5 = [...Array.from({ length: 15 }, (_, i) => k >> 14 - i & 1), ...mix4(b, k)];
+    let t = "";
+    for (let i = 0; i < out5.length; i += 5) t += AZ[parseInt(out5.slice(i, i + 5).join(""), 2)];
+    return t.match(/.{1,4}/g).join("-");
+  }
+  function unpack(text) {
+    const t = String(text).toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/[^0-9A-Z]/g, "");
+    if (t.length < 10 || t.length > 60 || [...t].some((c) => !AZ.includes(c))) return null;
+    const all = [...t].flatMap((c) => {
+      const v = AZ.indexOf(c);
+      return [16, 8, 4, 2, 1].map((m) => v & m ? 1 : 0);
+    }), k = parseInt(all.slice(0, 15).join(""), 2), b = mix4(all.slice(15), k);
+    if (sum(b) !== k) return null;
+    let at2 = 0;
+    const get2 = (n) => {
+      let v = 0;
+      for (let i = 0; i < n; i++) v = v * 2 + (b[at2++] || 0);
+      return v;
+    }, list = (names, n) => {
+      const o = {};
+      for (let i = 0; i < n; i++) if (get2(1) && names[i]) o[names[i]] = 1;
+      return o;
+    };
+    if (get2(3) !== 1) return null;
+    const trophies = list(WON, get2(6)), learned = list(LEARNED, get2(4)), best = {};
+    for (const [q, n] of BEST) best[q] = get2(n);
+    return { trophies, learned, best, floors: get2(8) };
+  }
+  function merge(set2, got2) {
+    const fresh2 = Object.keys(got2.trophies).filter((t) => !set2.trophies[t]);
+    Object.assign(set2.trophies, got2.trophies);
+    Object.assign(set2.learned, got2.learned);
+    for (const k in got2.best) set2.best[k] = Math.max(num3(set2.best[k]), got2.best[k]);
+    set2.tower.best = Math.max(num3(set2.tower.best), got2.floors);
+    return fresh2;
+  }
+
   // src/main.js
   var $2 = (i) => document.getElementById(i);
   var KEY = "bio-reaction-fight";
@@ -18472,8 +18548,53 @@ void main(){
       back = "learn";
       show("how");
     },
-    back: () => show(back)
+    back: () => show(back),
+    save: (from) => {
+      saveFrom = from;
+      $2("code-out").value = pack2(set);
+      $2("code-in").value = "";
+      $2("code-say").textContent = "";
+      show("save");
+    },
+    saveback: () => saveFrom === "settings" ? show("settings") : ACT.trophies(),
+    copycode: async () => {
+      const e = $2("code-out");
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(e.value);
+        ok = true;
+      } catch {
+        e.focus();
+        e.select();
+        try {
+          ok = document.execCommand("copy");
+        } catch {
+        }
+      }
+      $2("code-say").textContent = ok ? "Copied. Paste it somewhere safe, or send it to yourself." : "Could not copy it here. Write it down, or hold the code to copy it.";
+    },
+    usecode: () => {
+      const got2 = $2("code-in").value.trim() ? unpack($2("code-in").value) : 0, say = (t) => {
+        $2("code-say").textContent = t;
+      };
+      if (!got2) return say(got2 === 0 ? "Type a code in first." : "That code does not work. Check it for a wrong letter.");
+      const shut = ORDER.filter((w) => !open(w, set.trophies)), n = merge(set, got2).length;
+      store();
+      const out5 = shut.filter((w) => open(w, set.trophies)).map((w) => ROSTER[w].name);
+      $2("code-out").value = pack2(set);
+      $2("code-in").value = "";
+      audio.play("fanfare", 0.55, 1.12);
+      say(out5.length ? `Loaded. Unlocked: ${out5.join(" and ")}.` : n ? `Loaded. ${n} new ${n === 1 ? "trophy" : "trophies"}.` : "Loaded. You already had everything on it.");
+    }
   };
+  var saveFrom = "trophies";
+  $2("code-in").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      ACT.usecode();
+    }
+  });
+  $2("code-out").onfocus = (e) => e.target.select();
   $2("panel").addEventListener("click", (e) => {
     const b = e.target.closest("[data-do]");
     if (!b) return screens.fast?.();
@@ -18569,6 +18690,7 @@ void main(){
   $2("title").addEventListener("click", () => enter());
   addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.type === "text" && e.target.offsetParent && !["Escape", "ArrowUp", "ArrowDown"].includes(e.code)) return;
     if (e.code === "KeyF" && !e.repeat && !(mode === "play" && match.players[1] === "human")) {
       full();
       return;
@@ -18642,6 +18764,7 @@ void main(){
   var escape = () => {
     const at2 = $2("panel").dataset.s;
     if (mode === "vs") screens.fast?.();
+    else if (at2 === "save") ACT.saveback();
     else if (at2 === "settings" || at2 === "how") ACT.back();
     else if (["select", "trophies", "learn", "tower"].includes(at2)) ACT.home();
     else if (mode === "pause") run();
