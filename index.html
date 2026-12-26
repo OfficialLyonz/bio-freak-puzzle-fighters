@@ -160,6 +160,18 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 #title[data-m=menu] #t-cast .f{--cx:8}#title[data-m=menu] #t-cast .l{--cx:21}#title[data-m=menu] #t-cast .s{--cx:79}#title[data-m=menu] #t-cast .r{--cx:92}#title[data-m=menu] #t-cast .c{--cx:14;--b:27;--h:42}#title[data-m=menu] #t-cast .o{--cx:86;--b:27;--h:42}#title[data-m=menu] #t-cast .g{--b:14;--h:46}
 .up #t-cast .who{width:56vw;margin-left:-28vw;--h:27;--b:15}.up #t-cast .l{--cx:20}.up #t-cast .g{--cx:52;z-index:1;--b:13;--h:27}.up #t-cast .s{--cx:82;--h:26}.up #t-cast .c,.up #t-cast .f,.up #t-cast .r,.up #t-cast .o{--b:41;--h:24;z-index:-1}.up #t-cast .f{--cx:14}.up #t-cast .c{--cx:40}.up #t-cast .o{--cx:63}.up #t-cast .r{--cx:86}
 .up #title[data-m=menu] #t-cast .who{bottom:auto;top:calc(1.5vh + min(43vw,20vh) + var(--d,0)*1vh);--h:18;z-index:-1}.up #title[data-m=menu] #t-cast .f{--cx:13}.up #title[data-m=menu] #t-cast .c{--cx:39}.up #title[data-m=menu] #t-cast .o{--cx:62}.up #title[data-m=menu] #t-cast .r{--cx:86}.up #title[data-m=menu] #t-cast .l,.up #title[data-m=menu] #t-cast .g,.up #title[data-m=menu] #t-cast .s{z-index:1;--d:14;--h:22}.up #title[data-m=menu] #t-cast .l{--cx:20}.up #title[data-m=menu] #t-cast .g{--cx:52}.up #title[data-m=menu] #t-cast .s{--cx:82}
+/* the Tournament Tower */
+#panel .twr{background:linear-gradient(#ff8a3a,#a32a06)!important;box-shadow:0 0 0 2px #ffc48a inset,0 3px 0 #0009!important;font-size:22px;text-shadow:0 2px 3px #0009}
+#sel-tower{margin:0 0 10px}#sel-tower[hidden]{display:none}#sel-tower fieldset{margin:0 0 6px}#sel-tower legend{text-align:left}#sel-tower span{height:58px;align-content:center;line-height:1.05}#sel-tower small{font:400 14px var(--body,Body);opacity:.8}#tw-how{margin:0;font-size:16px;color:var(--soft)}
+#panel[data-s=tower]{width:min(980px,calc(100% - 28px));padding:18px 22px;background:linear-gradient(165deg,#2c1a24f9,#130b12fb 55%,#0c080cfc)}
+#s-tower{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:0 22px;height:min(640px,calc(100dvh - 60px))}#s-tower[hidden]{display:none}#tw-title{grid-column:2;margin:0;font-size:clamp(30px,4.4vw,52px)}#tw-note{grid-column:2;margin:0 0 8px;color:#ffc48a;font-size:18px}#tw-side{grid-column:2;min-height:0;display:flex;flex-direction:column;gap:8px}#tw-foot{grid-column:2}#tw-foot .two{margin-top:0}
+#tw-foe{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c) 45%,#0000),#0000 70%),#0006}#tw-foe canvas{position:absolute;inset:4% 0 0;width:100%;height:96%;object-fit:contain;object-position:50% 100%}#tw-name{margin:0;font:800 32px/1 var(--head)}#tw-txt p{margin:4px 0 6px;font-size:16px;line-height:1.3}#tw-line{color:var(--soft)}#tw-rules{display:grid;gap:5px;margin-bottom:10px}.rule{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;padding:5px 10px;border-radius:8px;background:#ff8a3a26;box-shadow:inset 3px 0 0 #ff8a3a}.rule b{font:700 18px/1.1 var(--head);color:#ffc48a}.rule small{font-size:14px}
+#tw-map{grid-row:1/5;grid-column:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:3px;padding:26px 14px 0;position:relative;scrollbar-width:none;background:linear-gradient(#0000 0 26px,#1c1114 26px);clip-path:polygon(0 26px,4% 26px,4% 0,12% 0,12% 26px,20% 26px,20% 0,28% 0,28% 26px,36% 26px,36% 0,44% 0,44% 26px,56% 26px,56% 0,64% 0,64% 26px,72% 26px,72% 0,80% 0,80% 26px,88% 26px,88% 0,96% 0,96% 26px,100% 26px,100% 100%,0 100%)}#tw-map:before{content:"";position:absolute;inset:0 0 auto;height:26px;background:#3b2329}#tw-map.open{-webkit-mask:linear-gradient(#0000,#000 90px);mask:linear-gradient(#0000,#000 90px)}
+.fl{position:relative;flex:1 0 52px;display:grid;grid-template-columns:30px 50px minmax(0,1fr) 58px;gap:10px;align-items:center;padding:0 10px;border-radius:4px;background:repeating-linear-gradient(90deg,#0000 0 44px,#0005 44px 46px),repeating-linear-gradient(#43292f 0 15px,#2a181d 15px 17px)}.fl>i{font:800 26px/1 var(--head);color:#ffffff8c;text-align:center}.mug,.me{display:block;width:50px;height:50px;border-radius:8px;overflow:hidden;background:#0009}#tw-map canvas{position:static;width:100%;height:100%;display:block}.fl .nm{min-width:0;text-shadow:0 1px 3px #000,0 0 6px #000}.fl b{display:block;font:700 22px/1 var(--head)}.fl small{display:block;font-size:14px;line-height:1.2;color:#f1d9c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl.now{box-shadow:0 0 0 3px var(--lime),0 0 26px #8dff3a66;z-index:2}.fl.now>i{color:var(--lime)}.fl.boss{background:repeating-linear-gradient(90deg,#0000 0 44px,#0005 44px 46px),repeating-linear-gradient(#5b2d86 0 15px,#33164f 15px 17px)}.fl .me{box-shadow:0 0 0 3px var(--lime);position:relative;z-index:3}.me.climb{transition:transform .42s cubic-bezier(.3,1.4,.5,1)}
+.fl.beat .mug canvas{filter:grayscale(.7) brightness(.8)}.fl.beat b{color:#c9a9a0}.fl.beat .mug{position:relative}.fl.beat .mug:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,#0000 46%,#ff1f2ce6 46% 54%,#0000 54%),linear-gradient(-45deg,#0000 46%,#ff1f2ce6 46% 54%,#0000 54%)}body:not(.clean) .fl.beat:before{content:"";position:absolute;inset:0 0 0 auto;width:min(150px,38%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 150 60%22 preserveAspectRatio=%22none%22%3E%3Cg fill=%22%239c0713%22%3E%3Cpath d=%22M150 4C128 2 121 9 108 7 98 5 96 13 84 13 77 13 74 18 80 21 88 25 73 28 66 31 60 34 66 39 75 37 86 34 85 43 95 42 101 41 99 51 103 57 106 60 109 57 108 51 107 44 115 42 118 46 120 50 118 55 122 58 126 59 127 53 126 48 126 42 134 41 137 46 139 50 138 56 142 57 146 57 145 48 150 46Z%22/%3E%3Cellipse cx=%2253%22 cy=%2222%22 rx=%225%22 ry=%223%22/%3E%3Cellipse cx=%2244%22 cy=%2233%22 rx=%222.5%22 ry=%222%22/%3E%3Cellipse cx=%2260%22 cy=%2246%22 rx=%223.5%22 ry=%222.5%22/%3E%3Cellipse cx=%2270%22 cy=%226%22 rx=%223%22 ry=%222%22/%3E%3C/g%3E%3Cpath d=%22M146 9C130 8 122 14 108 13 118 18 128 13 146 16Z%22 fill=%22%23e0303c%22 opacity=%22.55%22/%3E%3C/svg%3E") 100% 0/100% 100% no-repeat}.fl.fresh:before,.fl.fresh .mug:after{opacity:0}.fl.hit{animation:flhit .3s}.fl.hit .mug:after{animation:slamx .22s cubic-bezier(.3,0,.9,.4)}@keyframes slamx{from{transform:scale(3);opacity:0}}@keyframes flhit{30%{transform:translate(6px,-3px)}65%{transform:translate(-5px,3px)}}
+@media(max-width:640px){#panel[data-s=tower]{padding:12px 12px;width:calc(100% - 16px)}#s-tower{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;height:calc(100dvh - 44px)}#s-tower>*{grid-column:1!important}#tw-title{font-size:32px}#tw-note{font-size:16px;margin-bottom:4px}#tw-map{grid-row:3}#tw-side{flex-direction:row;margin:8px 0}#tw-foe{flex:0 0 104px;min-height:128px}#tw-txt{flex:1;min-width:0}#tw-name{font-size:26px}#tw-txt p{font-size:14px;margin:2px 0 4px}#tw-rules{gap:3px;margin-bottom:6px}.rule{padding:3px 8px}.rule small{line-height:1.15}#panel #tw-foot .main{height:52px}.fl{flex-basis:46px}.fl .mug,.fl .me{width:44px;height:44px}.fl b{font-size:20px}#sel-tower span{height:52px}#tw-how{font-size:14px}}
+@media(max-height:480px){#panel[data-s=tower]{padding:10px 16px}#s-tower{height:calc(100dvh - 44px)}#tw-title{font-size:26px}#tw-note{font-size:14px;margin:0 0 4px}#tw-side{flex-direction:row}#tw-foe{flex:0 0 34%}#tw-txt{flex:1;overflow-y:auto}#tw-name{font-size:24px}#tw-txt p{font-size:14px;margin:2px 0 4px}#tw-rules{gap:3px;margin-bottom:4px}.rule{padding:3px 8px}.rule b{font-size:16px}.rule small{font-size:13px;line-height:1.15}#panel #tw-foot .main{height:42px;margin-bottom:7px;font-size:23px}#panel #tw-foot .two button{min-height:38px;padding:2px}.fl{flex-basis:44px}.fl .mug,.fl .me{width:42px;height:42px}#sel-tower span{height:44px}#sel-tower fieldset{margin:0 0 4px}#tw-how{font-size:14px}.titled:not(.up) #s-home .two{grid-template-columns:repeat(4,minmax(0,1fr))!important}#panel #s-home .two .twr{grid-column:span 2!important;font-size:18px}.titled:not(.up) #s-home .two button{font-size:16px;padding:2px}}
 </style></head><body>
 <div id="room" aria-hidden="true"><canvas id="bg"></canvas><i></i><i></i></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-label="Two crystal tanks, yours on the left"></canvas>
 <button id="pause" aria-label="Pause"><i></i><i></i></button>
@@ -171,14 +183,15 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <main id="panel" hidden><div id="no-full" hidden><span id="nf-text">Full screen is blocked on this page. Turn your phone sideways for the biggest view.</span></div>
 <section id="s-home"><h1>Bio Freak Puzzle Fighters</h1><p>Fill the glass. Fuse it. Burst it all over your rival.</p><p id="turn">Best sideways. Turn your phone for the full stage.</p>
 <button class="main" data-do="run" id="h-run">Start the run</button>
-<div class="two"><button data-do="play" class="vsai">1 v AI</button><button data-do="two" class="vs1">1 v 1</button><button data-do="learn" id="h-learn">How to play</button><button data-do="trophies" id="h-troph">Trophies</button><button data-do="settings">Settings</button><button data-full>Full screen</button><button data-do="newrun" id="h-new" class="wide" hidden>Start a new run</button></div>
+<div class="two"><button data-do="play" class="vsai">1 v AI</button><button data-do="two" class="vs1">1 v 1</button><button data-do="tower" id="h-tower" class="wide twr">Tournament Tower</button><button data-do="learn" id="h-learn">How to play</button><button data-do="trophies" id="h-troph">Trophies</button><button data-do="settings">Settings</button><button data-full>Full screen</button><button data-do="newrun" id="h-new" class="wide" hidden>Start a new run</button></div>
 <fieldset class="trio"><legend>Touch controls</legend><label><input type="radio" name="ctl" id="ct-buttons" value="buttons"><span>Buttons</span></label><label><input type="radio" name="ctl" id="ct-slim" value="slim"><span>Slim</span></label><label><input type="radio" name="ctl" id="ct-swipe" value="swipe"><span>Swipe</span></label></fieldset></section>
-<section id="s-select" hidden><h1 id="sel-title">Pick your fighter</h1><p id="sel-note"></p><div id="sel-cards"></div><div id="sel-info" aria-live="polite"></div><div id="sel-foe"><b id="foe-name">Rival</b><div id="foe-list"></div></div><div id="sel-pads" hidden><span><b>P1</b> <em id="pad-0"></em></span><span><b>P2</b> <em id="pad-1"></em></span><button id="pad-swap">Swap</button></div><div id="sel-level"><fieldset class="four"><legend>How tough</legend><label><input type="radio" name="level" id="lv-easy" value="easy"><span>Easy</span></label><label><input type="radio" name="level" id="lv-normal" value="normal"><span>Normal</span></label><label><input type="radio" name="level" id="lv-hard" value="hard"><span>Hard</span></label><label><input type="radio" name="level" id="lv-freak" value="freak"><span>Freak</span></label></fieldset></div><button class="main" data-do="go" id="sel-go">Fight</button><button data-do="home">Back</button></section>
+<section id="s-select" hidden><h1 id="sel-title">Pick your fighter</h1><p id="sel-note"></p><div id="sel-tower" hidden><fieldset><legend>Which tower</legend><label><input type="radio" name="tower" id="tk-low" value="low"><span>Short<small>5 floors</small></span></label><label><input type="radio" name="tower" id="tk-freak" value="freak"><span>Freak<small>8 floors</small></span></label><label><input type="radio" name="tower" id="tk-endless" value="endless"><span>No Way Out<small>Endless</small></span></label></fieldset><p id="tw-how"></p></div><div id="sel-cards"></div><div id="sel-info" aria-live="polite"></div><div id="sel-foe"><b id="foe-name">Rival</b><div id="foe-list"></div></div><div id="sel-pads" hidden><span><b>P1</b> <em id="pad-0"></em></span><span><b>P2</b> <em id="pad-1"></em></span><button id="pad-swap">Swap</button></div><div id="sel-level"><fieldset class="four"><legend>How tough</legend><label><input type="radio" name="level" id="lv-easy" value="easy"><span>Easy</span></label><label><input type="radio" name="level" id="lv-normal" value="normal"><span>Normal</span></label><label><input type="radio" name="level" id="lv-hard" value="hard"><span>Hard</span></label><label><input type="radio" name="level" id="lv-freak" value="freak"><span>Freak</span></label></fieldset></div><button class="main" data-do="go" id="sel-go">Fight</button><button data-do="home">Back</button></section>
 <section id="s-vs" hidden><p id="vs-top"></p><h1 id="vs-title"></h1><p id="vs-line"></p><div class="ring"><div class="side a"><div id="vs-a"></div><b id="vs-an"></b></div><strong>VS</strong><div class="side b"><div id="vs-b"></div><b id="vs-bn"></b></div></div><button data-do="skipvs" class="main">Fight</button></section>
+<section id="s-tower" hidden><h1 id="tw-title"></h1><p id="tw-note"></p><div id="tw-map"></div><div id="tw-side"><div id="tw-foe"></div><div id="tw-txt"><h2 id="tw-name"></h2><p><b id="tw-room"></b> <span id="tw-line"></span></p><div id="tw-rules"></div></div></div><div id="tw-foot"><button class="main" data-do="towergo" id="tw-go">Fight</button><div class="two"><button data-do="newtower">New tower</button><button data-do="home">Main screen</button></div></div></section>
 <section id="s-trophies" hidden><h1>Trophies</h1><p id="t-count"></p><div class="bar"><i id="t-bar"></i></div><button class="main" data-do="home">Back</button><div id="t-list"></div></section>
 <section id="s-learn" hidden><h1 id="l-title">How to play</h1><p id="l-note"></p><button class="main" data-do="lesson" id="l-main">Start</button><div id="l-list"></div><div class="two"><button data-do="how">Controls and rules</button><button data-do="practice">Practice tank</button><button data-do="home" class="wide">Back</button></div></section>
-<section id="s-ending" hidden><div id="confetti" aria-hidden="true"></div><div id="e-stage"><div id="e-pal"></div><div id="e-hero"></div></div><h1 id="e-title"></h1><div id="e-lines"></div><p id="e-stats"></p><div id="e-medals"></div><button class="main" data-do="newrun">Run it again</button><div class="two"><button data-do="trophies">Trophies</button><button data-do="home">Main screen</button></div></section>
-<section id="s-pause" hidden><h1>Paused</h1><button class="main" data-do="resume">Resume</button><div class="two"><button data-do="restart">Restart</button><button data-do="settings">Settings</button><button data-do="home">Main screen</button><button data-full>Full screen</button></div></section>
+<section id="s-ending" hidden><div id="confetti" aria-hidden="true"></div><div id="e-stage"><div id="e-pal"></div><div id="e-hero"></div></div><h1 id="e-title"></h1><div id="e-lines"></div><p id="e-stats"></p><div id="e-medals"></div><button class="main" data-do="newrun" id="e-again">Run it again</button><div class="two"><button data-do="trophies">Trophies</button><button data-do="home">Main screen</button></div></section>
+<section id="s-pause" hidden><h1>Paused</h1><button class="main" data-do="resume">Resume</button><div class="two"><button data-do="restart" id="p-again">Restart</button><button data-do="settings">Settings</button><button data-do="home">Main screen</button><button data-full>Full screen</button></div></section>
 <section id="s-result" hidden><div id="r-body"><h1 id="r-title"></h1><p id="r-verdict"></p><div id="r-stage"><div id="r-win"></div><div id="r-mid"><div id="r-rows"></div><div class="score"><b id="r-grade" class="grade"></b><span id="r-praise"></span></div></div><div id="r-lose"></div></div><p id="r-rec"></p><div id="r-medals"></div><p id="r-text"></p></div><div id="r-foot"><p id="r-ask"></p><button class="main" data-do="restart" id="r-next">Play again</button><div class="two"><button data-do="fighters">Change fighter</button><button data-do="home">Main screen</button></div></div></section>
 <section id="s-how" hidden><h1>Controls and rules</h1><button class="main" data-do="back">Back</button>
 <dl><dt>Touch</dt><dd>Left, Right, Rotate. Red: tap to drop, hold to speed up</dd><dt>Swipe</dt><dd>Drag to move, tap to turn, pull down to speed up, flick down to drop, flick up for special</dd><dt>Keyboard</dt><dd>← → ↓ move, Z X rotate, Space drop, Shift special, Esc pause, M mute, F full screen</dd><dt>Player 2</dt><dd>A D S move, Q E rotate, W drop, F special</dd><dt>Controller</dt><dd>D-pad move, A B rotate, X drop, Y special, Start pause</dd></dl>
@@ -197,6 +210,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <p id="heads-how"><b>Shrunken heads (Lilith and Razakel only).</b> Some of her gems wear a head. Burst one and it eats the rival's fullest crystal, leaves one small gem behind and hangs on her necklace. A 2 chain eats two, a 3 chain eats three, and a 4 chain or longer also shrinks the rival's whole tank for 10 seconds. Burst the same colour as a head she is wearing and it slams them as extra attack. Hit by one? Burst the small gem first and you get that power back.</p>
 <p><b>Pigs Ina Blanket (G8WAYY only).</b> His 6 hit move: chain 6 or more and four of the rival's gems get rolled up as pig cops. The coloured ring shows the gem inside. Burst right beside one to get it back.</p>
 <p><b>Volt (G8WAYY only).</b> When his stack gets close to the top the shades come off, and Volt takes over for five turns. While he lasts the 6 chain is Glitch: the rival cannot see their next gems for 10 seconds.</p>
+<p><b>Tournament Tower.</b> Pick a fighter and climb. Every floor is one round against somebody new, and your wounds come up the stairs with you. Some floors have a house rule: Dirty Glass, Loaded, Leaky Roof or Trap Door. The map tells you before you fight. The roof is best of three, and Volt is waiting there. If you are G8WAYY, it is Lyonz. In No Way Out you get one life.</p>
 <p id="credits"><b>Music.</b> The winning fighter's songs play, and each one carries on from where it was cut off.<br>Lyonz: CHICKENHEADS; The Goth Girl In Fishnets Can Spit In My Mouth.<br>Freakshow: Underground Massacre; Let The Chainsaw Sing (feat. Plan Z).<br>Lilith The Sinful: Bullets N Bass; Forbidden Fruit.<br>Razakel: Surprise, Sacrifice!; Lois Lane (with The Slice Girls).<br>SCUM: The Gorefather; PIGS (feat. Insane Poetry).<br>Smallz One: Victim; Lately.<br>G8WAYY: Floorboards; Pigs Ina Blanket (feat. Freakshow).<br>Lyonz against G8WAYY: REVENGE (feat. G8WAYY).<br><b>Sounds.</b> Many fight sounds are edited and layered from "Oculus Audio Pack 01" by Oculus VR, LLC (developers.meta.com/vr/downloads/package/oculus-audio-pack-1), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Others come from public domain recordings.</p><p>Touching crystals of one colour share their liquid. At 100% they burst. A 2 by 2 square fuses into a Reactor that holds 125% and hits harder. Bursts splash +10 onto other colours, and leave a droplet worth +8 to your next crystal. Sealed capsules open after three turns, or when you burst beside them. Every group you burst locks its colour into the Blood Reels on stage. Three of a kind is a jackpot: +30 Freak Meter. Three different is a mix: +8. It is never luck, only what you burst. Your Freak Meter fires at 100%. You lose when the green entry lane is blocked. After 45 seconds, attacks start to grow. After two and a half minutes comes the Meltdown: capsules rain on both tanks.</p></section>
 <section id="s-settings" hidden><h1>Settings</h1><button class="main" data-do="back">Done</button>
 <div class="vol"><label for="vol-glass">Glass</label><input type="range" id="vol-glass" max="100"></div><div class="vol"><label for="vol-music">Music</label><input type="range" id="vol-music" max="100"></div><div class="vol"><label for="vol-reactions">Reactions</label><input type="range" id="vol-reactions" max="100"></div><div class="vol"><label for="vol-buttons">Buttons</label><input type="range" id="vol-buttons" max="100"></div>
@@ -371,7 +385,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       }
     }
     contacts(first) {
-      const F2 = this.feel, L = this.list, e0 = clamp(0.34 * F2.bounce / 100, 0, 0.8), push = clamp(F2.transfer / 100, 0.1, 1.6), wakeAt = 0.05 * 100 / Math.max(10, F2.sense), W2 = this.cols, floor = this.rows - 0.5;
+      const F2 = this.feel, L = this.list, e0 = clamp(0.34 * F2.bounce / 100, 0, 0.8), push = clamp(F2.transfer / 100, 0.1, 1.6), wakeAt = 0.05 * 100 / Math.max(10, F2.sense), W2 = this.cols, floor2 = this.rows - 0.5;
       for (let i = 0; i < L.length; i++) {
         const a = L[i];
         for (let j = i + 1; j < L.length; j++) {
@@ -425,10 +439,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
             a.vx *= -(e0 + 0.15);
           }
         }
-        if (a.y > floor - a.r) {
-          a.y = floor - a.r;
+        if (a.y > floor2 - a.r) {
+          a.y = floor2 - a.r;
           if (a.vy > 0) {
-            if (first && a.vy > 0.7) this.hit(a.x, floor, a.vy, a);
+            if (first && a.vy > 0.7) this.hit(a.x, floor2, a.vy, a);
             a.vy *= -(a.vy > 1 ? e0 : 0);
           }
         }
@@ -1103,7 +1117,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         this.m = m;
       }
       if (m.phase === "count") {
-        const S2 = CFG.countStep, G = CFG.goTicks, last2 = m.wins[0] === CFG.winsNeeded - 1 && m.wins[1] === m.wins[0], key = m.t > S2 * 3 + G ? "title" : m.t > G ? "n" + Math.ceil((m.t - G) / S2) : "go";
+        const S2 = CFG.countStep, G = CFG.goTicks, last2 = m.wins[0] === m.need - 1 && m.wins[1] === m.wins[0], key = m.t > S2 * 3 + G ? "title" : m.t > G ? "n" + Math.ceil((m.t - G) / S2) : "go";
         this.c = -1;
         this.card.hidden = true;
         this.root.classList.remove("on");
@@ -1112,7 +1126,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
             this.sfx("stamp", 0.9);
             this.sfx("boom", 0.6);
           }
-          this.say(m.round + key, last2 ? "FINAL ROUND" : "ROUND " + m.round, m.round === 1 ? names.join(" vs ") : last2 ? "Winner takes it all" : m.wins.join(" – "), "title");
+          this.say(m.round + key, m.label && m.round === 1 ? m.label : last2 && m.need > 1 ? "FINAL ROUND" : "ROUND " + m.round, m.round === 1 ? names.join(" vs ") : last2 ? "Winner takes it all" : m.wins.join(" – "), "title");
           this.shutters(m.t > S2 * 3 + G + CFG.introTicks - 26);
         } else {
           this.shutters(false);
@@ -1158,7 +1172,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         const s = el("who " + "ab"[i] + (w === i ? " won" : w < 0 ? "" : " lost")), art = this.fight.portrait(f[i].w + (w === i ? "_laugh" : "_beaten"), w === i ? f[i].dmg : 1, i ? -1 : 1);
         art.setAttribute("aria-hidden", "true");
         const p = el("pips");
-        for (let k = 0; k < CFG.winsNeeded; k++) p.append(el(k < m.wins[i] ? "on" + (w === i && k === m.wins[i] - 1 ? " new" : "") : ""));
+        for (let k = 0; k < m.need; k++) p.append(el(k < m.wins[i] ? "on" + (w === i && k === m.wins[i] - 1 ? " new" : "") : ""));
         s.append(art, el("name", names[i]), p);
         s.style.setProperty("--c", ROSTER[f[i].w].ink);
         return s;
@@ -1171,7 +1185,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         r.append(el(a > b ? "top" : "", num(a)), el("k", k), el(b > a ? "top" : "", num(b)));
         rows.append(r);
       }
-      const last2 = m.wins.every((n) => n === CFG.winsNeeded - 1), bar = el("bar");
+      const last2 = m.wins.every((n) => n === m.need - 1), bar = el("bar");
       this.bar = el("fill");
       bar.append(this.bar);
       mid.append(el("r", "Round " + m.round + " over"), t, rows, el("nx", w < 0 ? "Both down. Nobody scores." : last2 ? "All square. Final round next." : "Next: round " + (m.round + 1)), bar);
@@ -1804,8 +1818,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         if (!shells.has(m)) shells.set(m, k);
         continue;
       }
-      const T = owner.get(m), was = touch2.get(T);
-      if (!was || lowLeft(m, was[0]) < 0) touch2.set(T, [m, k]);
+      const T2 = owner.get(m), was = touch2.get(T2);
+      if (!was || lowLeft(m, was[0]) < 0) touch2.set(T2, [m, k]);
     }
     if (flags.splash) for (const [, [m, k]] of touch2) {
       t.g[m].q += CFG.splash;
@@ -2932,7 +2946,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (!this.metal) return;
       if (near && !this.danger) {
         if (!this.volt) this.emit("VOLT", { strength: CFG.volt.turns });
-        this.volt = CFG.volt.turns;
+        this.volt = Math.max(this.volt, CFG.volt.turns);
       } else if (this.volt && --this.volt === 0) this.emit("VOLT_END");
     }
     glitchOut() {
@@ -3390,8 +3404,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   // src/match.js
   var weigh = (b) => b.tank.g.reduce((n, c) => n + (c ? 1 : 0), 0) + Math.min(16, b.pending) * 0.8 + (b.squeeze || 0) * 4;
   var Match = class _Match {
-    constructor(bus2, { seed: seed3, players, level = "normal", flags = FLAGS, auto = [true, true], lesson: lesson2 = null, heads = [false, false], goths = [false, false], saws = [false, false], eves = [false, false], hexers = [false, false], films = [false, false], rallies = [false, false], cats = [false, false], metals = [false, false], records = !lesson2 }) {
-      Object.assign(this, { seed: seed3, players, level, flags: { ...flags }, auto, lesson: lesson2, heads, goths, saws, eves, hexers, films, rallies, cats, metals, records, wins: [0, 0], round: 0, scores: [0, 0], over: false });
+    constructor(bus2, { seed: seed3, players, level = "normal", flags = FLAGS, auto = [true, true], lesson: lesson2 = null, heads = [false, false], goths = [false, false], saws = [false, false], eves = [false, false], hexers = [false, false], films = [false, false], rallies = [false, false], cats = [false, false], metals = [false, false], records = !lesson2, need = CFG.winsNeeded, twist = null, label = "" }) {
+      Object.assign(this, { seed: seed3, players, level, flags: { ...flags }, auto, lesson: lesson2, heads, goths, saws, eves, hexers, films, rallies, cats, metals, records, need, twist, label, wins: [0, 0], round: 0, scores: [0, 0], over: false });
       Object.defineProperty(this, "bus", { value: bus2 });
       this.start(seed3);
     }
@@ -3435,6 +3449,16 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         b.pending = this.lesson.pending || 0;
         b.read(false);
       }
+      const w = this.twist;
+      if (w) {
+        const t = (b) => {
+          for (let k = 0; k < (w.rows || 0); k++) for (let x = 0; x < CFG.cols; x++) addCell(b.tank, x, CFG.rows - 1 - k, (x + k * 2 + Math.floor(hash(this.seed, 9) * 4)) % 4, 25, CFG.shellCount).f = false;
+          b.read(false);
+        };
+        if (w.rows) this.boards.forEach(t);
+        if (w.meter) this.boards[1].meter = w.meter;
+        if (w.volt) this.boards[1].volt = 999;
+      }
       this.bus.emit("ROUND", { round: this.round });
     }
     wire() {
@@ -3453,6 +3477,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         if (!c && !this.lesson) this.bus.emit("COUNT", { n: 0 });
         if (--this.t <= 0) {
           this.phase = "fight";
+          if (this.twist?.volt) this.boards[1].emit("VOLT", { strength: 999 });
           this.boards.forEach((b, i) => {
             if (this.players[i] !== "idle") {
               b.phase = "ready";
@@ -3467,7 +3492,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         return;
       }
       this.time++;
-      const M = CFG.melt, over = this.time / 60 - M.after;
+      const M = CFG.melt, over = this.time / 60 - (this.twist?.melt || M.after);
       if (over >= 0 && !this.players.includes("idle") && this.time % (M.every * 60) === 0) {
         if (over < M.every) this.bus.emit("MELTDOWN", {});
         for (const b of this.boards) b.pending = Math.max(b.pending, Math.min(CFG.rainCap, b.pending + 1 + Math.floor(over / M.grow)));
@@ -3489,7 +3514,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           this.mic.who = this.winner;
           this.pass(this.winner, "win");
         }
-        if (this.wins[this.winner] >= CFG.winsNeeded) this.over = true;
+        if (this.wins[this.winner] >= this.need) this.over = true;
       }
     }
     rap() {
@@ -3533,6 +3558,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       m.rallies ||= [false, false];
       m.cats ||= [false, false];
       m.metals ||= [false, false];
+      m.need ||= CFG.winsNeeded;
       m.mic ||= { on: 0, who: 0, d: 0, stay: 0 };
       delete m.seq;
       m.boards = d.boards.map((b) => {
@@ -3790,8 +3816,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         const [X, Y, s] = at2(d), o = this.disc[1 - d.side];
         this.sparks(X, Y, s, 20);
         v.ring(X, Y, s * 2.6, 4, 0.45);
-        const T = o ? [o.x, o.y] : this.spot(1 - d.side);
-        for (let i = 0; i < 12; i++) v.streams.push({ x0: X, y0: Y, x1: T[0], y1: T[1], up: 40 + Math.random() * 90, c: 4, r: s * 0.2, t: -i * 0.02, life: 0.45 });
+        const T2 = o ? [o.x, o.y] : this.spot(1 - d.side);
+        for (let i = 0; i < 12; i++) v.streams.push({ x0: X, y0: Y, x1: T2[0], y1: T2[1], up: 40 + Math.random() * 90, c: 4, r: s * 0.2, t: -i * 0.02, life: 0.45 });
         if (o) o.pulse = 1;
         if (this.who(d.side)) v.pop(d.side, "BIGGER BLADE!", "Size " + d.strength, V, 5);
       });
@@ -6117,7 +6143,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       x.save();
       x.globalCompositeOperation = "lighter";
       [0.05, 0.16, 0.27, 0.73, 0.84, 0.95].forEach((k, i) => {
-        const X = W2 * k, Y = ty + th, T = X + (k < 0.5 ? 1 : -1) * W2 * 0.05 * (i % 2 ? 1 : -0.4), q = W2 * 0.05;
+        const X = W2 * k, Y = ty + th, T2 = X + (k < 0.5 ? 1 : -1) * W2 * 0.05 * (i % 2 ? 1 : -0.4), q = W2 * 0.05;
         g2 = x.createLinearGradient(0, Y, 0, bot);
         g2.addColorStop(0, i % 2 ? "rgba(110,230,50,.26)" : "rgba(255,45,70,.32)");
         g2.addColorStop(1, "rgba(0,0,0,0)");
@@ -6125,8 +6151,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         x.beginPath();
         x.moveTo(X - 4, Y);
         x.lineTo(X + 4, Y);
-        x.lineTo(T + q, bot);
-        x.lineTo(T - q, bot);
+        x.lineTo(T2 + q, bot);
+        x.lineTo(T2 - q, bot);
         x.fill();
       });
       x.restore();
@@ -6189,11 +6215,11 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (n === 1) R.length = 0;
       R[n - 1] = { c, t: 0, spin: 0.32 };
     }
-    win(side, mix3) {
+    win(side, mix4) {
       const R = this.reels[side];
-      R.win = mix3 ? 0.9 : 2.6;
-      R.mix = mix3;
-      if (!mix3) this.flash = 1;
+      R.win = mix4 ? 0.9 : 2.6;
+      R.mix = mix4;
+      if (!mix4) this.flash = 1;
     }
     draw(x, dt, two, gem) {
       const a = this.a, v = this.v, t = v.t, calm = v.set.calm, b = calm ? 0 : this.beat;
@@ -6219,8 +6245,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         x.lineTo(tx - w, ty);
         x.fill();
         const q = a.h * (0.035 + b * 0.02);
-        const T = this.L.title;
-        if (T && Math.abs(X - T.x) < T.w / 2 + q) return;
+        const T2 = this.L.title;
+        if (T2 && Math.abs(X - T2.x) < T2.w / 2 + q) return;
         x.globalAlpha = 0.85;
         x.drawImage(v.glow[cols[i]], X - q, Y - q, q * 2, q * 2);
       });
@@ -6810,14 +6836,14 @@ void main(){
         L.strip = 0;
       }
       L.w = w;
-      const A = L.arena, floor = A.y + A.h * (A.band ? 0.8 : 0.925), slim = A.band || A.w < 420, tallF = Math.min(A.h * (A.band ? 0.7 : 0.4), A.w * (A.band ? 0.33 : 0.42));
-      A.floor = floor;
+      const A = L.arena, floor2 = A.y + A.h * (A.band ? 0.8 : 0.925), slim = A.band || A.w < 420, tallF = Math.min(A.h * (A.band ? 0.7 : 0.4), A.w * (A.band ? 0.33 : 0.42));
+      A.floor = floor2;
       A.horizon = A.y + A.h * (A.band ? 0.62 : 0.66);
-      A.clear = floor - tallF * 1.13;
+      A.clear = floor2 - tallF * 1.13;
       A.callY = A.band ? 0 : (A.nameY + A.clear) / 2;
       A.callH = A.band ? 0 : A.clear - A.nameY;
       A.land = A.y + A.h * 0.95;
-      A.fighters = [0, 1].map((i) => ({ x: A.x + A.w * (A.band ? i ? 0.74 : 0.26 : i ? 0.755 : 0.245), y: floor, h: tallF, reach: Math.min(tallF * 1.45, A.w * 0.48), facing: i ? -1 : 1 }));
+      A.fighters = [0, 1].map((i) => ({ x: A.x + A.w * (A.band ? i ? 0.74 : 0.26 : i ? 0.755 : 0.245), y: floor2, h: tallF, reach: Math.min(tallF * 1.45, A.w * 0.48), facing: i ? -1 : 1 }));
       L.b.forEach((b, i) => {
         b.tiny = L.tall ? b === L.b[1] : b.s < 22;
         if (L.tall) b.meter = { x: b.x, y: b.y + b.h + Math.max(7, b.s * 0.2) + (b.tiny || b.s < 28 ? 0 : 20), w: b.w, h: clamp8(b.s * 0.34, 7, 17) };
@@ -7207,11 +7233,11 @@ void main(){
         }
       });
       bus2.on("NEAR", (d) => {
-        const T = this.trick?.(d.side);
-        if (T && this.own(d.side)) this.pop(d.side, "WARMED UP!", d.strength + " chain: " + T, { css: "#c06bff", light: "#f0d8ff" }, 5);
+        const T2 = this.trick?.(d.side);
+        if (T2 && this.own(d.side)) this.pop(d.side, "WARMED UP!", d.strength + " chain: " + T2, { css: "#c06bff", light: "#f0d8ff" }, 5);
       });
       bus2.on("CHAIN", (d) => {
-        const P2 = PAL[d.color], n = d.n + " crystals", B = this.m?.boards[d.side], T = this.trick?.(d.side), left = T && B ? B.need - B.size - (B.fused > 1 ? 1 : 0) : 9, near = left > 3 ? null : left > 0 ? left + " more: " + T : T;
+        const P2 = PAL[d.color], n = d.n + " crystals", B = this.m?.boards[d.side], T2 = this.trick?.(d.side), left = T2 && B ? B.need - B.size - (B.fused > 1 ? 1 : 0) : 9, near = left > 3 ? null : left > 0 ? left + " more: " + T2 : T2;
         if (d.reactors) this.pop(d.side, "REACTOR BURST!", d.chain > 1 && near ? near : d.chain > 1 ? d.chain + " chain" : n, P2, 5);
         else if (d.chain > 1) this.pop(d.side, d.chain + " CHAIN!", near && d.chain < 8 ? near : d.chain > 9 ? "Never ending" : d.chain > 5 ? "Total carnage" : d.chain > 3 ? "Toxic massacre" : d.chain > 2 ? "Bloodbath" : "Double splatter", P2, 4);
         else if (this.own(d.side)) this.pop(d.side, d.n > 6 ? "GUTTED!" : d.n > 4 ? "SPLATTER!" : "BURST!", n, P2, 3);
@@ -8294,7 +8320,7 @@ void main(){
       this.mc = { big, small, css, t: 0 };
     }
     micDrop(dt) {
-      const w = this.mc, x = this.x, A = this.L.arena, T = this.L.title, life = A.band ? 2.4 : 1.9;
+      const w = this.mc, x = this.x, A = this.L.arena, T2 = this.L.title, life = A.band ? 2.4 : 1.9;
       if ((w.t += dt) > life) {
         this.mc = null;
         return;
@@ -8303,7 +8329,7 @@ void main(){
       const fit = (s2, z2, m2) => {
         x.font = `800 100px ${FONT3}`;
         return Math.min(z2, m2 / x.measureText(s2).width * 100);
-      }, m = A.w * 0.9, z = fit(w.big, Math.min(64, A.h * 0.16), m), q = Math.max(9, fit(w.small, z * 0.5, m)), h = z * 1.25 + q * 1.5, Y = Math.max(A.y + h / 2 + 4, T ? T.y : A.y + A.h * 0.17), k = this.set.calm ? 1 : Math.min(1, w.t / 0.16), out3 = clamp8((life - w.t) / 0.25, 0, 1), s = 1 + (1 - k) * 0.9;
+      }, m = A.w * 0.9, z = fit(w.big, Math.min(64, A.h * 0.16), m), q = Math.max(9, fit(w.small, z * 0.5, m)), h = z * 1.25 + q * 1.5, Y = Math.max(A.y + h / 2 + 4, T2 ? T2.y : A.y + A.h * 0.17), k = this.set.calm ? 1 : Math.min(1, w.t / 0.16), out3 = clamp8((life - w.t) / 0.25, 0, 1), s = 1 + (1 - k) * 0.9;
       x.save();
       x.globalAlpha = Math.min(k, out3);
       x.beginPath();
@@ -8518,22 +8544,22 @@ void main(){
         x.lineWidth = Math.max(2, s * 0.07);
         x.beginPath();
         for (const j of q.cells) {
-          const cx = j % W, cy = j / W | 0, on = (a, c) => q.cells.includes(at(a, c)) && a >= 0 && a < W, L = PX(cx) - s / 2, T = PY(cy) - s / 2;
+          const cx = j % W, cy = j / W | 0, on = (a, c) => q.cells.includes(at(a, c)) && a >= 0 && a < W, L = PX(cx) - s / 2, T2 = PY(cy) - s / 2;
           if (!on(cx - 1, cy)) {
-            x.moveTo(L, T);
-            x.lineTo(L, T + s);
+            x.moveTo(L, T2);
+            x.lineTo(L, T2 + s);
           }
           if (!on(cx + 1, cy)) {
-            x.moveTo(L + s, T);
-            x.lineTo(L + s, T + s);
+            x.moveTo(L + s, T2);
+            x.lineTo(L + s, T2 + s);
           }
           if (!on(cx, cy - 1)) {
-            x.moveTo(L, T);
-            x.lineTo(L + s, T);
+            x.moveTo(L, T2);
+            x.lineTo(L + s, T2);
           }
           if (!on(cx, cy + 1)) {
-            x.moveTo(L, T + s);
-            x.lineTo(L + s, T + s);
+            x.moveTo(L, T2 + s);
+            x.lineTo(L + s, T2 + s);
           }
         }
         x.stroke();
@@ -8606,7 +8632,7 @@ void main(){
           x.font = `800 ${ns}px ${FONT3}`;
           this.stick(tiny ? l.x - ns * 0.75 : l.x + x.measureText(this.names[i]).width + ns * 0.7, row - ns * 0.1, ns * 1.15, 1);
         }
-        for (let k = 0; k < CFG.winsNeeded; k++) {
+        for (let k = 0; k < this.m.need; k++) {
           const X = roomy ? l.x + ns * 0.5 + k * 18 : l.x + l.w * 0.5 + (k - 0.5) * 13, Y = roomy ? row - fs * 1.02 + ns * 0.95 : row - (tiny ? 13 : fs * 0.55);
           if (!roomy && b.pending) continue;
           x.fillStyle = k < wins ? LIME : "#ffffff26";
@@ -8680,7 +8706,7 @@ void main(){
         if (!this.wide?.()) {
           const nm = this.names[i].toUpperCase(), ns = clamp8(n.w * 0.34, 13, 34);
           this.tag("n" + i, nm, ns, FACE[i], edge + (i ? -2 : 2), A.nameY, al, "#0b0510");
-          for (let k = 0; k < CFG.winsNeeded; k++) {
+          for (let k = 0; k < this.m.need; k++) {
             const r = clamp8(ns * 0.22, 3.5, 7), X = edge - al * (r + 3 + k * r * 3), Y = A.nameY + ns * 0.86;
             x.fillStyle = k < m.wins[i] ? LIME : "#00000088";
             x.strokeStyle = k < m.wins[i] ? "#fff" : "#ffffff77";
@@ -8692,7 +8718,7 @@ void main(){
           }
           if (this.mic === i) {
             const r = clamp8(ns * 0.22, 3.5, 7);
-            this.stick(edge - al * (r * 3 + 6 + CFG.winsNeeded * r * 3), A.nameY + ns * 0.86, ns * 1.05, al);
+            this.stick(edge - al * (r * 3 + 6 + this.m.need * r * 3), A.nameY + ns * 0.86, ns * 1.05, al);
           }
         }
         const sc = String(this.shown[i]).padStart(6, "0"), top = p.y + q, room = e.y - top - (big ? 22 : 0), fs = Math.min((p.w - q * 2) / 3.15, big ? room * 0.74 : room * 0.95, 54);
@@ -9780,13 +9806,13 @@ void main(){
     }
     // Contacts inside the pile. A budget keeps an avalanche a shimmer of glass, never a wall of noise.
     touch(side, h, human2, level) {
-      const t = performance.now(), T = this.tt ||= { last: 0, left: 6 };
-      T.left = Math.min(6, T.left + (t - T.last) * 0.014);
-      if (h.v * level < 1.1 || T.left < 1 || t - T.last < 18 && h.v < 14) {
+      const t = performance.now(), T2 = this.tt ||= { last: 0, left: 6 };
+      T2.left = Math.min(6, T2.left + (t - T2.last) * 0.014);
+      if (h.v * level < 1.1 || T2.left < 1 || t - T2.last < 18 && h.v < 14) {
         return;
       }
-      T.last = t;
-      T.left--;
+      T2.last = t;
+      T2.left--;
       const heavy = h.v > 15 || h.big && h.v > 6, g2 = Math.min(0.55, 0.035 + (h.v / 26) ** 1.25 * 0.5) * level * (human2 ? 1 : 0.3);
       this.play(heavy ? "heavy" : h.v > 4 ? "clink" : "tick", g2, semi((Math.random() - 0.5) * 7 + (heavy ? 0 : 4 - Math.min(4, h.v * 0.3))) * (h.big ? 0.72 : 1), (side ? 0.5 : -0.5) + (h.x - 2.5) * 0.07);
     }
@@ -10314,6 +10340,13 @@ void main(){
         a.key = "";
       });
     }
+    wear(k) {
+      this.worn = k;
+      const a = this.a[0];
+      a.scars = a.dmg = k;
+      a.key = "";
+    }
+    // the tower: what the last floors did to you comes along to the next
     mirrored(a) {
       return (a.face || a.dir) !== ROSTER[a.w].nat;
     }
@@ -10401,7 +10434,7 @@ void main(){
         this.fresh(d.round === 1);
         const m = this.view.m;
         if (m && d.round > 1) this.a.forEach((a, i) => {
-          a.scars = 0.14 * m.wins[1 - i];
+          a.scars = 0.14 * m.wins[1 - i] + (i ? 0 : this.worn || 0);
           a.dmg = a.scars;
           a.bump = 0;
         });
@@ -10719,7 +10752,7 @@ void main(){
         if (ok(d) && this.man(1 - d.side) && !this.man(d.side)) this.word("TAKE THEM OUT!", 0, -800, 120, "#ff2f25", 1.1);
         if (live() && idle(a)) this.put(a, a.w + "_stressed", 1);
       });
-      on("WIN", (d) => this.view.m && !this.view.m.lesson && this.win(d.side, this.view.m.wins[d.side] >= CFG.winsNeeded));
+      on("WIN", (d) => this.view.m && !this.view.m.lesson && this.win(d.side, this.view.m.wins[d.side] >= this.view.m.need));
       on("KO", (d) => {
         const m = this.view.m;
         if (m && m.winner < 0 && !m.lesson) this.hit(this.a[d.side], "round", { dir: -this.a[d.side].dir, p: 1, ko: true });
@@ -11158,9 +11191,9 @@ void main(){
         this.dust(X, 8);
         this.count(a, 1);
         if (this.set.words) {
-          const T = this.view.L.tall;
+          const T2 = this.view.L.tall;
           this.tags = [];
-          this.prop("X_ruinme", { x: T ? a.home - 560 * d : -290 * d, y: T ? -520 : -850, s: T ? 0.56 : Math.min(0.66, this.half * 1.2 / 978), life: 1.75, pulse: 1, fade: 0.1, top: 2 });
+          this.prop("X_ruinme", { x: T2 ? a.home - 560 * d : -290 * d, y: T2 ? -520 : -850, s: T2 ? 0.56 : Math.min(0.66, this.half * 1.2 / 978), life: 1.75, pulse: 1, fade: 0.1, top: 2 });
         }
       });
       this.later(0.24, () => {
@@ -11456,7 +11489,7 @@ void main(){
     // the same edge of light it has in the tank, so it shows against dark clothes
     // Cock Block!: he throws the rooster at them, it goes for the face, then flaps up into their tank
     cockBlock(a, v) {
-      const d = a.dir, len = 2.75, X = v.home, C = ["#ffffff", "#ff4a3a", "#ffd21f"], T = this.view.L.tall;
+      const d = a.dir, len = 2.75, X = v.home, C = ["#ffffff", "#ff4a3a", "#ffd21f"], T2 = this.view.L.tall;
       for (const n of ["r_run", "r_peck", "r_crow"]) FX[n] ||= POSES[n];
       const F2 = () => POSES[v.pose]?.[3] || 640, S2 = 0.62;
       this.super = a.i;
@@ -11523,7 +11556,7 @@ void main(){
         if (this.set.words) {
           this.comic1 ||= this.comic("X_cockblock", "COCK BLOCK!", ["#fff3c9", "#ff7a3a", "#e3151c"]);
           const w = FX.X_cockblock[0];
-          this.prop("X_cockblock", { x: T ? 0 : 0, y: T ? 118 : -850, s: T ? 0.85 : Math.min(1.05, this.half * 1.45 / w), life: 1.5, pulse: 1, fade: 0.1, top: 2 });
+          this.prop("X_cockblock", { x: T2 ? 0 : 0, y: T2 ? 118 : -850, s: T2 ? 0.85 : Math.min(1.05, this.half * 1.45 / w), life: 1.5, pulse: 1, fade: 0.1, top: 2 });
         }
       });
       this.later(1.74, () => {
@@ -11549,7 +11582,7 @@ void main(){
     }
     // Bad Luck!: she points, the cat runs past her, goes for the face, and jumps up into the tank
     badLuck(a, v) {
-      const d = a.dir, len = 2.6, X = v.home, C = ["#eb8cc0", "#ffd1ea", "#ffffff"], T = this.view.L.tall;
+      const d = a.dir, len = 2.6, X = v.home, C = ["#eb8cc0", "#ffd1ea", "#ffffff"], T2 = this.view.L.tall;
       this.litCats();
       this.super = a.i;
       this.noLine(a);
@@ -11589,7 +11622,7 @@ void main(){
         });
       });
       this.later(1.05, () => {
-        if (this.set.words) this.prop("X_badluck", { x: T ? 140 : 0, y: T ? 135 : -830, s: T ? 0.85 : Math.min(1.25, this.half * 1.4 / 560), life: 1.3, pulse: 1, fade: 0.1 });
+        if (this.set.words) this.prop("X_badluck", { x: T2 ? 140 : 0, y: T2 ? 135 : -830, s: T2 ? 0.85 : Math.min(1.25, this.half * 1.4 / 560), life: 1.3, pulse: 1, fade: 0.1 });
       });
       this.later(1.72, () => {
         this.snd("meow", 0.8, 1.1);
@@ -11757,14 +11790,14 @@ void main(){
         } });
       });
       {
-        const T = -1050, end = (p) => {
+        const T2 = -1050, end = (p) => {
           const u = smooth(clamp9((p.t - 0.55) / 0.16, 0, 1)), k = a.jig && p.t < 0.5 ? Math.sin(p.t * 70) * 5 : 0;
           return [mix2(a.home + 72 * d, a.home + 20 * d, u), mix2(-304 + k, 8, u)];
         };
         S2(1.24, () => this.prop("X_thread", { life: 99, back: 1, fn: (p) => {
           if (c.life < 99) p.life = 0;
         }, draw: (x, p, im) => {
-          const [X0, Y0] = end(p), X1 = c.px, Y1 = T - 420, sag = 210 * (1 - smooth(clamp9(p.t / 0.2, 0, 1))) + 6 * Math.sin(p.t * 38) * Math.max(0, 1 - p.t), n = 26, at2 = (u) => [mix2(X0, X1, u), mix2(Y0, Y1, u) + Math.sin(u * Math.PI) * sag];
+          const [X0, Y0] = end(p), X1 = c.px, Y1 = T2 - 420, sag = 210 * (1 - smooth(clamp9(p.t / 0.2, 0, 1))) + 6 * Math.sin(p.t * 38) * Math.max(0, 1 - p.t), n = 26, at2 = (u) => [mix2(X0, X1, u), mix2(Y0, Y1, u) + Math.sin(u * Math.PI) * sag];
           let q = at2(0);
           for (let i = 1; i <= n; i++) {
             const r = at2(i / n), L = Math.hypot(r[0] - q[0], r[1] - q[1]);
@@ -12481,8 +12514,8 @@ void main(){
         this.snd("heavewhoosh", 1, 1.2);
         const [x, y] = [a.x + 270 * d, -390];
         for (let i = 0; i < 7; i++) {
-          const Y = -110 - i * 92, X = v.x - 50 * d, T = 0.2 + i * 5 % 3 * 0.025, r = Math.atan2(Y - y, Math.abs(X - x));
-          this.shoot("X_pin", [x + 30 * d, y - (i - 3) * 34], [X, Y], T, { d, r: (r - Math.PI / 2) * d, s: 0.56 });
+          const Y = -110 - i * 92, X = v.x - 50 * d, T2 = 0.2 + i * 5 % 3 * 0.025, r = Math.atan2(Y - y, Math.abs(X - x));
+          this.shoot("X_pin", [x + 30 * d, y - (i - 3) * 34], [X, Y], T2, { d, r: (r - Math.PI / 2) * d, s: 0.56 });
         }
       });
       this.later(2.74, () => {
@@ -12979,7 +13012,7 @@ void main(){
     }
     cluck(i) {
       if (!this.set.words) return;
-      const W2 = this.cluckArt(), T = this.view.L.tall, x = this.cluckSpots(W2, T);
+      const W2 = this.cluckArt(), T2 = this.view.L.tall, x = this.cluckSpots(W2, T2);
       if (i > 2) {
         for (const p of this.props) if (p.n?.startsWith("X_cluck")) {
           p.life = p.t + 0.95;
@@ -12991,7 +13024,7 @@ void main(){
       this.props = this.props.filter((p) => p.n !== W2[i]);
       this.tags = [];
       this.prop(W2[i], { x: X, y: Y, s, r, life: 3.2, fade: 0.1, top: 2, draw: (c, p, im) => {
-        const F2 = FX[p.n], u = p.t, h = p.hop == null ? 9 : u - p.hop, k = this.set.calm ? 1 : 1 + (T ? 0.2 : 0.4) * Math.exp(-u * 18) * Math.cos(u * 30) + 0.05 * Math.exp(-h * 7) * Math.cos(h * 26), z = this.set.calm ? 1 : this.zoom;
+        const F2 = FX[p.n], u = p.t, h = p.hop == null ? 9 : u - p.hop, k = this.set.calm ? 1 : 1 + (T2 ? 0.2 : 0.4) * Math.exp(-u * 18) * Math.cos(u * 30) + 0.05 * Math.exp(-h * 7) * Math.cos(h * 26), z = this.set.calm ? 1 : this.zoom;
         c.translate(this.zx * (z - 1) / z, 0);
         c.scale(1 / z, 1 / z);
         c.translate(clamp9(p.x, -this.half + F2[2] * p.s * k, this.half - F2[2] * p.s * k), p.y);
@@ -13003,13 +13036,13 @@ void main(){
     clucking() {
       return this.props.some((p) => p.n?.startsWith("X_cluck"));
     }
-    cluckSpots(W2, T) {
-      const w = W2.map((n) => FX[n][0]), gap = -26, L = w[0] + w[1] + w[2] + gap * 2, s = Math.min(T ? 1 : 0.87, this.half * 1.9 / L);
+    cluckSpots(W2, T2) {
+      const w = W2.map((n) => FX[n][0]), gap = -26, L = w[0] + w[1] + w[2] + gap * 2, s = Math.min(T2 ? 1 : 0.87, this.half * 1.9 / L);
       let x = -L * s / 2;
       return w.map((q, i) => {
         const X = x + q * s / 2;
         x += (q + gap) * s;
-        return [X, T ? 92 : -925, s, T ? 0 : [-0.03, 0.035, -0.025][i]];
+        return [X, T2 ? 92 : -925, s, T2 ? 0 : [-0.03, 0.035, -0.025][i]];
       });
     }
     cluckArt() {
@@ -13106,8 +13139,8 @@ void main(){
         this.dust(P2, 12);
       });
       if (this.set.words) this.later(1.3, () => {
-        const T = this.view.L.tall;
-        this.prop("X_chupasay", { top: 1, x: 0, y: T ? -60 : -800, s: T ? 0.6 : Math.min(0.72, this.half * 1.55 / 1180), life: 1.75, pulse: 1, fade: 0.1 });
+        const T2 = this.view.L.tall;
+        this.prop("X_chupasay", { top: 1, x: 0, y: T2 ? -60 : -800, s: T2 ? 0.6 : Math.min(0.72, this.half * 1.55 / 1180), life: 1.75, pulse: 1, fade: 0.1 });
       });
       this.later(1.15, () => beast("X_chupa2", 0.24, { fn: (p) => {
         const u = p.t / 0.24;
@@ -13431,9 +13464,9 @@ void main(){
         this.spark(X, Y, 14, "#ffe9a0");
         this.burst(X, Y, 120, "#ffe13a");
         this.shake(0.4);
-        const T = 0.1;
-        this.shoot("X_blade", [X, Y], [v.x - 30 * d, -400], T, { d, s: 0.66 });
-        this.later(T, () => {
+        const T2 = 0.1;
+        this.shoot("X_blade", [X, Y], [v.x - 30 * d, -400], T2, { d, s: 0.66 });
+        this.later(T2, () => {
           this.hit(v, "stab", { by: a, p: p * 1.3, dir: d, y: -400 });
           this.hit(v, "heavy", { by: a, p, dir: d, y: -400, quiet: true });
           this.gush(v.x, -400, 46, d, 1.3);
@@ -13457,9 +13490,9 @@ void main(){
       this.later(0.34, () => {
         this.put(a, "C_heavy", 0.5);
         this.snd("heavewhoosh", 0.8, 1.1);
-        const T = 0.26;
-        this.shoot("X_bottle", [a.x + 250 * d, -520], [v.x, -440], T, { s: 0.62, w: 26 * d, arc: 120, r: 3 });
-        this.later(T, () => {
+        const T2 = 0.26;
+        this.shoot("X_bottle", [a.x + 250 * d, -520], [v.x, -440], T2, { s: 0.62, w: 26 * d, arc: 120, r: 3 });
+        this.later(T2, () => {
           this.hit(v, "bolt", { by: a, p: p * 0.85, dir: d, y: -430 });
           this.snd("shatter", 1, 0.9);
           this.snd("sizzle", 0.8, 0.8);
@@ -13921,7 +13954,7 @@ void main(){
         x.lineTo(px, py + (j ? -L : L));
         x.stroke();
       }
-      const f = c.t * 30 | 0, two = (q) => String(q).padStart(2, "0"), T = Y + h - m - z * 0.75;
+      const f = c.t * 30 | 0, two = (q) => String(q).padStart(2, "0"), T2 = Y + h - m - z * 0.75;
       x.font = `800 ${z}px ${FONT4}`;
       x.textBaseline = "middle";
       x.lineJoin = "round";
@@ -13929,23 +13962,23 @@ void main(){
       x.strokeStyle = "#000";
       const put = (s, px, q) => {
         x.textAlign = q;
-        x.strokeText(s, px, T);
+        x.strokeText(s, px, T2);
         x.fillStyle = "#f2f5f8";
-        x.fillText(s, px, T);
+        x.fillText(s, px, T2);
       };
       put(c.play ? "PLAY" : "REC", X + m + z * 1.6, "left");
       put(`00:0${f / 30 | 0}:${two(f % 30)}`, X + w - m - z * 0.5, "right");
       if (c.play) {
         x.fillStyle = "#f2f5f8";
         x.beginPath();
-        x.moveTo(X + m + z * 0.7, T - z * 0.38);
-        x.lineTo(X + m + z * 1.4, T);
-        x.lineTo(X + m + z * 0.7, T + z * 0.38);
+        x.moveTo(X + m + z * 0.7, T2 - z * 0.38);
+        x.lineTo(X + m + z * 1.4, T2);
+        x.lineTo(X + m + z * 0.7, T2 + z * 0.38);
         x.fill();
       } else if (calm || c.t % 1 < 0.6) {
         x.fillStyle = "#ff3b30";
         x.beginPath();
-        x.arc(X + m + z, T, z * 0.34, 0, 7);
+        x.arc(X + m + z, T2, z * 0.34, 0, 7);
         x.fill();
       }
       x.restore();
@@ -15077,7 +15110,7 @@ void main(){
       x.beginPath();
       x.ellipse(a.x, 6, (a.down > 0 ? 300 : 190) * high, 26 * high, 0, 0, 7);
       x.fill();
-      const d = a.dmg, idle = !a.air && a.down <= 0 && a.at > 0.12, rate = idle ? a.pose.endsWith("laugh") ? 15 : d > 0.64 ? 2.4 : a.pose.endsWith("stressed") ? 9 : a.pose.endsWith("angry") || a.pose.endsWith("furious") ? 5.4 : 3.2 : 0, T = this.t, br = idle ? Math.sin(T * rate + a.i) * (d > 0.64 ? 0.02 : 0.012) : 0, sway2 = idle ? Math.sin(T * rate * 0.5 + a.i * 2) * (d > 0.64 ? 24 : a.pose.endsWith("stressed") ? 5 : 9) : 0, buzz2 = a.saw > 0 ? Math.sin(T * 130) * 4 : 0, pop = Math.exp(-a.at * 13) * Math.cos(a.at * 30) * 0.1, sq = (br + a.squash + (a.at < 0.4 ? -pop : 0)) * (this.set.calm ? 0.4 : 1);
+      const d = a.dmg, idle = !a.air && a.down <= 0 && a.at > 0.12, rate = idle ? a.pose.endsWith("laugh") ? 15 : d > 0.64 ? 2.4 : a.pose.endsWith("stressed") ? 9 : a.pose.endsWith("angry") || a.pose.endsWith("furious") ? 5.4 : 3.2 : 0, T2 = this.t, br = idle ? Math.sin(T2 * rate + a.i) * (d > 0.64 ? 0.02 : 0.012) : 0, sway2 = idle ? Math.sin(T2 * rate * 0.5 + a.i * 2) * (d > 0.64 ? 24 : a.pose.endsWith("stressed") ? 5 : 9) : 0, buzz2 = a.saw > 0 ? Math.sin(T2 * 130) * 4 : 0, pop = Math.exp(-a.at * 13) * Math.cos(a.at * 30) * 0.1, sq = (br + a.squash + (a.at < 0.4 ? -pop : 0)) * (this.set.calm ? 0.4 : 1);
       x.save();
       if (a.sink) {
         x.beginPath();
@@ -15102,7 +15135,7 @@ void main(){
       const jig = a.jig * 20, n = jig > 0.8 || Math.abs(sway2) > 1 ? 14 : 1, parts = (img, dx, al, N2 = n) => {
         x.globalAlpha = al;
         for (let i = 0; i < N2; i++) {
-          const y0 = Math.floor(i * h / N2), y1 = Math.min(h, Math.ceil((i + 1) * h / N2) + (i < N2 - 1 ? 1 : 0)), u = clamp9(1 - (y0 + y1) / 2 / ay, 0, 1), off = sway2 * u * u + jig * Math.sin(u * 9 - T * 55) * (0.25 + u);
+          const y0 = Math.floor(i * h / N2), y1 = Math.min(h, Math.ceil((i + 1) * h / N2) + (i < N2 - 1 ? 1 : 0)), u = clamp9(1 - (y0 + y1) / 2 / ay, 0, 1), off = sway2 * u * u + jig * Math.sin(u * 9 - T2 * 55) * (0.25 + u);
           x.drawImage(img, 0, y0, w, y1 - y0, -ax + off + dx, y0 - ay, w, y1 - y0);
         }
         x.globalAlpha = 1;
@@ -15110,17 +15143,17 @@ void main(){
       if (a.trailT > 0 && a.trail != null) for (let g2 = 3; g2; g2--) parts(c, (a.trail - a.x) * g2 / 4 * flip, 0.16 * (4 - g2), 1);
       parts(c, 0, 1);
       if (a.mask && MOUTH[a.pose]) {
-        const m = a.mask, im = this.img[m.n], F2 = FX[m.n], M = MOUTH[a.pose], u = clamp9(1 - M[1] / ay, 0, 1), B = SKULL[a.w], k = m.s * B[1] * (1 + (this.set.calm ? 0 : a.jig * 0.08 * Math.sin(T * 60)));
+        const m = a.mask, im = this.img[m.n], F2 = FX[m.n], M = MOUTH[a.pose], u = clamp9(1 - M[1] / ay, 0, 1), B = SKULL[a.w], k = m.s * B[1] * (1 + (this.set.calm ? 0 : a.jig * 0.08 * Math.sin(T2 * 60)));
         m.at += this.tick || 0;
         x.save();
-        x.translate(M[0] - ax + B[0] * ROSTER[a.w].nat + sway2 * u * u + jig * Math.sin(u * 9 - T * 55) * (0.25 + u), M[1] - ay);
+        x.translate(M[0] - ax + B[0] * ROSTER[a.w].nat + sway2 * u * u + jig * Math.sin(u * 9 - T2 * 55) * (0.25 + u), M[1] - ay);
         x.scale(ROSTER[a.w].nat, 1);
-        x.rotate((m.r || 0) + (this.set.calm ? 0 : Math.sin(T * 13) * 0.05 * (m.loose || 0) + Math.sin(m.at * 34) * Math.exp(-m.at * 9) * 0.22));
+        x.rotate((m.r || 0) + (this.set.calm ? 0 : Math.sin(T2 * 13) * 0.05 * (m.loose || 0) + Math.sin(m.at * 34) * Math.exp(-m.at * 9) * 0.22));
         if (im) x.drawImage(im, -F2[2] * k, -F2[3] * k, F2[0] * k, F2[1] * k);
         x.restore();
       }
       const N = CHEST[a.pose], worn = N && this.view.m?.boards[a.i].worn;
-      if (worn?.length && !this.over) this.necklace(x, a, N, worn, flip, (off) => sway2 * off * off + jig * Math.sin(off * 9 - T * 55) * (0.25 + off));
+      if (worn?.length && !this.over) this.necklace(x, a, N, worn, flip, (off) => sway2 * off * off + jig * Math.sin(off * 9 - T2 * 55) * (0.25 + off));
       if (a.flash > 0 && !this.set.calm) {
         a.white ||= canvas(w, h, (q) => {
           q.drawImage(c, 0, 0);
@@ -15134,12 +15167,12 @@ void main(){
       x.restore();
     }
     dizzy(x, X, Y, left) {
-      const T = this.set.calm ? 0 : this.t * 4.2;
+      const T2 = this.set.calm ? 0 : this.t * 4.2;
       x.save();
       x.globalAlpha = Math.min(1, left * 6);
       x.lineJoin = "round";
       for (let i = 0; i < 5; i++) {
-        const q = T + i * 1.2566, r = 21 + Math.sin(q) * 6;
+        const q = T2 + i * 1.2566, r = 21 + Math.sin(q) * 6;
         x.save();
         x.translate(X + Math.cos(q) * 128, Y + Math.sin(q) * 30);
         x.rotate(q * 0.7);
@@ -15819,6 +15852,9 @@ void main(){
     ["runR", "Sacrifice", "Finish the run as Razakel", (c) => c.run && c.who === "R"],
     ["runC", "Snuff film", "Finish the run as SCUM", (c) => c.run && c.who === "C"],
     ["runO", "Nine lives", "Finish the run as Smallz One", (c) => c.run && c.who === "O"],
+    ["towLow", "Top of the stairs", "Finish the Short Tower", (c) => c.tower === "low"],
+    ["towFreak", "King of the roof", "Finish the Freak Tower", (c) => c.tower === "freak"],
+    ["towTen", "No way down", "Clear floor 10 of No Way Out", (c) => c.climbed > 9],
     ["pure", "No second chances", "Finish the run without a retry", (c) => c.run && !c.cont]
   ].map(([id, name, how, test]) => ({ id, name, how, test }));
   var RANK = ["", "WARM", "HOT", "FREAKY", "INSANE", "BIO FREAK"];
@@ -15886,6 +15922,42 @@ void main(){
     C: { title: "That is a wrap", lines: ["The red light on the camera goes out.", "SCUM wipes his hands on his jersey and takes the tape.", "The Gorefather never needs a second take."], pose: "C_laugh", pal: "C_furious" }
   };
 
+  // src/tower.js
+  var TOWERS = { low: { name: "Short Tower", floors: 5, note: "Five floors. Fall and you get back up on the same one." }, freak: { name: "Freak Tower", floors: 8, note: "Eight floors, everybody is home. Fall and you get back up on the same one." }, endless: { name: "No Way Out", floors: 0, note: "It never ends and you only get one life. How high can you get?" } };
+  var TWISTS = {
+    dirty: { name: "Dirty Glass", how: "Both tanks start with two rows of sealed capsules", rows: 2 },
+    loaded: { name: "Loaded", how: "Your rival starts with half a Freak Meter", meter: 50 },
+    rain: { name: "Leaky Roof", how: "The Meltdown starts after 42 seconds", melt: 42 },
+    fast: { name: "Trap Door", how: "Crystals fall faster", speed: "freak" }
+  };
+  var ROOMS = [["The boiler room", "The pipes are screaming. So is somebody else."], ["The meat locker", "Somebody left the hooks full."], ["The chapel", "Nobody has prayed in here for years."], ["The morgue", "One drawer is still open. It is your size."], ["The dollhouse", "All of them have the same face."], ["The cage", "They welded the door behind you."], ["The attic", "Whatever lives up here heard you on the stairs."]];
+  var ROOF = ["The roof", "No more stairs. Only one of you walks down."];
+  var TINT = ["rgba(200,70,10,.17)", "rgba(40,90,190,.20)", "rgba(190,20,30,.14)", "rgba(40,190,170,.14)", "rgba(190,40,190,.15)", "rgba(120,120,40,.16)", "rgba(40,40,60,.24)"];
+  var CPU = { low: ["easy", "normal", "normal", "tough", "tough"], freak: ["easy", "normal", "normal", "tough", "tough", "boss", "boss", "hard"], endless: ["easy", "normal", "normal", "tough", "tough", "boss", "boss", "boss", "boss", "hard", "hard", "hard", "hard", "hard", "hard", "freak"] };
+  var T = Object.keys(TWISTS);
+  var mix3 = (list, seed3) => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(hash(seed3, i) * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  function floor(kind, who, seed3, n) {
+    const F2 = TOWERS[kind].floors, last2 = (F2 || 8) - 1, boss = F2 ? n === last2 : n % 8 === last2, k = Math.floor(n / 8), r = n % 8, top = who === "G" ? "L" : "G", bag = mix3(ORDER.filter((w) => w !== who), seed3 + k * 77);
+    for (const at2 of [last2 - 1, k ? 0 : -1]) if (at2 >= 0 && bag[at2 % bag.length] === top) {
+      const a = at2 % bag.length, b = a > 2 ? a - 3 : a + 2;
+      [bag[a], bag[b]] = [bag[b], bag[a]];
+    }
+    const foe2 = boss ? top : bag[r % bag.length];
+    const cpu = CPU[kind][Math.min(n, CPU[kind].length - 1)], rules = boss ? who === "G" ? ["loaded"] : [] : n < 2 ? [] : F2 ? n % 2 === 0 || n > 4 ? [mix3(T, seed3 + 5)[(n >> 1) + (n > 4 ? n : 0) & 3]] : [] : n % 2 === 0 || n > 6 ? [mix3(T, seed3 + 5 + k)[n & 3], ...n > 11 ? [mix3(T, seed3 + 5 + k)[n + 1 & 3]] : []] : [];
+    const speed = rules.includes("fast") ? "freak" : n < 1 ? "easy" : n < 5 ? "normal" : "hard", volt = boss && foe2 === "G", R = boss ? ROOF : ROOMS[(F2 === 5 ? [0, 1, 3, 5][r] : r) % 7];
+    return { n, foe: foe2, boss, volt, cpu, speed, rules, need: boss ? 2 : 1, name: R[0], line: R[1], tint: TINT[r % 7], as: volt ? "Volt" : "", worn: Math.min(0.3, n * 0.045), twist: { rows: 0, meter: 0, melt: 0, ...Object.assign({}, ...rules.map((t) => {
+      const { name, how, speed: speed2, ...x } = TWISTS[t];
+      return x;
+    })), volt } };
+  }
+
   // src/screens.js
   var $ = (i) => document.getElementById(i);
   var el2 = (tag, cls, text) => {
@@ -15919,10 +15991,12 @@ void main(){
     select(kind) {
       const S2 = this.set;
       $("sel-title").textContent = kind === "2p" ? "1 v 1: pick your fighters" : "Pick your fighter";
-      $("sel-note").textContent = kind === "run" ? "Four fights, each tougher than the last." : kind === "2p" ? "Two controllers: each player picks with their own." : ["Four", "Five", "Six", "Seven"][ORDER.length - 4] + " fighters. Pick yours, then pick who gets hurt.";
+      $("sel-note").textContent = kind === "run" ? "Four fights, each tougher than the last." : kind === "tower" ? "Pick who climbs, then pick the tower." : kind === "2p" ? "Two controllers: each player picks with their own." : ["Four", "Five", "Six", "Seven"][ORDER.length - 4] + " fighters. Pick yours, then pick who gets hurt.";
       this.kind = kind;
       $("sel-level").hidden = kind !== "cpu";
-      $("sel-go").textContent = kind === "run" ? "Start the run" : "Fight";
+      $("sel-tower").hidden = kind !== "tower";
+      if (kind === "tower") this.rung();
+      $("sel-go").textContent = kind === "run" ? "Start the run" : kind === "tower" ? "Enter the tower" : "Fight";
       $("sel-cards").replaceChildren(...ORDER.map((w) => {
         const R = ROSTER[w], b = el2("button", "card " + w), art = el2("span", "art");
         b.dataset.who = w;
@@ -15932,7 +16006,7 @@ void main(){
         b.onclick = () => this.pick(w);
         return b;
       }));
-      $("sel-foe").hidden = kind === "run";
+      $("sel-foe").hidden = kind === "run" || kind === "tower";
       $("foe-name").textContent = kind === "2p" ? "Player 2" : "Rival";
       this.pick(S2.who, true);
     }
@@ -15986,14 +16060,86 @@ void main(){
       o.setAttribute("aria-hidden", "true");
       return o;
     }
+    rung() {
+      const T2 = this.set.tower;
+      for (const r of document.querySelectorAll("[name=tower]")) r.checked = r.value === T2.pick;
+      $("tw-how").textContent = TOWERS[T2.pick].note + (T2.pick === "endless" && T2.best ? ` Your best: floor ${T2.best}.` : "");
+    }
+    // ---- the tower: every floor stacked up, who is waiting there, and you climbing it ----
+    mug(w, volt) {
+      if (!volt) return this.face(w);
+      const o = document.createElement("canvas");
+      o.width = o.height = 72;
+      o.setAttribute("aria-hidden", "true");
+      this.fight.when("G_vcalm", () => {
+        const c = this.fight.portrait("G_vcalm"), h = Math.round(c.height * 0.4);
+        o.getContext("2d").drawImage(c, c.width * 0.5 - h / 2, 0, h, h, 0, 0, 72, 72);
+      });
+      return o;
+    }
+    tower(T2, up) {
+      this.stop();
+      const F2 = TOWERS[T2.kind].floors, now = floor(T2.kind, T2.who, T2.seed, T2.floor), base2 = F2 ? 0 : Math.max(0, T2.floor - 3), n = F2 || 8, map = $("tw-map"), N = (w) => ROSTER[w].short || ROSTER[w].name;
+      $("tw-title").textContent = TOWERS[T2.kind].name;
+      $("tw-note").textContent = `Floor ${T2.floor + 1}${F2 ? " of " + F2 : ""}` + (F2 ? T2.falls ? `, ${T2.falls} ${T2.falls === 1 ? "fall" : "falls"}` : "" : `, one life${T2.best ? `, best: floor ${T2.best}` : ""}`);
+      let mine;
+      map.replaceChildren(...Array.from({ length: n }, (_, i) => {
+        const f = floor(T2.kind, T2.who, T2.seed, base2 + i), beat = f.n < T2.floor, here2 = f.n === T2.floor, e = el2("div", "fl" + (beat ? " beat" : here2 ? " now" : "") + (f.boss ? " boss" : "")), d = el2("div", "nm"), m = el2("span", "mug");
+        m.append(this.mug(f.foe, f.volt));
+        d.append(el2("b", "", f.as || N(f.foe)), el2("small", "", beat ? "Left for dead" : f.rules.length ? f.rules.map((t) => TWISTS[t].name).join(" + ") : f.name));
+        e.append(el2("i", "", f.n + 1), m, d);
+        if (here2) {
+          mine = el2("span", "me");
+          mine.append(this.face(T2.who));
+          e.append(mine);
+        }
+        return e;
+      }).reverse());
+      map.classList.toggle("open", !F2);
+      const row = map.querySelector(".now"), low = row.nextElementSibling;
+      map.scrollTop = row.offsetTop - map.clientHeight / 2 + row.offsetHeight / 2;
+      this.art($("tw-foe"), now.volt ? "G_vroar" : ROSTER[now.foe].fury ? now.foe + "_angry" : now.foe + "_furious", 0, -1);
+      $("tw-foe").style.setProperty("--c", now.volt ? "#b45cff" : ROSTER[now.foe].ink);
+      $("tw-name").textContent = now.as || ROSTER[now.foe].name;
+      $("tw-room").textContent = now.name;
+      $("tw-line").textContent = now.line;
+      $("tw-rules").replaceChildren(...(now.boss ? [["Boss", "Best of three"]] : [["One round", "Winner takes the stairs"]]).concat(now.rules.map((t) => [TWISTS[t].name, TWISTS[t].how])).map(([a, b]) => {
+        const r = el2("span", "rule");
+        r.append(el2("b", "", a), el2("small", "", b));
+        return r;
+      }));
+      $("tw-go").textContent = `Fight for floor ${T2.floor + 1}`;
+      if (!up || !low || this.set.calm) return;
+      low.classList.add("fresh");
+      mine.style.transform = `translateY(${low.offsetTop - row.offsetTop}px)`;
+      this.at(420, () => {
+        low.classList.remove("fresh");
+        low.classList.add("hit");
+        this.sfx("axe", 0.7);
+        this.sfx("gore", 0.8);
+      });
+      this.at(1050, () => {
+        mine.classList.add("climb");
+        mine.style.transform = "";
+        this.sfx("heavewhoosh", 0.6);
+        this.sfx("stamp", 0.9, 1, 0.42);
+      });
+      this.fast = () => {
+        for (const t of this.jobs) clearTimeout(t);
+        this.jobs = [];
+        low.classList.remove("fresh");
+        mine.style.transform = "";
+        this.fast = null;
+      };
+    }
     // ---- versus card ----
-    versus(who, foe2, top, title2, line, done) {
+    versus(who, foe2, top, title2, line, done, volt) {
       this.stop();
       const mad = (w) => ROSTER[w].fury ? w + "_angry" : w + "_furious";
       this.art($("vs-a"), mad(who), 0, 1);
-      this.art($("vs-b"), mad(foe2), 0, -1);
+      this.art($("vs-b"), volt ? "G_vroar" : mad(foe2), 0, -1);
       $("vs-an").textContent = ROSTER[who].name;
-      $("vs-bn").textContent = ROSTER[foe2].name;
+      $("vs-bn").textContent = volt ? "Volt" : ROSTER[foe2].name;
       $("vs-top").textContent = top;
       $("vs-title").textContent = title2;
       $("vs-line").textContent = line;
@@ -16140,14 +16286,16 @@ void main(){
       }));
     }
     // ---- the end ----
-    ending(who, run2, first) {
+    ending(who, run2, first, tower) {
       this.stop();
-      const E = ENDING[who];
+      const E = tower ? { ...ENDING[who], title: `${SHE(who) || who === "O" ? "Queen" : "King"} of the ${TOWERS[run2.kind].name}`, lines: ["The door on the roof finally opens.", `${ROSTER[who].short || ROSTER[who].name} looks back down at ${TOWERS[run2.kind].floors} floors of blood.`, `Nobody follows ${SHE(who) || who === "O" ? "her" : "him"} down.`] } : ENDING[who];
+      $("e-again").dataset.do = tower ? "newtower" : "newrun";
+      $("e-again").textContent = tower ? "Climb another one" : "Run it again";
       $("e-title").textContent = E.title;
       this.art($("e-hero"), E.pose, 0.12);
       this.art($("e-pal"), E.pal);
       $("e-stage").className = "w" + who;
-      $("e-stats").textContent = `${num2(run2.score)} points. ${run2.cont ? run2.cont + (run2.cont === 1 ? " retry" : " retries") : "No retries"}. Grades: ${run2.grades.join(" ")}`;
+      $("e-stats").textContent = `${num2(run2.score)} points. ${tower ? run2.falls ? run2.falls + (run2.falls === 1 ? " fall" : " falls") : "Never fell once" : run2.cont ? run2.cont + (run2.cont === 1 ? " retry" : " retries") : "No retries"}. Grades: ${run2.grades.join(" ")}`;
       const box = $("e-lines");
       box.replaceChildren(...E.lines.map((t) => el2("p", "", t)));
       $("e-medals").replaceChildren();
@@ -16182,7 +16330,7 @@ void main(){
   var $2 = (i) => document.getElementById(i);
   var KEY = "bio-reaction-fight";
   var qs = (s) => [...document.querySelectorAll(s)];
-  var set = { level: "normal", vol: { glass: 85, reactions: 80, buttons: 55, music: 50 }, mute: false, fx: 1, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, shake: true, ghost: true, preview: true, marks: false, words: true, gore: true, buzz: false, rumble: true, turn: true, auto: true, ctl: "buttons", v: 3, best: { score: 0, chain: 0, jackpots: 0 }, who: "L", foe: "", trophies: {}, learned: {}, run: { on: false, who: "L", stage: 0, cont: 0, score: 0, grades: [] }, flags: { ...FLAGS }, feel: { ...FEEL } };
+  var set = { level: "normal", vol: { glass: 85, reactions: 80, buttons: 55, music: 50 }, mute: false, fx: 1, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, shake: true, ghost: true, preview: true, marks: false, words: true, gore: true, buzz: false, rumble: true, turn: true, auto: true, ctl: "buttons", v: 3, best: { score: 0, chain: 0, jackpots: 0 }, who: "L", foe: "", trophies: {}, learned: {}, run: { on: false, who: "L", stage: 0, cont: 0, score: 0, grades: [] }, tower: { on: false, pick: "low", kind: "low", who: "L", floor: 0, seed: 1, falls: 0, score: 0, best: 0, grades: [] }, flags: { ...FLAGS }, feel: { ...FEEL } };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("bio-reaction"));
     if (s && !(s.v >= 3)) {
@@ -16197,6 +16345,8 @@ void main(){
     if (set.foe && !ROSTER[set.foe]) set.foe = "";
     const R = set.run;
     if (!ROSTER[R.who] || !RUN2[R.stage] || !Array.isArray(R.grades)) set.run = { on: false, who: "L", stage: 0, cont: 0, score: 0, grades: [] };
+    const W2 = set.tower;
+    if (!ROSTER[W2.who] || !TOWERS[W2.kind] || !TOWERS[W2.pick] || !Array.isArray(W2.grades) || !(W2.floor >= 0) || TOWERS[W2.kind].floors && W2.floor >= TOWERS[W2.kind].floors) set.tower = { on: false, pick: "low", kind: "low", who: "L", floor: 0, seed: 1, falls: 0, score: 0, best: +W2.best || 0, grades: [] };
   } catch {
   }
   var store = () => {
@@ -16233,6 +16383,7 @@ void main(){
     const w = innerWidth, h = innerHeight;
     document.body.classList.toggle("touch", btn());
     document.body.classList.toggle("calm", set.calm);
+    document.body.classList.toggle("clean", !set.gore);
     document.body.classList.toggle("finger", touch);
     document.body.classList.toggle("slim", btn() && set.ctl === "slim");
     document.body.classList.toggle("tall", w < 640 && h > w * 0.95);
@@ -16279,8 +16430,14 @@ void main(){
     }
   };
   var clear = () => pads.forEach((p) => p.clear());
+  var here = () => {
+    const T2 = set.tower;
+    return floor(T2.kind, T2.who, T2.seed, T2.floor);
+  };
+  var alias = "";
   function begin(players, names, opt = {}) {
     match = new Match(bus, { seed: seed2(), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "R"), cats: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "O"), metals: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "G"), films: opt.lesson ? [false, false] : [set.who, foe].map((w) => w === "C"), rallies: opt.lesson ? [false, false] : [set.who, foe].map(LSP), ...opt });
+    fight.wear(opt.worn || 0);
     view.names = names;
     view.shown = [0, 0];
     acc = 0;
@@ -16292,14 +16449,18 @@ void main(){
     return all[Math.random() * all.length | 0];
   };
   var nameOf = (w) => ROSTER[w].short || ROSTER[w].name;
-  var rivalFor = (kind, w) => kind === "run" ? RIVALS[w][set.run.stage] : set.foe && set.foe !== w ? set.foe : other(w);
+  var foeName = () => alias || nameOf(foe);
+  var meFor = (kind) => kind === "run" ? set.run.who : kind === "tower" ? set.tower.who : set.who;
+  var tintFor = (kind) => kind === "run" ? RUN2[set.run.stage].tint : kind === "tower" ? here().tint : null;
+  var rivalFor = (kind, w) => kind === "run" ? RIVALS[w][set.run.stage] : kind === "tower" ? here().foe : set.foe && set.foe !== w ? set.foe : other(w);
   var micHow = "lead";
   bus.on("MIC", (d) => {
     micHow = d.how;
   });
   var fighting = () => mode === "play" && lesson < 0;
-  var stand = (w, q, tint = null) => {
+  var stand = (w, q, tint = null, as = "") => {
     foe = q;
+    alias = as;
     const home = [w, q].map((k) => LSP(k) ? "roxy" : SHE(k) ? "jungle" : ""), set_ = home[0] || home[1] || "club";
     fight.cast(w, q, set_ === "club" ? tint : null);
     songs?.cast(w, q);
@@ -16361,23 +16522,23 @@ void main(){
     labOn = false;
     lesson = -1;
     lastGame = kind;
-    const R = RUN2[set.run.stage], w = kind === "run" ? set.run.who : set.who;
+    const R = RUN2[set.run.stage], w = meFor(kind), f = kind === "tower" ? here() : null;
     set.who = w;
-    stand(w, again && foe !== w ? foe : rivalFor(kind, w), kind === "run" ? R.tint : null);
-    const names = [nameOf(w), nameOf(foe)];
-    kind === "run" ? begin(["human", R.cpu], names, { level: R.speed }) : begin(["human", kind === "2p" ? "human" : set.level], names);
+    stand(w, again && !f && foe !== w ? foe : rivalFor(kind, w), tintFor(kind), f?.as);
+    const names = [nameOf(w), foeName()];
+    f ? begin(["human", f.cpu], names, { level: f.speed, need: f.need, twist: f.twist, worn: f.worn, label: f.boss ? "THE ROOF" : "FLOOR " + (f.n + 1) }) : kind === "run" ? begin(["human", R.cpu], names, { level: R.speed }) : begin(["human", kind === "2p" ? "human" : set.level], names);
     run();
   }
   var cue = 0;
   function versus(kind) {
     clearTimeout(cue);
     cue = 0;
-    const n = set.run.stage, R = RUN2[n], w = kind === "run" ? set.run.who : set.who;
-    stand(w, rivalFor(kind, w), kind === "run" ? R.tint : null);
+    const n = set.run.stage, R = RUN2[n], w = meFor(kind), f = kind === "tower" ? here() : null;
+    stand(w, rivalFor(kind, w), tintFor(kind), f?.as);
     mode = "vs";
     audio.unlock();
     show("vs");
-    screens.versus(w, foe, kind === "run" ? `Fight ${n + 1} of ${RUN2.length}` : kind === "2p" ? "2 players" : "Quick fight", kind === "run" ? R.name : "Best of three", kind === "run" ? R.line : kind === "2p" ? "Settle it." : `${set.level[0].toUpperCase() + set.level.slice(1)} rival`, () => {
+    screens.versus(w, foe, f ? `${TOWERS[set.tower.kind].name}, floor ${f.n + 1}` : kind === "run" ? `Fight ${n + 1} of ${RUN2.length}` : kind === "2p" ? "2 players" : "Quick fight", f ? f.name : kind === "run" ? R.name : "Best of three", f ? f.line : kind === "run" ? R.line : kind === "2p" ? "Settle it." : `${set.level[0].toUpperCase() + set.level.slice(1)} rival`, () => {
       if (mode !== "vs" || cue) return;
       const t0 = performance.now(), go = () => {
         cue = 0;
@@ -16391,7 +16552,7 @@ void main(){
         cue = setTimeout(wait, 120);
       };
       wait();
-    });
+    }, f?.volt);
   }
   function pickFighter(kind) {
     picking = kind;
@@ -16435,8 +16596,10 @@ void main(){
     screens?.stop();
     $2("no-full").hidden = true;
     $2("panel").dataset.s = sec;
+    if (sec === "pause") $2("p-again").hidden = lastGame === "tower" && set.tower.kind === "endless" && lesson < 0;
     if (sec === "home") {
-      const R = set.run;
+      const R = set.run, W2 = set.tower;
+      $2("h-tower").textContent = W2.on ? `Continue tower: floor ${W2.floor + 1}` : "Tournament Tower";
       $2("h-run").textContent = R.on ? `Continue run: fight ${R.stage + 1} of ${RUN2.length}` : "Start the run";
       $2("h-new").hidden = !R.on;
       $2("h-learn").classList.toggle("tip", !Object.keys(set.learned).length);
@@ -16464,7 +16627,7 @@ void main(){
   }
   function result() {
     mode = "over";
-    const [a, b] = match.boards, w = match.wins, by = match.winner, won = by === 0, one = match.players[1] !== "human", me = set.who, T = tally.t, lost = w[1], g2 = one ? grade(points(T[0], won, lost)) : null, isRun = lastGame === "run", R = set.run, now = { score: a.score, chain: T[0].chain, jackpots: T[0].jackpots }, rec = one ? ["score", "chain", "jackpots"].filter((k) => now[k] > set.best[k]) : [];
+    const [a, b] = match.boards, w = match.wins, by = match.winner, won = by === 0, one = match.players[1] !== "human", me = set.who, T2 = tally.t, lost = w[1], g2 = one ? grade(points(T2[0], won, lost)) : null, isRun = lastGame === "run", W2 = lastGame === "tower" ? set.tower : null, R = set.run, now = { score: a.score, chain: T2[0].chain, jackpots: T2[0].jackpots }, rec = one ? ["score", "chain", "jackpots"].filter((k) => now[k] > set.best[k]) : [];
     for (const k of rec) set.best[k] = now[k];
     let next = "Play again", act2 = "restart", last2 = false;
     if (isRun) {
@@ -16487,25 +16650,55 @@ void main(){
         act2 = "next";
       }
     }
-    if (one) earn({ won, lost, grade: g2 });
+    let tale = null;
+    if (W2) {
+      const F2 = TOWERS[W2.kind].floors;
+      if (won) {
+        W2.score += a.score;
+        W2.grades.push(g2);
+        W2.floor++;
+        if (!F2) W2.best = Math.max(W2.best, W2.floor);
+        last2 = F2 && W2.floor === F2;
+        if (last2) {
+          W2.on = false;
+          next = "Claim the tower";
+          act2 = "towerend";
+        } else {
+          next = "Up the stairs";
+          act2 = "climb";
+        }
+        tale = last2 ? " That was the roof." : F2 ? ` ${F2 - W2.floor} ${F2 - W2.floor === 1 ? "floor" : "floors"} to go.` : ` Floor ${W2.floor} is behind you.`;
+      } else if (F2) {
+        W2.falls++;
+        next = "Get back up";
+        act2 = "tower";
+        tale = " You are still on the same floor.";
+      } else {
+        W2.on = false;
+        next = "Climb again";
+        act2 = "newtower";
+        tale = ` You fell on floor ${W2.floor + 1}. Your best: ${W2.best ? "floor " + W2.best + " cleared" : "none cleared yet"}.`;
+      }
+    }
+    if (one) earn({ won, lost, grade: g2, climbed: W2 && W2.kind === "endless" ? W2.floor : 0 });
     store();
-    const rows = [["Score", a.score, b.score], ["Longest chain", T[0].chain, T[1].chain], ["Crystals burst", T[0].gems, T[1].gems], ["Reactors", T[0].reactors, T[1].reactors], ["Capsules sent", T[0].sent, T[1].sent], ["Capsules blocked", T[0].blocked, T[1].blocked]];
+    const rows = [["Score", a.score, b.score], ["Longest chain", T2[0].chain, T2[1].chain], ["Crystals burst", T2[0].gems, T2[1].gems], ["Reactors", T2[0].reactors, T2[1].reactors], ["Capsules sent", T2[0].sent, T2[1].sent], ["Capsules blocked", T2[0].blocked, T2[1].blocked]];
     show("result");
     screens.result({
       win: by ? foe : me,
       lose: by ? me : foe,
       wonBy: by,
-      title: `${nameOf(by ? foe : me)} wins`,
+      title: `${by ? foeName() : nameOf(me)} wins`,
       rows,
       two: !one,
       verdict: `${one ? won ? "You win" : "You lose" : `Player ${by + 1} wins`}, ${Math.max(...w)} rounds to ${Math.min(...w)}`,
-      ask: isRun && won ? last2 ? "The run is yours." : "Ready for the next one?" : "Play again?",
+      ask: W2 ? last2 ? "The tower is yours." : won ? "Keep climbing?" : "Again?" : isRun && won ? last2 ? "The run is yours." : "Ready for the next one?" : "Play again?",
       grade: g2,
       medals: fresh,
       records: rec.length ? rec.map((k) => ({ score: "score", chain: "longest chain", jackpots: "jackpots" })[k]).join(", ") : "",
       next,
       nextDo: act2,
-      text: (one ? `Your best: ${set.best.score.toLocaleString("en-US")} points, ${set.best.chain} chain.` : "") + (isRun && !won ? " Your run is saved. Retry as often as you like." : isRun ? last2 ? " That was the last one." : ` ${RUN2.length - R.stage} to go.` : "")
+      text: (one ? `Your best: ${set.best.score.toLocaleString("en-US")} points, ${set.best.chain} chain.` : "") + (tale || (isRun && !won ? " Your run is saved. Retry as often as you like." : isRun ? last2 ? " That was the last one." : ` ${RUN2.length - R.stage} to go.` : ""))
     });
   }
   function ending() {
@@ -16516,21 +16709,47 @@ void main(){
     show("ending");
     screens.ending(R.who, R, got2);
   }
+  function towerEnd() {
+    const T2 = set.tower;
+    mode = "over";
+    fresh = [];
+    const got2 = earn({ tower: T2.kind, who: T2.who });
+    show("ending");
+    screens.ending(T2.who, T2, got2, true);
+  }
+  function climb(up) {
+    if (mode !== "home") demo();
+    set.who = set.tower.who;
+    show("tower");
+    screens.tower(set.tower, up);
+    songs?.warm(set.who);
+  }
   $2("pause").onclick = pause;
   var ACT = {
     play: () => pickFighter("cpu"),
     two: () => pickFighter("2p"),
     run: () => set.run.on ? versus("run") : pickFighter("run"),
     newrun: () => pickFighter("run"),
-    fighters: () => pickFighter(lastGame === "run" ? "cpu" : lastGame || "cpu"),
+    fighters: () => pickFighter(lastGame === "run" || lastGame === "tower" ? "cpu" : lastGame || "cpu"),
     next: () => versus("run"),
     ending,
+    tower: () => set.tower.on ? climb() : pickFighter("tower"),
+    newtower: () => pickFighter("tower"),
+    climb: () => climb(true),
+    towergo: () => versus("tower"),
+    towerend: towerEnd,
     skipvs: () => screens.fast?.(),
     go: () => {
       store();
       if (picking === "run") {
         set.run = { on: true, who: set.who, stage: 0, cont: 0, score: 0, grades: [] };
         store();
+      }
+      if (picking === "tower") {
+        const T2 = set.tower;
+        Object.assign(T2, { on: true, kind: T2.pick, who: set.who, floor: 0, seed: seed2() % 1e6, falls: 0, score: 0, grades: [] });
+        store();
+        return climb();
       }
       versus(picking);
     },
@@ -16557,6 +16776,10 @@ void main(){
     resume: run,
     restart: () => {
       if (lesson >= 0) return teach(lesson);
+      if (lastGame === "tower" && mode === "pause") {
+        set.tower.falls++;
+        store();
+      }
       if (lastGame === "run" && mode === "pause") {
         set.run.cont++;
         store();
@@ -16749,7 +16972,7 @@ void main(){
     const at2 = $2("panel").dataset.s;
     if (mode === "vs") screens.fast?.();
     else if (at2 === "settings" || at2 === "how") ACT.back();
-    else if (["select", "trophies", "learn"].includes(at2)) ACT.home();
+    else if (["select", "trophies", "learn", "tower"].includes(at2)) ACT.home();
     else if (mode === "pause") run();
     else if (mode === "over") ACT.home();
   };
@@ -17000,6 +17223,7 @@ void main(){
     for (const k in set.vol) $2("vol-" + k).value = set.vol[k];
     for (const k of BOOL) $2("o-" + k).checked = set[k];
     document.body.classList.toggle("calm", set.calm);
+    document.body.classList.toggle("clean", !set.gore);
     for (const k in FLAGS) $2("f-" + k).checked = set.flags[k];
     audio.apply();
     store();
@@ -17007,6 +17231,11 @@ void main(){
   for (const r of qs("[name=level]")) r.onchange = () => {
     set.level = r.value;
     sync();
+  };
+  for (const r of qs("[name=tower]")) r.onchange = () => {
+    set.tower.pick = r.value;
+    store();
+    screens.rung();
   };
   for (const r of qs("[name^=ctl]")) r.onchange = () => {
     set.ctl = r.value;
@@ -17228,8 +17457,9 @@ void main(){
       match = Match.load(bus, d.match);
       lastGame = d.kind;
       if (ROSTER[d.who]) set.who = d.who;
-      stand(set.who, ROSTER[d.foe] && d.foe !== set.who ? d.foe : other(set.who), d.kind === "run" ? RUN2[set.run.stage].tint : null);
-      view.names = [nameOf(set.who), nameOf(foe)];
+      stand(set.who, ROSTER[d.foe] && d.foe !== set.who ? d.foe : other(set.who), tintFor(d.kind), match.twist?.volt ? "Volt" : "");
+      fight.wear(d.kind === "tower" ? here().worn : 0);
+      view.names = [nameOf(set.who), foeName()];
       mode = "pause";
       layout();
       show("pause");
