@@ -187,6 +187,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 #s-save label{display:block;margin:14px 0 6px}#s-save .code{display:block;width:100%;box-sizing:border-box;min-height:52px;padding:8px 12px;border:2px solid #ffffff3a;border-radius:10px;background:#0009;color:#f3ffd0;font:600 18px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;text-transform:uppercase}#s-save .code{margin-bottom:10px}#s-save .code:focus{outline:3px solid #a6ff4a;outline-offset:2px}#s-save .code::placeholder{color:#ffffff66}#code-say{min-height:1.5em;font-weight:600;color:#c8ff7a}#s-save .fine{font-size:14px;opacity:.8}
 @media(max-width:640px){#s-save .code{font-size:16px;letter-spacing:0;padding:8px 4px}}
 @media(max-width:358px){#s-save #code-out{font-size:12.5px}}
+/* the move list on the pause screen */
+#p-moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}#p-moves:empty{display:none}#p-moves .ml{display:grid;gap:5px;align-content:start;text-align:left}#p-moves h2{margin:4px 0 2px;font-size:20px}#p-moves .mv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 10px;padding:6px 10px;border-radius:8px;background:#0006}#p-moves .mv i{font-style:normal;font-size:14px;color:var(--soft);line-height:1.4}#p-moves .mv em{font-style:normal;font-weight:700;color:#fff}#p-moves .mv small{grid-column:2;font-size:13px;color:var(--soft);line-height:1.3}#p-moves .hot{background:#2c4a0f99}#p-moves .hot em{color:#c8ff7a}
+#panel #p-moves .mv i{display:block}@media(max-width:358px){#p-moves .mv{grid-template-columns:78px minmax(0,1fr)}}
 </style></head><body>
 <div id="room" aria-hidden="true"><canvas id="bg"></canvas><i></i><i></i></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-label="Two crystal tanks, yours on the left"></canvas>
 <button id="pause" aria-label="Pause"><i></i><i></i></button>
@@ -206,27 +209,27 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <section id="s-trophies" hidden><h1>Trophies</h1><p id="t-count"></p><div class="bar"><i id="t-bar"></i></div><button class="main" data-do="home">Back</button><button data-do="save" data-n="trophies">Save code: play on another device</button><div id="t-list"></div></section>
 <section id="s-learn" hidden><h1 id="l-title">How to play</h1><p id="l-note"></p><button class="main" data-do="lesson" id="l-main">Start</button><div id="l-list"></div><div class="two"><button data-do="how">Controls and rules</button><button data-do="practice">Practice tank</button><button data-do="home" class="wide">Back</button></div></section>
 <section id="s-ending" hidden><div id="confetti" aria-hidden="true"></div><div id="e-stage"><div id="e-pal"></div><div id="e-hero"></div></div><h1 id="e-title"></h1><div id="e-lines"></div><p id="e-stats"></p><div id="e-medals"></div><button class="main" data-do="newrun" id="e-again">Run it again</button><div class="two"><button data-do="trophies">Trophies</button><button data-do="home">Main screen</button></div></section>
-<section id="s-pause" hidden><h1>Paused</h1><button class="main" data-do="resume">Resume</button><div class="two"><button data-do="restart" id="p-again">Restart</button><button data-do="settings">Settings</button><button data-do="home">Main screen</button><button data-full>Full screen</button></div></section>
+<section id="s-pause" hidden><h1>Paused</h1><button class="main" data-do="resume">Resume</button><div class="two"><button data-do="restart" id="p-again">Restart</button><button data-do="settings">Settings</button><button data-do="home">Main screen</button><button data-full>Full screen</button></div><div id="p-moves"></div><button data-do="how" data-n="pause">How everything works</button></section>
 <section id="s-result" hidden><div id="r-body"><h1 id="r-title"></h1><p id="r-verdict"></p><div id="r-stage"><div id="r-win"></div><div id="r-mid"><div id="r-rows"></div><div class="score"><b id="r-grade" class="grade"></b><span id="r-praise"></span></div></div><div id="r-lose"></div></div><p id="r-rec"></p><div id="r-medals"></div><p id="r-text"></p></div><div id="r-foot"><p id="r-ask"></p><button class="main" data-do="restart" id="r-next">Play again</button><div class="two"><button data-do="fighters">Change fighter</button><button data-do="home">Main screen</button></div></div></section>
 <section id="s-how" hidden><h1>Controls and rules</h1><button class="main" data-do="back">Back</button>
 <dl><dt>Touch</dt><dd>Left, Right, Rotate. Red: tap to drop, hold to speed up</dd><dt>Swipe</dt><dd>Drag to move, tap to turn, pull down to speed up, flick down to drop, flick up for special</dd><dt>Keyboard</dt><dd>← → ↓ move, Z X rotate, Space drop, Shift special, Esc pause, M mute, F full screen</dd><dt>Player 2</dt><dd>A D S move, Q E rotate, W drop, F special</dd><dt>Controller</dt><dd>D-pad move, A B rotate, X drop, Y special, Start pause</dd></dl>
 <p>You never control the fighters. Your gems do: every burst throws a move, and it lands when your capsules reach the rival's tank. Cancel an attack and your fighter blocks it. Longer chains bring out the cock, the chainsaw, the boombox and the claw, every 10,000 points or a jackpot adds a special, and a full Freak Meter adds the monster move. Wounds follow your tank: they pile up as it fills and heal as you clear it.</p>
 <p><b>The rap battle.</b> Whoever has the mic hears their song. The mic goes to whoever is winning. If it is not you, one of your gems will soon carry a spinning record: burst it and you steal the mic for 15 seconds, even when you are losing. Burst it in a turn that chains 3 or more and it also skips to your other song and your attacks hit 25% harder while it spins. Then your rival gets a record to steal it back. You never get one while your own song is playing.</p>
-<p id="hits-how"><b>Chain or hits?</b> Your chain is how many bursts in a row you get from one drop, and it is what brings out the 6 hit tricks. The chain pop-up counts down to it. Close but not enough? A chain of 3 or more warms the trick up, and the next one only takes a 5 chain. Do it again and a 4 is enough. Once it comes out, it is back to 6. The big HITS number in the fight only counts punches landing.</p>
-<p id="seven-how"><b>7 hits and up.</b> Freakshow, Lilith, Razakel, SCUM and Smallz One play their 6 hit trick first, then end the combo with their big scene: Let the Chainsaw Sing, Dancing in the Bloodsplatter, Stitch for Stitch, Basement Hell or Still Burning. Volt turns the lights off, then it is the Electric Chair. The Cock lays his eggs, then calls the whole coop in for the Pecking Order. For Lyonz it is Chickenheads: a big rooster mask goes on your rival's head and he beats them up.</p>
-<p id="film-how"><b>Take Two! (SCUM only).</b> His 6 hit move: chain 6 or more and his camera starts rolling on the rival for 12 seconds, that combo included. Every attack he sends is caught on tape. When the camera stops, the tape plays and it all goes out again at half strength, up to 12 capsules. Being filmed? Every burst you make ruins his newest take, so keep bursting until the tape is empty.</p>
-<p id="luck-how"><b>Bad Luck! (Smallz One only).</b> Her 6 hit move: chain 6 or more and her black cat jumps up on top of the rival's crystals for 12 seconds. After every pair, it swats up to two loose gems off the top and into the next column, away from their own color. Got the cat? Burst the gem it stands on, or one right beside it, and it runs for its life.</p>
-<p id="pin-how"><b>Pin Cushion! (Razakel only).</b> Her 6 hit move: chain 6 or more and the rival's tank becomes her voodoo doll for 12 seconds. The spots she just burst get pinned over there, and every new burst of hers pins the same spots again. A pinned gem hangs in the air and cannot join a Reactor, so holes open up under it. Way out: burst a pinned gem to pull the pin and throw it back for +2 attack. When time runs out, the pins drop and everything falls.</p>
-<p id="fruit-how"><b>Forbidden Fruit! (Lilith only).</b> Her 6 hit move: chain 6 or more and three poison apples grow in the rival's tank for 12 seconds. An apple joins any color it touches, so it is a tempting way to finish a big crystal. But if an apple goes off in a burst, that burst's attack hits the one who bit it. Way out: burst crystals right beside an apple, without it, to knock it loose. Left alone, apples rot and seal the crystals around them.</p>
-<p id="chop-how"><b>Chop Shop! (Freakshow only).</b> His 6 hit move: chain 6 or more and he saws the rival's tank down the middle. The two halves trade places and get stapled back together. For 12 seconds nothing joins across the cut, and a Reactor on the line falls apart. Every burst he makes rips out a staple for +2 attack. Hit by it? Burst crystals that touch the cut to pull the staples yourself. When all six are out, the tank is whole again.</p>
-<p id="cock-how"><b>Cock Block! (Lyonz only).</b> His 6 hit move: chain 6 or more and his rooster sits down on the column the rival needs most, for 10 seconds. Nothing gets past him: whatever lands on his head gets pecked into the next column. Got a rooster? Burst the gem he is sitting on, or one right beside him, and he is out of there.</p>
+<p id="hits-how"><b>Chain or hits?</b> Your chain is how many bursts in a row you get from one drop, and it is what brings out the tricks: chain 4 and your fighter messes with the rival's tank. The chain pop-up counts down to it. Close but not enough? A 3 chain warms the trick up, and the next one only takes a 3. Once it comes out, it is back to 4. The big HITS number in the fight only counts punches landing.</p>
+<p id="seven-how"><b>A 6 chain and up.</b> Freakshow, Lilith, Razakel, SCUM and Smallz One play their trick first, then end the combo with their big scene: Let the Chainsaw Sing, Dancing in the Bloodsplatter, Stitch for Stitch, Basement Hell or Still Burning. Volt turns the lights off, then it is the Electric Chair. The Cock lays his eggs, then calls the whole coop in for the Pecking Order. G8WAYY rolls up his pigs, then takes turns between Sweetheart and Wall of Death. For Lyonz it is Chickenheads: a big rooster mask goes on your rival's head and he beats them up.</p>
+<p id="film-how"><b>Take Two! (SCUM only).</b> His trick: chain 4 or more and his camera starts rolling on the rival for 12 seconds, that combo included. Every attack he sends is caught on tape. When the camera stops, the tape plays and it all goes out again at half strength, up to 12 capsules. Being filmed? Every burst you make ruins his newest take, so keep bursting until the tape is empty.</p>
+<p id="luck-how"><b>Bad Luck! (Smallz One only).</b> Her trick: chain 4 or more and her black cat jumps up on top of the rival's crystals for 12 seconds. After every pair, it swats up to two loose gems off the top and into the next column, away from their own color. Got the cat? Burst the gem it stands on, or one right beside it, and it runs for its life.</p>
+<p id="pin-how"><b>Pin Cushion! (Razakel only).</b> Her trick: chain 4 or more and the rival's tank becomes her voodoo doll for 12 seconds. The spots she just burst get pinned over there, and every new burst of hers pins the same spots again. A pinned gem hangs in the air and cannot join a Reactor, so holes open up under it. Way out: burst a pinned gem to pull the pin and throw it back for +1 attack. When time runs out, the pins drop and everything falls.</p>
+<p id="fruit-how"><b>Forbidden Fruit! (Lilith only).</b> Her trick: chain 4 or more and three poison apples grow in the rival's tank for 8 seconds. An apple joins any color it touches, so it is a tempting way to finish a big crystal. But if an apple goes off in a burst, that burst and the rest of the chain hit the one who bit it, twice as hard. Way out: burst crystals right beside an apple, without it, to knock it loose. Left alone, apples rot and seal the crystals around them.</p>
+<p id="chop-how"><b>Chop Shop! (Freakshow only).</b> His trick: chain 4 or more and he saws the rival's tank down the middle. The two halves trade places and get stapled back together. For 8 seconds nothing joins across the cut, and a Reactor on the line falls apart. Every burst he makes rips out a staple for +2 attack. Hit by it? Burst crystals that touch the cut to pull the staples yourself. When all six are out, the tank is whole again.</p>
+<p id="cock-how"><b>Cock Block! (Lyonz only).</b> His trick: chain 4 or more and his rooster sits down on the column the rival needs most, for 10 seconds. Nothing gets past him: whatever lands on his head gets pecked into the next column. Got a rooster? Burst the gem he is sitting on, or one right beside him, and he is out of there.</p>
 <p id="crush-how"><b>I Can Fix Her! And She Can Ruin Me! (Lyonz only).</b> Hit Lyonz enough and the Goth Girl steps in. First she fixes him: she spits on his tank and up to 8 of his gems melt away, junk first. Then she ruins them: she boots the rival and up to 5 of their best gems turn to junk.</p>
 <p id="rally-how"><b>Saw Rally (Team LSP only).</b> One of their gems in every 7 pairs carries the LSP logo. Burst it and its saw blade drops on top of the rival's crystals. Every pair that lands, it grinds down one row and seals the gems it touches. The number in the middle is how many pairs are left before it hits the floor and blows. Burst anything right beside the blade and it flies back to the other tank, one size bigger. Every return makes the blast worse: 2 capsules at size 1, up to 10 at size 5. It can come back to its owner too.</p>
 <p id="heads-how"><b>Shrunken heads (Lilith and Razakel only).</b> Some of her gems wear a head. Burst one and it eats the rival's fullest crystal, leaves one small gem behind and hangs on her necklace. A 2 chain eats two, a 3 chain eats three, and a 4 chain or longer also shrinks the rival's whole tank for 10 seconds. Burst the same colour as a head she is wearing and it slams them as extra attack. Hit by one? Burst the small gem first and you get that power back.</p>
-<p><b>Pigs Ina Blanket (G8WAYY only).</b> His 6 hit move: chain 6 or more and four of the rival's gems get rolled up as pig cops. The coloured ring shows the gem inside. Burst right beside one to get it back.</p>
-<p><b>Volt (G8WAYY only).</b> When his stack gets close to the top the shades come off, and Volt takes over for five turns. While he lasts the 6 chain is Glitch: the rival cannot see their next gems for 10 seconds.</p>
-<p><b>Playing as Volt.</b> Finish the Freak Tower and he is yours. The bar along the top of his tank is his battery. It is always running down, and every gem you burst charges it. While there is charge he hits harder than anyone. On empty he is weak until your next burst. His 6 hit move is Blackout: the lights go off in the rival's tank for 10 seconds. They see the pair that is falling, where it lands, and the rest when lightning strikes or they burst something.</p>
-<p><b>Playing as the Cock.</b> Clear floor 10 of No Way Out and he is yours. You have to beat him to get him: he is what is waiting on that floor. His 6 hit move is Rotten Eggs: three gems in the rival's tank turn into eggs. The number on an egg is how many turns are left. Burst a gem right beside one to smash it. If it hatches, the chick eats up to two gems around it, and sealed capsules drop in on top. A full Freak Meter is Cock-a-Doodle-Doom.</p>
+<p><b>Pigs Ina Blanket (G8WAYY only).</b> His trick: chain 4 or more and four of the rival's gems get rolled up as pig cops. The coloured ring shows the gem inside. Burst right beside one to get it back.</p>
+<p><b>Volt (G8WAYY only).</b> When his stack gets close to the top the shades come off, and Volt takes over for five turns. While he lasts the 4 chain is Glitch: the rival cannot see their next gems for 10 seconds.</p>
+<p><b>Playing as Volt.</b> Finish the Freak Tower and he is yours. The bar along the top of his tank is his battery. It is always running down, and every gem you burst charges it. While there is charge he hits harder than anyone. On empty he is weak until your next burst. His 4 chain trick is Blackout: the lights go off in the rival's tank for 10 seconds. They see the pair that is falling, where it lands, and the rest when lightning strikes or they burst something.</p>
+<p><b>Playing as the Cock.</b> Clear floor 10 of No Way Out and he is yours. You have to beat him to get him: he is what is waiting on that floor. His 4 chain trick is Rotten Eggs: three gems in the rival's tank turn into eggs. The number on an egg is how many turns are left. Burst a gem right beside one to smash it. If it hatches, the chick eats up to two gems around it, and sealed capsules drop in on top. A full Freak Meter is Cock-a-Doodle-Doom.</p>
 <p><b>Tournament Tower.</b> Pick a fighter and climb. Every floor is one round against somebody new, and your wounds come up the stairs with you. Some floors have a house rule: Dirty Glass, Loaded, Leaky Roof or Trap Door. The map tells you before you fight. The roof is best of three, and Volt is waiting there. If you are G8WAYY or Volt, it is Lyonz. In No Way Out you get one life, and somebody with feathers owns floor 10.</p>
 <p><b>Playing on another device.</b> Your progress is kept by the browser you play in. Trophies has a save code: type it in on another phone or computer and your fighters, trophies and best scores are there too.</p>
 <p id="credits"><b>Music.</b> The winning fighter's songs play, and each one carries on from where it was cut off.<br>Lyonz: CHICKENHEADS; The Goth Girl In Fishnets Can Spit In My Mouth.<br>Freakshow: Underground Massacre; Let The Chainsaw Sing (feat. Plan Z).<br>Lilith The Sinful: Bullets N Bass; Forbidden Fruit.<br>Razakel: Surprise, Sacrifice!; Lois Lane (with The Slice Girls).<br>SCUM: The Gorefather; PIGS (feat. Insane Poetry).<br>Smallz One: Victim; Lately.<br>G8WAYY: Floorboards; Pigs Ina Blanket (feat. Freakshow).<br>Volt: the same songs as G8WAYY.<br>The Cock: Revenge of the Cock.<br>Lyonz against G8WAYY or Volt: REVENGE (feat. G8WAYY).<br><b>Sounds.</b> Many fight sounds are edited and layered from "Oculus Audio Pack 01" by Oculus VR, LLC (developers.meta.com/vr/downloads/package/oculus-audio-pack-1), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Others come from public domain recordings.</p><p>Touching crystals of one colour share their liquid. At 100% they burst. A 2 by 2 square fuses into a Reactor that holds 125% and hits harder. Bursts splash +10 onto other colours, and leave a droplet worth +8 to your next crystal. Sealed capsules open after three turns, or when you burst beside them. Every group you burst locks its colour into the Blood Reels on stage. Three of a kind is a jackpot: +30 Freak Meter. Three different is a mix: +8. It is never luck, only what you burst. Your Freak Meter fires at 100%. You lose when the green entry lane is blocked. After 45 seconds, attacks start to grow. After two and a half minutes comes the Meltdown: capsules rain on both tanks.</p></section>
@@ -621,7 +624,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     dropMax: 8,
     rainCap: 24,
     // attacks have no ceiling: past the knee every extra link still adds, on a gentler slope. At most dropMax land a turn, so there is always a reply
-    meter: { pair: 8, gem: 2, gemCap: 16, half: 50, halfAttack: 3, full: 100, fullAttack: 6 },
+    meter: { pair: 3, gem: 2, gemCap: 16, half: 50, halfAttack: 3, full: 100, fullAttack: 6 },
     // Blood Reels: each group you burst locks its colour into the next slot. Nothing here is random.
     reels: { jackpot: 30, mix: 8, jackpotScore: 3e3, mixScore: 500, ball: 10 },
     // Freak Meter and score; ball = score per bead
@@ -635,40 +638,40 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // I Can Fix Her! (And She Can Ruin Me!), only for Lyonz: once `hurt` capsules have landed on him since her last visit the Goth Girl steps in. She spits on his tank and up to `clean` gems melt away, junk first;
     // then she kicks the rival where it hurts and up to `ruin` of their best gems turn to junk that takes `seal` drops to crack open. `spit`, `gap`, `kiss` are the ticks each part takes
     crush: { hurt: 44, clean: 8, ruin: 5, seal: 2, spit: 100, gap: 50, kick: 40 },
-    // Near misses: a turn that reaches `from` but not the trick takes one off what the next trick needs, `most` off at the lowest (6, then 5, then 4). The trick itself puts it back to 6.
-    near: { size: 6, from: 3, most: 2 },
-    // Chop Shop!, only for Freakshow: a 6 hit combo saws the rival's tank in half. The halves trade places and are stapled back together for `ticks`. Nothing joins across the cut.
+    // Near misses: a turn that reaches `from` but not the trick takes one off what the next trick needs, `most` off at the lowest (4, then 3). The trick itself puts it back to 4. This is every fighter's trick, `big` is the chain that ends in the big scene.
+    near: { size: 4, from: 3, most: 1, big: 6 },
+    // Chop Shop!, only for Freakshow: a 4 chain saws the rival's tank in half. The halves trade places and are stapled back together for `ticks`. Nothing joins across the cut.
     // Each of his bursts rips out a staple for `pay` attack; the rival pulls one with every group burst against the cut. No staples left, and the tank is whole again.
     // `room`: rows that must be free above the half that lands under the entry lane, or the halves stay where they are.
-    chop: { size: 6, ticks: 720, staples: 6, pay: 2, room: 4 },
-    // Forbidden Fruit, only for Lilith: a 6 hit combo grows `most` poison apples in the rival's tank for `ticks`. An apple joins whatever crystal is fullest beside it.
-    // Burst one and that whole wave's attack hits the one who bit it (`venom` of it). A burst beside it knocks it out. Left alone it rots and seals its neighbours for `seal` turns.
-    fruit: { size: 6, ticks: 720, most: 3, juice: 30, venom: 1, seal: 2 },
-    // Pin Cushion, only for Razakel: a 6 hit combo turns the rival's tank into her doll for `ticks`. The cells she burst are pinned in it (at least `least`), then every burst of hers
+    chop: { ticks: 480, staples: 6, pay: 2, room: 4 },
+    // Forbidden Fruit, only for Lilith: a 4 chain grows `most` poison apples in the rival's tank for `ticks`. An apple joins whatever crystal is fullest beside it.
+    // Burst one and that wave, and every wave after it in the same chain, hits the one who bit it (`venom` times as hard). A burst beside it knocks it out. Left alone it rots and seals its neighbours for `seal` turns.
+    fruit: { ticks: 480, most: 3, juice: 30, venom: 2, seal: 3 },
+    // Pin Cushion, only for Razakel: a 4 chain turns the rival's tank into her doll for `ticks`. The cells she burst are pinned in it (at least `least`), then every burst of hers
     // pins the same cells over there, `most` at a time and never in the top `clear` rows. A pinned gem hangs where it is and cannot fuse. Bursting one pulls the pin and throws it back: +`pay` attack.
-    pins: { size: 6, ticks: 720, least: 4, most: 12, clear: 4, pay: 2 },
-    // Take Two!, only for SCUM: a 6 hit combo starts his camera for `ticks`, that combo included. Every attack he sends is a take, worth `half` of it, `most` in all.
+    pins: { ticks: 720, least: 4, most: 12, clear: 4, pay: 1 },
+    // Take Two!, only for SCUM: a 4 chain starts his camera for `ticks`, that combo included. Every attack he sends is a take, worth `half` of it, `most` in all.
     // Every burst of the rival cuts the newest take. When the camera stops, whatever is left on the tape goes out again with his next turn.
-    film: { size: 6, ticks: 720, half: 0.5, most: 12 },
-    // Bad Luck!, only for Smallz One: a 6 hit combo puts her black cat on top of the rival's gems for `ticks`. Between their turns it walks up to `walk` columns to the crystal
+    film: { ticks: 720, half: 0.5, most: 12 },
+    // Bad Luck!, only for Smallz One: a 4 chain puts her black cat on top of the rival's gems for `ticks`. Between their turns it walks up to `walk` columns to the crystal
     // that hurts most and swats its top gem one column over, `swats` times a turn, never onto a pile that is within `clear` rows of the top. A burst beside the cat scares it off.
     // `nerve`: how much the computer wants to scare it.
-    luck: { size: 6, ticks: 720, swats: 2, walk: 5, clear: 4, nerve: 8 },
-    // Cock Block!, only for Lyonz: a 6 hit combo sends his rooster to sit on the column the rival needs most, for `ticks`. Nothing gets past him: whatever lands on his head is pecked
+    luck: { ticks: 720, swats: 2, walk: 5, clear: 4, nerve: 8 },
+    // Cock Block!, only for Lyonz: a 4 chain sends his rooster to sit on the column the rival needs most, for `ticks`. Nothing gets past him: whatever lands on his head is pecked
     // into the next column. A burst of the gem under him, or right beside him, knocks him off. He leaves by himself when his column is within `clear` rows of the top. `nerve`: how much the computer wants him gone. `fly`: how long he is busy with the rival's face before he comes down in the tank.
-    cock: { size: 6, ticks: 600, clear: 3, room: 5, nerve: 8, fly: 115 },
-    // Pigs Ina Blanket, only for G8WAYY: a 6 hit combo rolls `wrap` of the rival's gems up as pig cops, one out of each of their fullest crystals first, `most` in the tank at a time.
+    cock: { ticks: 600, clear: 3, room: 5, nerve: 8, fly: 115 },
+    // Pigs Ina Blanket, only for G8WAYY: a 4 chain rolls `wrap` of the rival's gems up as pig cops, one out of each of their fullest crystals first, `most` in the tank at a time.
     // A pig joins nothing and never opens by itself. A burst right beside it unrolls it and the gem is theirs again. `nerve`: how much the computer wants to free one.
-    pigs: { size: 6, wrap: 4, most: 8, nerve: 5 },
-    // Rotten Eggs, the Cock's 6 hit trick: `lay` gems in the rival's tank turn into eggs. An egg joins nothing. A burst right beside it smashes it, gem and all.
+    pigs: { wrap: 4, most: 8, nerve: 5 },
+    // Rotten Eggs, the Cock's 4 chain trick: `lay` gems in the rival's tank turn into eggs. An egg joins nothing. A burst right beside it smashes it, gem and all.
     // Left alone for `turns` of their turns it hatches: the chick eats up to `eat` open gems around it, and for every one it ate, and `mess` more, a capsule lands on them. `nerve`: how much the computer wants to smash one
     eggs: { lay: 3, most: 6, turns: 5, eat: 2, mess: 1, nerve: 6 },
-    // Volt, only for G8WAYY: when his stack gets close to the top he turns, for `turns` of his turns. While he is Volt the 6 hit trick is Glitch: for `ticks` the rival cannot see what comes next.
+    // Volt, only for G8WAYY: when his stack gets close to the top he turns, for `turns` of his turns. While he is Volt the 4 chain trick is Glitch: for `ticks` the rival cannot see what comes next.
     // `noise`: how much worse the computer judges while it is glitched
     volt: { turns: 5, ticks: 600, noise: 24 },
     // Volt on his own: he starts with a `full` battery (ticks) that is always running down. Every gem he bursts puts `gem` back. While there is any charge his attacks are worth `strong`,
     // on empty only `weak`. What he had when the pair landed is what counts, so the burst that wakes him up is still a weak one.
-    // Blackout: his 6 hit combo turns the lights off in the rival's tank for `dark` ticks. They see the pair that is falling, where it lands, and the rest whenever lightning strikes: every `flash` seconds, or when they burst something
+    // Blackout: his 4 chain turns the lights off in the rival's tank for `dark` ticks. They see the pair that is falling, where it lands, and the rest whenever lightning strikes: every `flash` seconds, or when they burst something
     battery: { full: 1500, gem: 95, strong: 1.25, weak: 0.6, dark: 600, flash: 1.7, noise: 26 },
     // Saw Rally, only for a Team LSP tank: one gem in every `every` pairs carries the logo. Burst it and its saw blade drops onto the rival's highest crystals.
     // Each pair that lands lets it grind down one row: the gems it touches seal up for `seal` turns (Reactors are too hard for it). A burst beside it knocks it back
@@ -1009,9 +1012,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       quick: [{ pose: "G_jab", kind: "jab" }, { pose: "G_stomp", kind: "kick" }, { pose: "G_heavy", kind: "kick", deep: 50 }],
       moves: [
         { name: "Petti", pick: [{ pose: "G_jab", kind: "jab" }, { pose: "G_stomp", kind: "kick" }] },
-        { name: "Petti", act: "petti", pose: "G_jab", kind: "jab" },
-        { name: "Fur N Claw", act: "furClaw", pose: "G_jab", kind: "claw", deep: 60 },
+        { name: "Fur N Claw", pick: [{ act: "furClaw", pose: "G_jab", kind: "claw", deep: 60 }, { act: "petti", pose: "G_jab", kind: "jab" }] },
         { name: "Metal Twist", act: "metalTwist", pose: "G_mic", kind: "bass" },
+        { name: "Metal Twist", act: "metalTwist", pose: "G_mic", kind: "bass", loud: true },
         { name: "Metal Twist", act: "metalTwist", pose: "G_mic", kind: "bass", loud: true },
         { name: "Uppercut", pose: "G_upper", kind: "upper", deep: 40, y: -470, arc: [70, -80, 320], hop: true },
         { name: "Closed Casket", pose: "G_heavy", kind: "spike", deep: 70, arc: [-140, 45, 370], lift: 330 }
@@ -2205,7 +2208,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     }
   }
   function resolve(t, side, flags) {
-    const out5 = { waves: 0, attack: 0, n: 0, reactors: 0, shells: 0, pins: 0, freed: 0, smashed: 0, first: null };
+    const out5 = { sick: 1, waves: 0, attack: 0, n: 0, reactors: 0, shells: 0, pins: 0, freed: 0, smashed: 0, first: null };
     for (; ; ) {
       settle(t, side, flags, false);
       const gs = groups(t), made = flags.fusion ? fuse(t, gs) : [], full2 = ready(gs);
@@ -2215,7 +2218,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (full2.length) {
         b = burst(t, gs, full2, flags);
         out5.waves++;
-        out5.attack += waveAttack(b.n, b.reactors, out5.waves) * (b.eaten.length ? -1 : 1);
+        if (b.eaten.length) out5.sick = -1;
+        out5.attack += waveAttack(b.n, b.reactors, out5.waves) * out5.sick;
         out5.n += b.n;
         out5.shells += b.shells.length;
         out5.pins += b.pins.length;
@@ -2539,7 +2543,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var TICK = 1e3 / 60;
   var Board = class {
     constructor(side, level) {
-      Object.assign(this, { side, level, primedTrick: 0, hurt: 0, tank: emptyTank(), spat: 0, booted: 0, pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, director: false, film: 0, takes: [], encore: 0, witch: false, prowl: 0, prowlOn: false, cat: null, paw: 0, pawT: -1, scared: 0, perch: 0, perchOn: 0, spooked: 0, metal: false, pigsOn: false, brood: false, eggsOn: false, warm: -1, volt: 0, glitch: 0, glitchOn: false, elec: false, charge: 0, live: 1, dark: 0, rally: false, blade: null, bladeIn: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, size: 0, fused: 0, broke: 0, input: { soft: false } });
+      Object.assign(this, { side, level, primedTrick: 0, sick: false, hurt: 0, tank: emptyTank(), spat: 0, booted: 0, pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, director: false, film: 0, takes: [], encore: 0, witch: false, prowl: 0, prowlOn: false, cat: null, paw: 0, pawT: -1, scared: 0, perch: 0, perchOn: 0, spooked: 0, metal: false, pigsOn: false, brood: false, eggsOn: false, warm: -1, volt: 0, glitch: 0, glitchOn: false, elec: false, charge: 0, live: 1, dark: 0, rally: false, blade: null, bladeIn: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, size: 0, fused: 0, broke: 0, input: { soft: false } });
     }
     link(bus2, seq, flags) {
       for (const [k, v] of [["bus", bus2], ["seq", seq], ["flags", flags]]) Object.defineProperty(this, k, { value: v, configurable: true, writable: true });
@@ -2654,6 +2658,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.chain = 0;
       this.turnAttack = this.turnGems = this.bite = this.swung = this.needle = this.broke = this.size = this.fused = 0;
       this.exploded = [];
+      this.sick = false;
       if (this.elec) this.live = this.charge > 0 ? 1 : 0;
       this.emit("PIECE_LOCK", { cells: pairCells(p), strength: fallen, ids });
       for (const o of open2) this.emit("SHELL_OPEN", { color: o.c, pos: [o.k % W, o.k / W | 0], i: o.i });
@@ -2768,7 +2773,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.bursts += b.n;
       this.turnGems += b.n;
       const hit = waveAttack(b.n, b.reactors, this.chain);
-      if (!b.eaten.length) this.turnAttack += hit;
+      if (b.eaten.length) this.sick = true;
+      if (!this.sick) this.turnAttack += hit;
       this.score += waveScore(b.n, b.shells.length, b.reactors, this.chain);
       const xy = (k) => [k % W, k / W | 0];
       for (const G of b.groups) {
@@ -2791,7 +2797,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       }
       if (this.chop) this.rip();
       if (this.foe?.film) this.foe.cutTake();
-      if (b.eaten.length || b.loose.length) this.fruited(b, hit);
+      if (this.sick || b.loose.length) this.fruited(b, hit);
       if (b.pins.length) this.yank(b);
       if (this.hex && this.foe) this.prick(b.groups.flatMap((G) => G.cells.map((o) => o.k)));
       for (const s of b.shells) this.emit("SHELL_BREAK", { color: s.c, pos: xy(s.k), i: s.i });
@@ -2839,6 +2845,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       return CFG.near.size - this.primedTrick;
     }
     // the chain that brings the trick right now
+    get reach() {
+      return this.chain + (this.fused > 1 ? 1 : 0);
+    }
+    // how far this turn got: the chain, and two Reactors count as one more
     fixHer() {
       this.hurt = 0;
       this.spat = 1;
@@ -2960,10 +2970,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     fruited(b, hit) {
       const f = this.foe, xy = (k) => [k % W, k / W | 0];
       if (!f) return;
-      if (b.eaten.length) {
+      if (this.sick) {
         const n = Math.max(1, Math.round(hit * CFG.fruit.venom));
         f.venom += n;
-        this.emit("FRUIT_BITE", { cells: b.eaten.map(xy), strength: n });
+        if (b.eaten.length) this.emit("FRUIT_BITE", { cells: b.eaten.map(xy), strength: n });
       }
       if (b.loose.length) this.emit("FRUIT_DROP", { cells: b.loose.map(xy), strength: b.loose.length });
       if (f.fruit && !this.apples()) {
@@ -3350,7 +3360,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         this.bite = 0;
       }
       if (this.foe && (this.saws || this.eve || this.hexer || this.director || this.witch || this.goth || this.metal || this.elec || this.brood)) {
-        const s = this.size + (this.fused > 1 ? 1 : 0), N = CFG.near;
+        const s = this.reach, N = CFG.near;
         if (s >= this.need) {
           this.primedTrick = 0;
           if (this.saws) this.chopShop();
@@ -5929,7 +5939,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         if (this.who(d.side)) v.pop(d.side, d.strength > 1 ? d.strength + " PIGS LOOSE!" : "PIG LOOSE!", "You got your gem back", FREE, 5);
       });
       bus2.on("VOLT", (d) => {
-        if (this.who(d.side)) v.pop(d.side, "VOLT!", "Your 6 chain is Glitch while he lasts", V4, 7);
+        if (this.who(d.side)) v.pop(d.side, "VOLT!", "Your 4 chain is Glitch while he lasts", V4, 7);
         else v.feed("Volt woke up", "#e6c8ff");
       });
       bus2.on("GLITCH", (d) => {
@@ -7873,7 +7883,7 @@ void main(){
         if (T2 && this.own(d.side)) this.pop(d.side, "WARMED UP!", d.strength + " chain: " + T2, { css: "#c06bff", light: "#f0d8ff" }, 5);
       });
       bus2.on("CHAIN", (d) => {
-        const P2 = PAL[d.color], n = d.n + " crystals", B = this.m?.boards[d.side], T2 = this.trick?.(d.side), left = T2 && B ? B.need - B.size - (B.fused > 1 ? 1 : 0) : 9, near = left > 3 ? null : left > 0 ? left + " more: " + T2 : T2;
+        const P2 = PAL[d.color], n = d.n + " crystals", B = this.m?.boards[d.side], T2 = this.trick?.(d.side), left = T2 && B ? B.need - B.reach : 9, near = left > 3 ? null : left > 0 ? left + " more: " + T2 : T2;
         if (d.reactors) this.pop(d.side, "REACTOR BURST!", d.chain > 1 && near ? near : d.chain > 1 ? d.chain + " chain" : n, P2, 5);
         else if (d.chain > 1) this.pop(d.side, d.chain + " CHAIN!", near && d.chain < 8 ? near : d.chain > 9 ? "Never ending" : d.chain > 5 ? "Total carnage" : d.chain > 3 ? "Toxic massacre" : d.chain > 2 ? "Bloodbath" : "Double splatter", P2, 4);
         else if (this.own(d.side)) this.pop(d.side, d.n > 6 ? "GUTTED!" : d.n > 4 ? "SPLATTER!" : "BURST!", n, P2, 3);
@@ -7992,7 +8002,7 @@ void main(){
             const [X, Y, s] = this.xy(d.side, p);
             for (let i = 0; i < 10; i++) this.streams.push({ x0: X, y0: Y, x1: f.x + (Math.random() - 0.5) * 20, y1: f.y - f.h * 0.6, up: 60 + Math.random() * 80, c: 1, r: s * 0.24, t: -i * 0.02, life: 0.5 });
           }
-          if (who(d)) this.pop(d.side, "POISONED!", "That burst hits you for " + d.strength, V7, 7);
+          if (who(d)) this.pop(d.side, "POISONED!", "This whole chain now hits you", V7, 7);
           else this.pop(1 - d.side, "THEY BIT IT!", "+" + d.strength + " attack for you", V7, 7);
         });
         bus2.on("FRUIT_DROP", (d) => {
@@ -10844,7 +10854,7 @@ void main(){
     { name: "Aftertaste", goal: ["BURST", "RESIDUE_PICKUP"], text: "Burst the ambers. They leave a droplet behind for one turn. Land your next crystal on it for +8.", done: "Your last burst fed your next move.", rows: ["YYY.RG"], pairs: [[["Y", 25], ["B", 22]], [["B", 22], ["R", 22]], [["Y", 25], ["G", 22]], [["Y", 25], ["G", 22]]] },
     { name: "Capsules", goal: ["SHELL_BREAK"], text: "Rivals send sealed capsules. They open after three turns, or break at once when you burst beside them.", done: "Broken capsules cannot bury you.", rows: ["rgb...", "BBB.RY"], pairs: [[["B", 25], ["R", 22]], [["B", 25], ["Y", 22]], [["B", 25], ["G", 22]]] },
     { name: "Block", goal: ["ATTACK_CANCEL"], pending: 1, text: "A capsule is on its way: see the red counter on your tank. Burst the blues before it drops and your burst cancels it.", done: "Blocked. What you do not need for blocking hits your rival.", rows: ["BBB.RG"], pairs: [[["B", 25], ["R", 22]], [["B", 25], ["Y", 22]], [["B", 25], ["G", 22]]] },
-    { name: "Freak Meter", goal: ["FREAKOUT_100"], meter: 86, text: "Every pair fills the Freak Meter and every burst fills it faster. Yours is nearly full. Burst the greens and watch the stage.", done: "That is your monster move. You are ready for a real fight.", rows: ["GGG.RB"], pairs: [[["G", 25], ["R", 22]], [["G", 25], ["Y", 22]], [["G", 25], ["B", 22]]] }
+    { name: "Freak Meter", goal: ["FREAKOUT_100"], meter: 90, text: "Every pair fills the Freak Meter and every burst fills it faster. Yours is nearly full. Burst the greens and watch the stage.", done: "That is your monster move. You are ready for a real fight.", rows: ["GGG.RB"], pairs: [[["G", 25], ["R", 22]], [["G", 25], ["Y", 22]], [["G", 25], ["B", 22]]] }
   ];
 
   // src/volt.js
@@ -12594,7 +12604,7 @@ void main(){
         this.hit(v, kind, { by: a, p: Math.min(1.3, 0.75 + i * 0.06), dir: a.dir, hold: true });
         this.verse?.beat(l.side);
       });
-      const G = k > 6 && (this.volted(a) ? ["Overload", "overload", 2.9] : R.grands ? R.grands[a.gn = ((a.gn ?? -1) + 1) % R.grands.length] : R.grand), end = () => {
+      const G = k >= CFG.near.big && (this.volted(a) ? ["Overload", "overload", 2.9] : R.grands ? R.grands[a.gn = ((a.gn ?? -1) + 1) % R.grands.length] : R.grand), end = () => {
         if (G) {
           this.up(v);
           this.superMove(l.side, 0, G);
@@ -12644,8 +12654,9 @@ void main(){
       }
     }
     strike(side, k, p, big) {
-      const a = this.a[side], v = this.a[1 - side], M = ROSTER[a.w].moves[k - 1];
+      const a = this.a[side], v = this.a[1 - side], M0 = ROSTER[a.w].moves[k - 1];
       if (a.out || v.out || this.super >= 0) return;
+      const M = M0.pick ? { ...M0, ...M0.pick[(a.hits = (a.hits || 0) + 1) % M0.pick.length] } : M0;
       this.up(a);
       a.act = 0.5;
       this.front = side;
@@ -12656,7 +12667,7 @@ void main(){
       }
       if (k > 2) this.title(M.name, a, big || M.loud);
       if (M.act) return this[M.act](a, v, p);
-      const { pose, kind, deep = 30, arc, y, f, saw } = M.pick ? { ...M, ...M.pick[(a.hits = (a.hits || 0) + 1) % M.pick.length] } : M;
+      const { pose, kind, deep = 30, arc, y, f, saw } = M;
       if (M.lift) v.y = Math.min(v.y, -M.lift);
       this.reach(a, v, pose, deep);
       this.put(a, pose, 0.34);
@@ -17629,6 +17640,7 @@ void main(){
     return e;
   };
   var num2 = (n) => Math.round(n).toLocaleString("en-US");
+  var TRICK = { L: "His rooster blocks the column they need most", F: "Saws their tank in half and swaps the sides", S: "Poison apples that burst on whoever uses them", R: "Pins their gems in mid-air", C: "Films your attacks, then sends them again", O: "Her cat swats their gems away", G: "Four of their gems become pig cops", V: "Lights off in their tank", K: "Eggs that hatch and eat their gems" };
   var ABOUT = { L: { tag: "Brings a live cock to a fist fight", finish: "Chopped in half" }, F: { tag: "Never met a problem a chainsaw could not solve", finish: "Sawed in half" }, S: { tag: "Turn it up, then get out of the road", finish: "Run over with the Jeep" }, R: { tag: "Something under the bed does what she says", finish: "Dragged under" }, C: { tag: "The Gorefather. Leader of LSP. Nobody leaves the plaza", finish: "Final cut" }, O: { tag: "Sweet voice, sharp claws, and she never travels without gasoline", finish: "Burned to the bone" }, G: { tag: "Rapper up top, metal underneath, and something worse under the floor", finish: "The G8WAY" }, K: { tag: "He was only ever holding that microphone for Lyonz. Now he wants the whole show", finish: "Headless chicken" }, V: { tag: "What G8WAYY turns into. He runs on a battery: hits hardest while it lasts, and bursting gems charges it", finish: "Ashes" } };
   var Screens = class {
     constructor(fight2, set2, sfx2) {
@@ -17648,6 +17660,28 @@ void main(){
       c.setAttribute("aria-hidden", "true");
       box.replaceChildren(c);
       return c;
+    }
+    // ---- the move list on the pause screen: what each chain does ----
+    moves(sides) {
+      $("p-moves").replaceChildren(...sides.map((i) => {
+        const a = this.fight.a[i], R = ROSTER[a.w], box = el2("div", "ml"), M = (n) => R.moves[n - 1].name, row = (k, n, how = "", hot2 = false) => {
+          const r = el2("span", "mv" + (hot2 ? " hot" : ""));
+          r.append(el2("i", "", k), el2("em", "", n));
+          if (how) r.append(el2("small", "", how));
+          box.append(r);
+        }, volt = a.w === "G";
+        box.append(el2("h2", "", `${R.name}'s moves`));
+        row("Chain 1", M(1));
+        row("Chain 2", M(2));
+        row("Chain 3", M(3), "Warms up the trick: a 3 is enough next time");
+        row("Chain 4 or 5", R.six.replace("!", ""), TRICK[a.w], true);
+        row("Chain 6 and up", R.grands ? R.grands.map((g2) => g2[0]).join(" or ") : R.grand[0], "The trick first, then the big scene", true);
+        row("Full Freak Meter", R.superName, "Bursts fill it fastest");
+        if (volt) row("Near the top", "Volt", "For five turns your 4 chain is Glitch: it hides their next gems");
+        if (R.hit) row("Hit enough", R.hit.replace("!", ""), "She melts your junk, then ruins their best gems");
+        row("Win the match", ABOUT[a.w].finish);
+        return box;
+      }));
     }
     // ---- pick your fighter ----
     select(kind) {
@@ -17693,7 +17727,7 @@ void main(){
         b.setAttribute("aria-pressed", on);
         if (!b.classList.contains("locked")) this.art(b.querySelector(".art"), on ? k + "_laugh" : ROSTER[k].idle);
       }
-      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (SHE(w) ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". Hit him enough and the Goth Girl steps in: she fixes his tank and ruins theirs." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "C" ? ". Films his attacks and plays them back. His logo gems drop a saw blade in their tank." : "") + (w === "O" ? ". Her black cat walks on their stack and swats their gems away. Her logo gems drop a saw blade in their tank." : "") + (w === "G" ? ". Rolls their gems up as pig cops. Close to the top, Volt takes over and hides their next gems." : "") + (w === "V" ? ". Turns the lights off in their tank." : "") + (w === "K" ? ". Lays rotten eggs in their tank. What hatches eats their gems." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["Special", R.moves[R.special - 1].name], ["Freak Meter", R.superName], ...R.hit ? [["7+ chain", R.grand[0]], ["When hit", R.hit]] : [["6 chain", R.six || R.grand?.[0] || "Coming soon"]], ["Finisher", ABOUT[w].finish]].map(([k, v]) => {
+      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (SHE(w) ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". Hit him enough and the Goth Girl steps in: she fixes his tank and ruins theirs." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "C" ? ". Films his attacks and plays them back. His logo gems drop a saw blade in their tank." : "") + (w === "O" ? ". Her black cat walks on their stack and swats their gems away. Her logo gems drop a saw blade in their tank." : "") + (w === "G" ? ". Rolls their gems up as pig cops. Close to the top, Volt takes over and hides their next gems." : "") + (w === "V" ? ". Turns the lights off in their tank." : "") + (w === "K" ? ". Lays rotten eggs in their tank. What hatches eats their gems." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["4 chain", R.six], ["6+ chain", R.grand[0]], ["Freak Meter", R.superName], ...R.hit ? [["When hit", R.hit]] : [], ["Finisher", ABOUT[w].finish]].map(([k, v]) => {
         const r = el2("span", "mv");
         r.append(el2("i", "", k), el2("em", "", v));
         return r;
@@ -18371,6 +18405,7 @@ void main(){
     if (mode !== "play" || match.over) return;
     mode = "pause";
     audio.play("ui");
+    screens.moves(lesson >= 0 ? [] : match.players[1] === "human" ? [0, 1] : [0]);
     show("pause");
   }
   function result() {
@@ -18545,8 +18580,8 @@ void main(){
       show("home");
     },
     settings: () => settings(mode === "pause" ? "pause" : "home"),
-    how: () => {
-      back = "learn";
+    how: (from) => {
+      back = from || "learn";
       show("how");
     },
     back: () => show(back),
