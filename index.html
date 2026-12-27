@@ -9017,6 +9017,7 @@ void main(){
       }
       this.club.draw(x, dt, human2(1), (c) => this.gemPic(c));
       this.mood?.draw(x, this.L.arena, dt, this.t, this.club.beat, [0.5, 1, 1.4][this.set.fx] * (this.eco || 1));
+      this.sparkle(dt);
       if (this.stage) this.stage(x, this.L.arena, m, this.t);
       this.hud(m, dt, human2);
       if (m.tape) this.deck?.draw(x, dt);
@@ -10143,9 +10144,18 @@ void main(){
         }
       });
     }
-    effects(dt) {
-      const x = this.x, keep = (p) => (p.t += dt) < p.life;
+    // rings, streams, shards, skulls and fireworks. Over the tanks they are in front of everything; where the fighters stand they pass behind them and their speech bubbles
+    sparkle(dt, front) {
+      const x = this.x, keep = (p) => (p.t += dt) < p.life, A = this.L.arena;
       x.save();
+      x.beginPath();
+      if (front) x.rect(0, 0, this.W, this.H);
+      if (A.band) x.rect(0, 0, this.W, A.y + A.h);
+      else {
+        x.rect(A.x, A.y, A.w, A.h);
+        for (const n of this.L.next) if (n) x.rect(n.x, n.y, n.w, n.h);
+      }
+      if (front || !this.finale) x.clip("evenodd");
       x.globalCompositeOperation = "lighter";
       this.rings = this.rings.filter(keep);
       for (const r of this.rings) {
@@ -10195,7 +10205,7 @@ void main(){
         x.globalCompositeOperation = p.kind === 2 ? "lighter" : "source-over";
         x.globalAlpha = p.soft ? Math.sin(k * Math.PI) : Math.min(1, (1 - k) * 2.2);
         if (p.kind === 1) {
-          const st = clamp12(Math.hypot(p.vx, p.vy) * 11e-4, 0, 0.7), a2 = Math.atan2(p.vy, p.vx), c = Math.cos(a2) * d, q = Math.sin(a2) * d;
+          const st = clamp12(Math.hypot(p.vx, p.vy) * 11e-4, 0, 0.7), a = Math.atan2(p.vy, p.vx), c = Math.cos(a) * d, q = Math.sin(a) * d;
           x.setTransform(c * (1 + st), q * (1 + st), -q, c, p.x * d, p.y * d);
           x.drawImage(this.bead[p.c], -p.r, -p.r, p.r * 2, p.r * 2);
         } else {
@@ -10211,6 +10221,11 @@ void main(){
         }
       }
       x.restore();
+      x.globalAlpha = 1;
+    }
+    effects(dt) {
+      if (!this.finale) this.sparkle(0, true);
+      const x = this.x, keep = (p) => (p.t += dt) < p.life;
       this.tags = this.tags.filter(keep);
       this.tags.forEach((g2, i) => {
         if (g2.t < 0) return;
