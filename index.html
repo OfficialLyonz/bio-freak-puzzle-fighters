@@ -19646,6 +19646,7 @@ void main(){
         if (last2 && this.midway.side === side && (this.midway.one ? this.midway.t < 3 : this.midway.len > 20) && !this.fast) return this.promote();
         this.endScene(true);
       }
+      this.talk = null;
       this.q = [];
       this.props = [];
       this.room = this.cam = null;
@@ -23766,6 +23767,7 @@ void main(){
       const b = match.boards[0];
       $2("special").classList.toggle("ready", b.meter >= 50 && !b.wants);
     }
+    if (view.finale && !$2("toast").hidden) $2("toast").hidden = true;
     if (medals.length && mode === "play" && match.phase === "fight" && !view.bigMove && !view.holding && $2("toast").hidden) screens.toast(medals.shift());
     else if (mode === "home") medals.length = 0;
     fight.hype = solo() ? hype : null;
