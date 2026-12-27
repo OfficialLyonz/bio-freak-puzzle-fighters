@@ -226,7 +226,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <main id="panel" hidden><div id="no-full" hidden><span id="nf-text">Full screen is blocked on this page. Turn your phone sideways for the biggest view.</span></div>
 <section id="s-home"><h1>Bio Freak Puzzle Fighters</h1><p>Fill the glass. Fuse it. Burst it all over your rival.</p>
 <button data-do="tapein" id="h-cursed" class="dare" hidden></button><button data-do="beat" id="h-beat" class="dare" hidden></button><button class="main" data-do="run" id="h-run">Start the run</button>
-<div class="two"><button data-do="play" class="vsai">1 v AI</button><button data-do="two" class="vs1">1 v 1</button><button data-do="tower" id="h-tower" class="wide twr">Tournament Tower</button><button data-do="tape" id="h-tape" class="wide tap" hidden>The Cursed Tape</button><button data-do="learn" id="h-learn">How to play</button><button data-do="trophies" id="h-troph">Trophies</button><button data-do="settings">Settings</button><button id="turn">Play sideways</button><button data-full>Full screen</button><button data-do="newrun" id="h-new" class="wide" hidden>Start a new run</button></div>
+<div class="two"><button data-do="play" class="vsai">1 v AI</button><button data-do="two" class="vs1">1 v 1</button><button data-do="tower" id="h-tower" class="wide twr">Tournament Tower</button><button data-do="tape" id="h-tape" class="wide tap">The Cursed Tape</button><button data-do="learn" id="h-learn">How to play</button><button data-do="trophies" id="h-troph">Trophies</button><button data-do="settings">Settings</button><button id="turn">Play sideways</button><button data-full>Full screen</button><button data-do="newrun" id="h-new" class="wide" hidden>Start a new run</button></div>
 <fieldset class="trio"><legend>Touch controls</legend><label><input type="radio" name="ctl" id="ct-buttons" value="buttons"><span>Buttons</span></label><label><input type="radio" name="ctl" id="ct-slim" value="slim"><span>Slim</span></label><label><input type="radio" name="ctl" id="ct-swipe" value="swipe"><span>Swipe</span></label></fieldset></section>
 <section id="s-select" hidden><h1 id="sel-title">Pick your fighter</h1><p id="sel-note"></p><div id="sel-tower" hidden><fieldset><legend>Which tower</legend><label><input type="radio" name="tower" id="tk-low" value="low"><span>Short<small>5 floors</small></span></label><label><input type="radio" name="tower" id="tk-freak" value="freak"><span>Freak<small>8 floors</small></span></label><label><input type="radio" name="tower" id="tk-endless" value="endless"><span>No Way Out<small>Endless</small></span></label></fieldset><p id="tw-how"></p></div><div id="sel-cards"></div><div id="sel-info" aria-live="polite"></div><div id="sel-star"><button data-do="mastery" id="sel-master"><span id="sel-stars" role="img"></span> Mastery</button><button data-do="outfit" id="sel-skin" hidden></button></div><div id="sel-foe"><b id="foe-name">Rival</b><div id="foe-list"></div></div><div id="sel-pads" hidden><span><b>P1</b> <em id="pad-0"></em></span><span><b>P2</b> <em id="pad-1"></em></span><button id="pad-swap">Swap</button></div><div id="sel-level"><fieldset class="four"><legend>How tough</legend><label><input type="radio" name="level" id="lv-easy" value="easy"><span>Easy</span></label><label><input type="radio" name="level" id="lv-normal" value="normal"><span>Normal</span></label><label><input type="radio" name="level" id="lv-hard" value="hard"><span>Hard</span></label><label><input type="radio" name="level" id="lv-freak" value="freak"><span>Freak</span></label></fieldset></div><button class="main" data-do="go" id="sel-go">Fight</button><button data-do="home">Back</button></section>
 <section id="s-vs" hidden><p id="vs-top"></p><h1 id="vs-title"></h1><p id="vs-line"></p><div class="ring"><div class="side a"><div id="vs-a"></div><b id="vs-an"></b></div><strong>VS</strong><div class="side b"><div id="vs-b"></div><b id="vs-bn"></b></div></div><button data-do="skipvs" class="main">Fight</button></section>
@@ -244,7 +244,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <p>You never control the fighters. Your gems do: every burst throws a move, and it lands when your capsules reach the rival's tank. Cancel an attack and your fighter blocks it. Longer chains bring out the cock, the chainsaw, the boombox and the claw, every 10,000 points or a jackpot adds a special, and a full Freak Meter adds the monster move. Wounds follow your tank: they pile up as it fills and heal as you clear it.</p>
 <p><b>The rap battle.</b> Whoever has the mic hears their song. The mic goes to whoever is winning. If it is not you, one of your gems will soon carry a spinning record: burst it and you steal the mic for 15 seconds, even when you are losing. Burst it in a turn that chains 3 or more and it also skips to your other song and your attacks hit 25% harder while it spins. Then your rival gets a record to steal it back. You never get one while your own song is playing.</p>
 <p id="hits-how"><b>Chain or hits?</b> Your chain is how many bursts in a row you get from one drop, and it is what brings out the tricks: chain 4 and your fighter messes with the rival's tank. The chain pop-up counts down to it. Close but not enough? A 3 chain warms the trick up, and the next one only takes a 3. Once it comes out, it is back to 4. The big HITS number in the fight only counts punches landing.</p>
-<p id="seven-how"><b>A 6 chain and up.</b> Freakshow, Lilith, Razakel, SCUM and Smallz One play their trick first, then end the combo with their big scene: Let the Chainsaw Sing, Dancing in the Bloodsplatter, Stitch for Stitch, Basement Hell or Still Burning. Volt turns the lights off, then it is the Electric Chair. The Cock lays his eggs, then calls the whole coop in for the Pecking Order. G8WAYY rolls up his pigs, then takes turns between Sweetheart and Wall of Death. For Lyonz it is Chickenheads: a big rooster mask goes on your rival's head and he beats them up.</p>
+<p id="seven-how"><b>A 6 chain, or 16 crystals in one combo.</b> Now it gets ugly: the two finishers and the big scene take turns, right in the middle of the fight. Whoever got finished drops back in for more, unless that was match point. The big scenes: Freakshow, Lilith, Razakel, SCUM and Smallz One play their trick first, then end the combo with their big scene: Let the Chainsaw Sing, Dancing in the Bloodsplatter, Stitch for Stitch, Basement Hell or Still Burning. Volt turns the lights off, then it is the Electric Chair. The Cock lays his eggs, then calls the whole coop in for the Pecking Order. G8WAYY rolls up his pigs, then takes turns between Sweetheart and Wall of Death. For Lyonz it is Chickenheads: a big rooster mask goes on your rival's head and he beats them up.</p>
 <p id="film-how"><b>Take Two! (SCUM only).</b> His trick: chain 4 or more and his camera starts rolling on the rival for 12 seconds, that combo included. Every attack he sends is caught on tape. When the camera stops, the tape plays and it all goes out again at half strength, up to 12 capsules. Being filmed? Every burst you make ruins his newest take, so keep bursting until the tape is empty.</p>
 <p id="luck-how"><b>Bad Luck! (Smallz One only).</b> Her trick: chain 4 or more and her black cat jumps up on top of the rival's crystals for 12 seconds. After every pair, it swats up to two loose gems off the top and into the next column, away from their own color. Got the cat? Burst the gem it stands on, or one right beside it, and it runs for its life.</p>
 <p id="pin-how"><b>Pin Cushion! (Razakel only).</b> Her trick: chain 4 or more and the rival's tank becomes her voodoo doll for 12 seconds. The spots she just burst get pinned over there, and every new burst of hers pins the same spots again. A pinned gem hangs in the air and cannot join a Reactor, so holes open up under it. Way out: burst a pinned gem to pull the pin and throw it back for +1 attack. When time runs out, the pins drop and everything falls.</p>
@@ -273,7 +273,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <fieldset><legend>Effects</legend><label><input type="radio" name="fx" id="fx-0" value="0"><span>Low</span></label><label><input type="radio" name="fx" id="fx-1" value="1"><span>Normal</span></label><label><input type="radio" name="fx" id="fx-2" value="2"><span>High</span></label></fieldset>
 <label class="opt"><input type="checkbox" id="o-calm"><span>Reduced motion and flashes</span></label><label class="opt"><input type="checkbox" id="o-shake"><span>Impact shake</span></label><label class="opt"><input type="checkbox" id="o-ghost"><span>Landing outline</span></label><label class="opt"><input type="checkbox" id="o-preview"><span>Reaction preview and Reactor spots</span></label><label class="opt"><input type="checkbox" id="o-words"><span>Callouts</span></label><label class="opt"><input type="checkbox" id="o-gore"><span>Blood and wounds</span></label><label class="opt"><input type="checkbox" id="o-marks"><span>Colour letters on crystals</span></label>
 <button data-do="lab">Gem physics lab</button><details><summary>Lab switches (next match)</summary><label class="opt"><input type="checkbox" id="f-roll"><span>Crystals roll into gaps</span></label><label class="opt"><input type="checkbox" id="f-fusion"><span>Reactor Fusion</span></label><label class="opt"><input type="checkbox" id="f-splash"><span>Toxic Splash</span></label><label class="opt"><input type="checkbox" id="f-residue"><span>Toxic Aftertaste</span></label><label class="opt"><input type="checkbox" id="f-reels"><span>Blood Reels</span></label><label class="opt"><input type="checkbox" id="f-contamination"><span>Sealed capsules</span></label></details></section>
-</main><p id="load">Filling the glass</p><script>window.FIGHT_PACKS={"C_air":"C-poses","C_air1":"C-wounds-1","C_air2":"C-wounds-2","C_air3":"C-wounds-3","C_angry":"C-poses","C_angry1":"C-wounds-1","C_angry2":"C-wounds-2","C_angry3":"C-wounds-3","C_beaten":"C-poses","C_beaten1":"C-wounds-1","C_beaten2":"C-wounds-2","C_beaten3":"C-wounds-3","C_block":"C-poses","C_block1":"C-wounds-1","C_block2":"C-wounds-2","C_block3":"C-wounds-3","C_bottle":"C-poses","C_bottle1":"C-wounds-1","C_bottle2":"C-wounds-2","C_bottle3":"C-wounds-3","C_calm":"menu","C_calm1":"C-wounds-1","C_calm2":"C-wounds-2","C_calm3":"C-wounds-3","C_chamber":"C-poses","C_chamber1":"C-wounds-1","C_chamber2":"C-wounds-2","C_chamber3":"C-wounds-3","C_clap":"C-poses","C_clap1":"C-wounds-1","C_clap2":"C-wounds-2","C_clap3":"C-wounds-3","C_film":"C-poses","C_film1":"C-wounds-1","C_film2":"C-wounds-2","C_film3":"C-wounds-3","C_flat":"C-poses","C_flat1":"C-wounds-1","C_flat2":"C-wounds-2","C_flat3":"C-wounds-3","C_furious":"C-poses","C_furious1":"C-wounds-1","C_furious2":"C-wounds-2","C_furious3":"C-wounds-3","C_heavy":"C-poses","C_heavy1":"C-wounds-1","C_heavy2":"C-wounds-2","C_heavy3":"C-wounds-3","C_hit":"C-poses","C_hit1":"C-wounds-1","C_hit2":"C-wounds-2","C_hit3":"C-wounds-3","C_jab":"C-poses","C_jab1":"C-wounds-1","C_jab2":"C-wounds-2","C_jab3":"C-wounds-3","C_khigh":"C-poses","C_khigh1":"C-wounds-1","C_khigh2":"C-wounds-2","C_khigh3":"C-wounds-3","C_kick":"C-poses","C_kick1":"C-wounds-1","C_kick2":"C-wounds-2","C_kick3":"C-wounds-3","C_klow":"C-poses","C_klow1":"C-wounds-1","C_klow2":"C-wounds-2","C_klow3":"C-wounds-3","C_kneel":"C-poses","C_kneel1":"C-wounds-1","C_kneel2":"C-wounds-2","C_kneel3":"C-wounds-3","C_kslash":"C-poses","C_kslash1":"C-wounds-1","C_kslash2":"C-wounds-2","C_kslash3":"C-wounds-3","C_kstab":"C-poses","C_kstab1":"C-wounds-1","C_kstab2":"C-wounds-2","C_kstab3":"C-wounds-3","C_kup":"C-poses","C_kup1":"C-wounds-1","C_kup2":"C-wounds-2","C_kup3":"C-wounds-3","C_laugh":"menu","C_laugh1":"C-wounds-1","C_laugh2":"C-wounds-2","C_laugh3":"C-wounds-3","C_round":"C-poses","C_round1":"C-wounds-1","C_round2":"C-wounds-2","C_round3":"C-wounds-3","C_sad":"C-poses","C_sad1":"C-wounds-1","C_sad2":"C-wounds-2","C_sad3":"C-wounds-3","C_slate":"C-poses","C_slate1":"C-wounds-1","C_slate2":"C-wounds-2","C_slate3":"C-wounds-3","C_stressed":"C-poses","C_stressed1":"C-wounds-1","C_stressed2":"C-wounds-2","C_stressed3":"C-wounds-3","C_tired":"C-poses","C_tired1":"C-wounds-1","C_tired2":"C-wounds-2","C_tired3":"C-wounds-3","C_upper":"C-poses","C_upper1":"C-wounds-1","C_upper2":"C-wounds-2","C_upper3":"C-wounds-3","C_windup":"C-poses","C_windup1":"C-wounds-1","C_windup2":"C-wounds-2","C_windup3":"C-wounds-3","F_angry":"F-poses","F_angry1":"F-wounds-1","F_angry2":"F-wounds-2","F_angry3":"F-wounds-3","F_beaten":"F-poses","F_beaten1":"F-wounds-1","F_beaten2":"F-wounds-2","F_beaten3":"F-wounds-3","F_boot":"F-poses","F_boot1":"F-wounds-1","F_boot2":"F-wounds-2","F_boot3":"F-wounds-3","F_calm2":"menu","F_calm21":"F-wounds-1","F_calm22":"F-wounds-2","F_calm23":"F-wounds-3","F_carve":"F-poses","F_carve1":"F-wounds-1","F_carve2":"F-wounds-2","F_carve3":"F-wounds-3","F_cord":"F-poses","F_cord1":"F-wounds-1","F_cord2":"F-wounds-2","F_cord3":"F-wounds-3","F_furious":"F-poses","F_furious1":"F-wounds-1","F_furious2":"F-wounds-2","F_furious3":"F-wounds-3","F_hit":"F-poses","F_hit1":"F-wounds-1","F_hit2":"F-wounds-2","F_hit3":"F-wounds-3","F_laugh":"menu","F_laugh1":"F-wounds-1","F_laugh2":"F-wounds-2","F_laugh3":"F-wounds-3","F_over":"F-poses","F_over1":"F-wounds-1","F_over2":"F-wounds-2","F_over3":"F-wounds-3","F_point":"F-poses","F_point1":"F-wounds-1","F_point2":"F-wounds-2","F_point3":"F-wounds-3","F_proud":"menu","F_proud1":"F-wounds-1","F_proud2":"F-wounds-2","F_proud3":"F-wounds-3","F_roar":"F-poses","F_roar1":"F-wounds-1","F_roar2":"F-wounds-2","F_roar3":"F-wounds-3","F_sad":"F-poses","F_sad1":"F-wounds-1","F_sad2":"F-wounds-2","F_sad3":"F-wounds-3","F_saw":"F-poses","F_saw1":"F-wounds-1","F_saw2":"F-wounds-2","F_saw3":"F-wounds-3","F_shove":"F-poses","F_shove1":"F-wounds-1","F_shove2":"F-wounds-2","F_shove3":"F-wounds-3","F_staple":"F-poses","F_staple1":"F-wounds-1","F_staple2":"F-wounds-2","F_staple3":"F-wounds-3","F_stressed":"F-poses","F_stressed1":"F-wounds-1","F_stressed2":"F-wounds-2","F_stressed3":"F-wounds-3","F_tired":"F-poses","F_tired1":"F-wounds-1","F_tired2":"F-wounds-2","F_tired3":"F-wounds-3","G_air":"G-poses","G_air1":"G-wounds-1","G_air2":"G-wounds-2","G_air3":"G-wounds-3","G_angry":"G-poses","G_angry1":"G-wounds-1","G_angry2":"G-wounds-2","G_angry3":"G-wounds-3","G_beaten":"G-poses","G_beaten1":"G-wounds-1","G_beaten2":"G-wounds-2","G_beaten3":"G-wounds-3","G_block":"G-poses","G_block1":"G-wounds-1","G_block2":"G-wounds-2","G_block3":"G-wounds-3","G_calm":"menu","G_calm1":"G-wounds-1","G_calm2":"G-wounds-2","G_calm3":"G-wounds-3","G_crow":"G-poses","G_crow1":"G-wounds-1","G_crow2":"G-wounds-2","G_crow3":"G-wounds-3","G_flat":"G-poses","G_flat1":"G-wounds-1","G_flat2":"G-wounds-2","G_flat3":"G-wounds-3","G_furious":"G-poses","G_furious1":"G-wounds-1","G_furious2":"G-wounds-2","G_furious3":"G-wounds-3","G_heart":"G-poses","G_heart1":"G-wounds-1","G_heart2":"G-wounds-2","G_heart3":"G-wounds-3","G_heavy":"G-poses","G_heavy1":"G-wounds-1","G_heavy2":"G-wounds-2","G_heavy3":"G-wounds-3","G_heel":"G-poses","G_heel1":"G-wounds-1","G_heel2":"G-wounds-2","G_heel3":"G-wounds-3","G_hit":"G-poses","G_hit1":"G-wounds-1","G_hit2":"G-wounds-2","G_hit3":"G-wounds-3","G_jab":"G-poses","G_jab1":"G-wounds-1","G_jab2":"G-wounds-2","G_jab3":"G-wounds-3","G_kneel":"G-poses","G_kneel1":"G-wounds-1","G_kneel2":"G-wounds-2","G_kneel3":"G-wounds-3","G_laugh":"menu","G_laugh1":"G-wounds-1","G_laugh2":"G-wounds-2","G_laugh3":"G-wounds-3","G_low":"G-poses","G_low1":"G-wounds-1","G_low2":"G-wounds-2","G_low3":"G-wounds-3","G_mic":"G-poses","G_mic1":"G-wounds-1","G_mic2":"G-wounds-2","G_mic3":"G-wounds-3","G_nail":"G-poses","G_nail1":"G-wounds-1","G_nail2":"G-wounds-2","G_nail3":"G-wounds-3","G_pry":"G-poses","G_pry1":"G-wounds-1","G_pry2":"G-wounds-2","G_pry3":"G-wounds-3","G_sad":"G-poses","G_sad1":"G-wounds-1","G_sad2":"G-wounds-2","G_sad3":"G-wounds-3","G_shades":"G-poses","G_shades1":"G-wounds-1","G_shades2":"G-wounds-2","G_shades3":"G-wounds-3","G_stomp":"G-poses","G_stomp1":"G-wounds-1","G_stomp2":"G-wounds-2","G_stomp3":"G-wounds-3","G_stressed":"G-poses","G_stressed1":"G-wounds-1","G_stressed2":"G-wounds-2","G_stressed3":"G-wounds-3","G_swing":"G-poses","G_swing1":"G-wounds-1","G_swing2":"G-wounds-2","G_swing3":"G-wounds-3","G_tired":"G-poses","G_tired1":"G-wounds-1","G_tired2":"G-wounds-2","G_tired3":"G-wounds-3","G_upper":"G-poses","G_upper1":"G-wounds-1","G_upper2":"G-wounds-2","G_upper3":"G-wounds-3","G_vcalm":"G-poses","G_vcalm1":"G-wounds-1","G_vcalm2":"G-wounds-2","G_vcalm3":"G-wounds-3","G_vcast":"G-poses","G_vcast1":"G-wounds-1","G_vcast2":"G-wounds-2","G_vcast3":"G-wounds-3","G_vdive":"G-poses","G_vdive1":"G-wounds-1","G_vdive2":"G-wounds-2","G_vdive3":"G-wounds-3","G_vfloat":"G-poses","G_vfloat1":"G-wounds-1","G_vfloat2":"G-wounds-2","G_vfloat3":"G-wounds-3","G_volt":"G-poses","G_volt1":"G-wounds-1","G_volt2":"G-wounds-2","G_volt3":"G-wounds-3","G_vroar":"G-poses","G_vroar1":"G-wounds-1","G_vroar2":"G-wounds-2","G_vroar3":"G-wounds-3","G_vslash":"G-poses","G_vslash1":"G-wounds-1","G_vslash2":"G-wounds-2","G_vslash3":"G-wounds-3","G_windup":"G-poses","G_windup1":"G-wounds-1","G_windup2":"G-wounds-2","G_windup3":"G-wounds-3","K_air":"K-poses","K_air1":"K-wounds-1","K_air2":"K-wounds-2","K_air3":"K-wounds-3","K_beaten":"K-poses","K_beaten1":"K-wounds-1","K_beaten2":"K-wounds-2","K_beaten3":"K-wounds-3","K_block":"K-poses","K_block1":"K-wounds-1","K_block2":"K-wounds-2","K_block3":"K-wounds-3","K_calm":"menu","K_calm1":"K-wounds-1","K_calm2":"K-wounds-2","K_calm3":"K-wounds-3","K_crow":"K-poses","K_crow1":"K-wounds-1","K_crow2":"K-wounds-2","K_crow3":"K-wounds-3","K_flat":"K-poses","K_flat1":"K-wounds-1","K_flat2":"K-wounds-2","K_flat3":"K-wounds-3","K_furious":"K-poses","K_furious1":"K-wounds-1","K_furious2":"K-wounds-2","K_furious3":"K-wounds-3","K_gut":"K-poses","K_gut1":"K-wounds-1","K_gut2":"K-wounds-2","K_gut3":"K-wounds-3","K_hit":"K-poses","K_hit1":"K-wounds-1","K_hit2":"K-wounds-2","K_hit3":"K-wounds-3","K_laugh":"menu","K_laugh1":"K-wounds-1","K_laugh2":"K-wounds-2","K_laugh3":"K-wounds-3","K_peck":"K-poses","K_peck1":"K-wounds-1","K_peck2":"K-wounds-2","K_peck3":"K-wounds-3","K_power":"K-poses","K_power1":"K-wounds-1","K_power2":"K-wounds-2","K_power3":"K-wounds-3","K_run":"K-poses","K_run1":"K-wounds-1","K_run2":"K-wounds-2","K_run3":"K-wounds-3","K_slap":"K-poses","K_slap1":"K-wounds-1","K_slap2":"K-wounds-2","K_slap3":"K-wounds-3","K_spur":"K-poses","K_spur1":"K-wounds-1","K_spur2":"K-wounds-2","K_spur3":"K-wounds-3","K_stressed":"K-poses","K_stressed1":"K-wounds-1","K_stressed2":"K-wounds-2","K_stressed3":"K-wounds-3","K_tired":"K-poses","K_tired1":"K-wounds-1","K_tired2":"K-wounds-2","K_tired3":"K-wounds-3","K_upper":"K-poses","K_upper1":"K-wounds-1","K_upper2":"K-wounds-2","K_upper3":"K-wounds-3","L_angry":"L-poses","L_angry1":"L-wounds-1","L_angry2":"L-wounds-2","L_angry3":"L-wounds-3","L_beaten":"L-poses","L_beaten1":"L-wounds-1","L_beaten2":"L-wounds-2","L_beaten3":"L-wounds-3","L_block":"L-poses","L_block1":"L-wounds-1","L_block2":"L-wounds-2","L_block3":"L-wounds-3","L_calm":"menu","L_calm1":"L-wounds-1","L_calm2":"L-wounds-2","L_calm3":"L-wounds-3","L_charge":"L-poses","L_charge1":"L-wounds-1","L_charge2":"L-wounds-2","L_charge3":"L-wounds-3","L_cross":"L-poses","L_cross1":"L-wounds-1","L_cross2":"L-wounds-2","L_cross3":"L-wounds-3","L_flat":"L-poses","L_flat1":"L-wounds-1","L_flat2":"L-wounds-2","L_flat3":"L-wounds-3","L_furious":"L-poses","L_furious1":"L-wounds-1","L_furious2":"L-wounds-2","L_furious3":"L-wounds-3","L_gut":"L-poses","L_gut1":"L-wounds-1","L_gut2":"L-wounds-2","L_gut3":"L-wounds-3","L_heavy":"L-poses","L_heavy1":"L-wounds-1","L_heavy2":"L-wounds-2","L_heavy3":"L-wounds-3","L_howl":"L-poses","L_howl1":"L-wounds-1","L_howl2":"L-wounds-2","L_howl3":"L-wounds-3","L_jab":"L-poses","L_jab1":"L-wounds-1","L_jab2":"L-wounds-2","L_jab3":"L-wounds-3","L_kick":"L-poses","L_kick1":"L-wounds-1","L_kick2":"L-wounds-2","L_kick3":"L-wounds-3","L_knee":"L-poses","L_knee1":"L-wounds-1","L_knee2":"L-wounds-2","L_knee3":"L-wounds-3","L_kneel":"L-poses","L_kneel1":"L-wounds-1","L_kneel2":"L-wounds-2","L_kneel3":"L-wounds-3","L_laugh":"menu","L_laugh1":"L-wounds-1","L_laugh2":"L-wounds-2","L_laugh3":"L-wounds-3","L_launch":"L-poses","L_launch1":"L-wounds-1","L_launch2":"L-wounds-2","L_launch3":"L-wounds-3","L_mask":"L-poses","L_mask1":"L-wounds-1","L_mask2":"L-wounds-2","L_mask3":"L-wounds-3","L_power":"L-poses","L_power1":"L-wounds-1","L_power2":"L-wounds-2","L_power3":"L-wounds-3","L_rise":"L-poses","L_rise1":"L-wounds-1","L_rise2":"L-wounds-2","L_rise3":"L-wounds-3","L_round":"L-poses","L_round1":"L-wounds-1","L_round2":"L-wounds-2","L_round3":"L-wounds-3","L_sad":"L-poses","L_sad1":"L-wounds-1","L_sad2":"L-wounds-2","L_sad3":"L-wounds-3","L_shove":"L-poses","L_shove1":"L-wounds-1","L_shove2":"L-wounds-2","L_shove3":"L-wounds-3","L_stressed":"L-poses","L_stressed1":"L-wounds-1","L_stressed2":"L-wounds-2","L_stressed3":"L-wounds-3","L_swing":"L-poses","L_swing1":"L-wounds-1","L_swing2":"L-wounds-2","L_swing3":"L-poses","L_swing31":"L-wounds-1","L_swing32":"L-wounds-2","L_swing33":"L-wounds-3","L_tired":"L-poses","L_tired1":"L-wounds-1","L_tired2":"L-wounds-2","L_tired3":"L-wounds-3","L_upper":"L-poses","L_upper1":"L-wounds-1","L_upper2":"L-wounds-2","L_upper3":"L-wounds-3","L_wind":"L-poses","L_wind1":"L-wounds-1","L_wind2":"L-wounds-2","L_wind3":"L-wounds-3","L_windup":"L-poses","L_windup1":"L-wounds-1","L_windup2":"L-wounds-2","L_windup3":"L-wounds-3","M_down":"effects","M_side":"effects","M_up":"effects","O_aim":"O-poses","O_aim1":"O-wounds-1","O_aim2":"O-wounds-2","O_aim3":"O-wounds-3","O_air":"O-poses","O_air1":"O-wounds-1","O_air2":"O-wounds-2","O_air3":"O-wounds-3","O_angry":"O-poses","O_angry1":"O-wounds-1","O_angry2":"O-wounds-2","O_angry3":"O-wounds-3","O_batlow":"O-poses","O_batlow1":"O-wounds-1","O_batlow2":"O-wounds-2","O_batlow3":"O-wounds-3","O_batup":"O-poses","O_batup1":"O-wounds-1","O_batup2":"O-wounds-2","O_batup3":"O-wounds-3","O_beaten":"O-poses","O_beaten1":"O-wounds-1","O_beaten2":"O-wounds-2","O_beaten3":"O-wounds-3","O_block":"O-poses","O_block1":"O-wounds-1","O_block2":"O-wounds-2","O_block3":"O-wounds-3","O_calm":"menu","O_calm1":"O-wounds-1","O_calm2":"O-wounds-2","O_calm3":"O-wounds-3","O_chamber":"O-poses","O_chamber1":"O-wounds-1","O_chamber2":"O-wounds-2","O_chamber3":"O-wounds-3","O_claw":"O-poses","O_claw1":"O-wounds-1","O_claw2":"O-wounds-2","O_claw3":"O-wounds-3","O_clawup":"O-poses","O_clawup1":"O-wounds-1","O_clawup2":"O-wounds-2","O_clawup3":"O-wounds-3","O_flat":"O-poses","O_flat1":"O-wounds-1","O_flat2":"O-wounds-2","O_flat3":"O-wounds-3","O_flick":"O-poses","O_flick1":"O-wounds-1","O_flick2":"O-wounds-2","O_flick3":"O-wounds-3","O_furious":"O-poses","O_furious1":"O-wounds-1","O_furious2":"O-wounds-2","O_furious3":"O-wounds-3","O_gas":"O-poses","O_gas1":"O-wounds-1","O_gas2":"O-wounds-2","O_gas3":"O-wounds-3","O_gasdown":"O-poses","O_gasdown1":"O-wounds-1","O_gasdown2":"O-wounds-2","O_gasdown3":"O-wounds-3","O_grin":"O-poses","O_grin1":"O-wounds-1","O_grin2":"O-wounds-2","O_grin3":"O-wounds-3","O_hit":"O-poses","O_hit1":"O-wounds-1","O_hit2":"O-wounds-2","O_hit3":"O-wounds-3","O_kick":"O-poses","O_kick1":"O-wounds-1","O_kick2":"O-wounds-2","O_kick3":"O-wounds-3","O_kneel":"O-poses","O_kneel1":"O-wounds-1","O_kneel2":"O-wounds-2","O_kneel3":"O-wounds-3","O_laugh":"menu","O_laugh1":"O-wounds-1","O_laugh2":"O-wounds-2","O_laugh3":"O-wounds-3","O_point":"O-poses","O_point1":"O-wounds-1","O_point2":"O-wounds-2","O_point3":"O-wounds-3","O_pull":"O-poses","O_pull1":"O-wounds-1","O_pull2":"O-wounds-2","O_pull3":"O-wounds-3","O_round":"O-poses","O_round1":"O-wounds-1","O_round2":"O-wounds-2","O_round3":"O-wounds-3","O_sad":"O-poses","O_sad1":"O-wounds-1","O_sad2":"O-wounds-2","O_sad3":"O-wounds-3","O_send":"O-poses","O_send1":"O-wounds-1","O_send2":"O-wounds-2","O_send3":"O-wounds-3","O_smoke":"O-poses","O_smoke1":"O-wounds-1","O_smoke2":"O-wounds-2","O_smoke3":"O-wounds-3","O_stand":"O-poses","O_stand1":"O-wounds-1","O_stand2":"O-wounds-2","O_stand3":"O-wounds-3","O_stressed":"O-poses","O_stressed1":"O-wounds-1","O_stressed2":"O-wounds-2","O_stressed3":"O-wounds-3","O_swing":"O-poses","O_swing1":"O-wounds-1","O_swing2":"O-wounds-2","O_swing3":"O-wounds-3","O_tired":"O-poses","O_tired1":"O-wounds-1","O_tired2":"O-wounds-2","O_tired3":"O-wounds-3","O_walk1":"O-poses","O_walk11":"O-wounds-1","O_walk12":"O-wounds-2","O_walk13":"O-wounds-3","O_walk2":"O-poses","O_walk21":"O-wounds-1","O_walk22":"O-wounds-2","O_walk23":"O-wounds-3","R_air":"R-poses","R_air1":"R-wounds-1","R_air2":"R-wounds-2","R_air3":"R-wounds-3","R_angry":"R-poses","R_angry1":"R-wounds-1","R_angry2":"R-wounds-2","R_angry3":"R-wounds-3","R_beaten":"R-poses","R_beaten1":"R-wounds-1","R_beaten2":"R-wounds-2","R_beaten3":"R-wounds-3","R_block":"R-poses","R_block1":"R-wounds-1","R_block2":"R-wounds-2","R_block3":"R-wounds-3","R_calm":"menu","R_calm1":"R-wounds-1","R_calm2":"R-wounds-2","R_calm3":"R-wounds-3","R_claw":"R-poses","R_claw1":"R-wounds-1","R_claw2":"R-wounds-2","R_claw3":"R-wounds-3","R_flat":"R-poses","R_flat1":"R-wounds-1","R_flat2":"R-wounds-2","R_flat3":"R-wounds-3","R_fling":"R-poses","R_fling1":"R-wounds-1","R_fling2":"R-wounds-2","R_fling3":"R-wounds-3","R_frenzy":"R-poses","R_frenzy1":"R-wounds-1","R_frenzy2":"R-wounds-2","R_frenzy3":"R-wounds-3","R_furious":"R-poses","R_furious1":"R-wounds-1","R_furious2":"R-wounds-2","R_furious3":"R-wounds-3","R_heavy":"R-poses","R_heavy1":"R-wounds-1","R_heavy2":"R-wounds-2","R_heavy3":"R-wounds-3","R_hit":"R-poses","R_hit1":"R-wounds-1","R_hit2":"R-wounds-2","R_hit3":"R-wounds-3","R_jab":"R-poses","R_jab1":"R-wounds-1","R_jab2":"R-wounds-2","R_jab3":"R-wounds-3","R_kick":"R-poses","R_kick1":"R-wounds-1","R_kick2":"R-wounds-2","R_kick3":"R-wounds-3","R_laugh":"menu","R_laugh1":"R-wounds-1","R_laugh2":"R-wounds-2","R_laugh3":"R-wounds-3","R_low":"R-poses","R_low1":"R-wounds-1","R_low2":"R-wounds-2","R_low3":"R-wounds-3","R_needles":"R-poses","R_needles1":"R-wounds-1","R_needles2":"R-wounds-2","R_needles3":"R-wounds-3","R_peace":"R-poses","R_peace1":"R-wounds-1","R_peace2":"R-wounds-2","R_peace3":"R-wounds-3","R_raise":"R-poses","R_raise1":"R-wounds-1","R_raise2":"R-wounds-2","R_raise3":"R-wounds-3","R_round":"R-poses","R_round1":"R-wounds-1","R_round2":"R-wounds-2","R_round3":"R-wounds-3","R_sad":"R-poses","R_sad1":"R-wounds-1","R_sad2":"R-wounds-2","R_sad3":"R-wounds-3","R_slam":"R-poses","R_slam1":"R-wounds-1","R_slam2":"R-wounds-2","R_slam3":"R-wounds-3","R_stab":"R-poses","R_stab1":"R-wounds-1","R_stab2":"R-wounds-2","R_stab3":"R-wounds-3","R_stressed":"R-poses","R_stressed1":"R-wounds-1","R_stressed2":"R-wounds-2","R_stressed3":"R-wounds-3","R_teeth":"R-poses","R_teeth1":"R-wounds-1","R_teeth2":"R-wounds-2","R_teeth3":"R-wounds-3","R_throw":"R-poses","R_throw1":"R-wounds-1","R_throw2":"R-wounds-2","R_throw3":"R-wounds-3","R_tired":"R-poses","R_tired1":"R-wounds-1","R_tired2":"R-wounds-2","R_tired3":"R-wounds-3","R_trophy":"R-poses","R_trophy1":"R-wounds-1","R_trophy2":"R-wounds-2","R_trophy3":"R-wounds-3","R_twist":"R-poses","R_twist1":"R-wounds-1","R_twist2":"R-wounds-2","R_twist3":"R-wounds-3","R_wind":"R-poses","R_wind1":"R-wounds-1","R_wind2":"R-wounds-2","R_wind3":"R-wounds-3","S_air":"S-poses","S_air1":"S-wounds-1","S_air2":"S-wounds-2","S_air3":"S-wounds-3","S_angry":"S-poses","S_angry1":"S-wounds-1","S_angry2":"S-wounds-2","S_angry3":"S-wounds-3","S_beaten":"S-poses","S_beaten1":"S-wounds-1","S_beaten2":"S-wounds-2","S_beaten3":"S-wounds-3","S_bite":"S-poses","S_bite1":"S-wounds-1","S_bite2":"S-wounds-2","S_bite3":"S-wounds-3","S_block":"S-poses","S_block1":"S-wounds-1","S_block2":"S-wounds-2","S_block3":"S-wounds-3","S_boom":"menu","S_boom1":"S-wounds-1","S_boom2":"S-wounds-2","S_boom3":"S-wounds-3","S_cackle":"S-poses","S_cackle1":"S-wounds-1","S_cackle2":"S-wounds-2","S_cackle3":"S-wounds-3","S_calm":"menu","S_calm1":"S-wounds-1","S_calm2":"S-wounds-2","S_calm3":"S-wounds-3","S_cross":"S-poses","S_cross1":"S-wounds-1","S_cross2":"S-wounds-2","S_cross3":"S-wounds-3","S_crush":"S-poses","S_crush1":"S-wounds-1","S_crush2":"S-wounds-2","S_crush3":"S-wounds-3","S_dance":"S-poses","S_dance1":"S-wounds-1","S_dance2":"S-wounds-2","S_dance3":"S-wounds-3","S_fire":"S-poses","S_fire1":"S-wounds-1","S_fire2":"S-wounds-2","S_fire3":"S-wounds-3","S_flat":"S-poses","S_flat1":"S-wounds-1","S_flat2":"S-wounds-2","S_flat3":"S-wounds-3","S_furious":"S-poses","S_furious1":"S-wounds-1","S_furious2":"S-wounds-2","S_furious3":"S-wounds-3","S_heavy":"S-poses","S_heavy1":"S-wounds-1","S_heavy2":"S-wounds-2","S_heavy3":"S-wounds-3","S_hit":"S-poses","S_hit1":"S-wounds-1","S_hit2":"S-wounds-2","S_hit3":"S-wounds-3","S_jab":"S-poses","S_jab1":"S-wounds-1","S_jab2":"S-wounds-2","S_jab3":"S-wounds-3","S_kick":"S-poses","S_kick1":"S-wounds-1","S_kick2":"S-wounds-2","S_kick3":"S-wounds-3","S_laugh":"menu","S_laugh1":"S-wounds-1","S_laugh2":"S-wounds-2","S_laugh3":"S-wounds-3","S_mic":"S-poses","S_mic1":"S-wounds-1","S_mic2":"S-wounds-2","S_mic3":"S-wounds-3","S_offer":"S-poses","S_offer1":"S-wounds-1","S_offer2":"S-wounds-2","S_offer3":"S-wounds-3","S_palm":"S-poses","S_palm1":"S-wounds-1","S_palm2":"S-wounds-2","S_palm3":"S-wounds-3","S_round":"S-poses","S_round1":"S-wounds-1","S_round2":"S-wounds-2","S_round3":"S-wounds-3","S_sad":"S-poses","S_sad1":"S-wounds-1","S_sad2":"S-wounds-2","S_sad3":"S-wounds-3","S_stressed":"S-poses","S_stressed1":"S-wounds-1","S_stressed2":"S-wounds-2","S_stressed3":"S-wounds-3","S_thrust":"S-poses","S_thrust1":"S-wounds-1","S_thrust2":"S-wounds-2","S_thrust3":"S-wounds-3","S_tired":"S-poses","S_tired1":"S-wounds-1","S_tired2":"S-wounds-2","S_tired3":"S-wounds-3","S_wind":"S-poses","S_wind1":"S-wounds-1","S_wind2":"S-wounds-2","S_wind3":"S-wounds-3","S_windup":"S-poses","S_windup1":"S-wounds-1","S_windup2":"S-wounds-2","S_windup3":"S-wounds-3","V_air":"V-poses","V_air1":"V-wounds-1","V_air2":"V-wounds-2","V_air3":"V-wounds-3","V_angry":"V-poses","V_angry1":"V-wounds-1","V_angry2":"V-wounds-2","V_angry3":"V-wounds-3","V_beaten":"V-poses","V_beaten1":"V-wounds-1","V_beaten2":"V-wounds-2","V_beaten3":"V-wounds-3","V_block":"V-poses","V_block1":"V-wounds-1","V_block2":"V-wounds-2","V_block3":"V-wounds-3","V_calm":"menu","V_calm1":"V-wounds-1","V_calm2":"V-wounds-2","V_calm3":"V-wounds-3","V_cast":"V-poses","V_cast1":"V-wounds-1","V_cast2":"V-wounds-2","V_cast3":"V-wounds-3","V_crush":"V-poses","V_crush1":"V-wounds-1","V_crush2":"V-wounds-2","V_crush3":"V-wounds-3","V_dive":"V-poses","V_dive1":"V-wounds-1","V_dive2":"V-wounds-2","V_dive3":"V-wounds-3","V_empty":"V-poses","V_empty1":"V-wounds-1","V_empty2":"V-wounds-2","V_empty3":"V-wounds-3","V_flat":"V-poses","V_flat1":"V-wounds-1","V_flat2":"V-wounds-2","V_flat3":"V-wounds-3","V_float":"V-poses","V_float1":"V-wounds-1","V_float2":"V-wounds-2","V_float3":"V-wounds-3","V_furious":"V-poses","V_furious1":"V-wounds-1","V_furious2":"V-wounds-2","V_furious3":"V-wounds-3","V_gut":"V-poses","V_gut1":"V-wounds-1","V_gut2":"V-wounds-2","V_gut3":"V-wounds-3","V_high":"V-poses","V_high1":"V-wounds-1","V_high2":"V-wounds-2","V_high3":"V-wounds-3","V_hit":"V-poses","V_hit1":"V-wounds-1","V_hit2":"V-wounds-2","V_hit3":"V-wounds-3","V_jab":"V-poses","V_jab1":"V-wounds-1","V_jab2":"V-wounds-2","V_jab3":"V-wounds-3","V_kick":"V-poses","V_kick1":"V-wounds-1","V_kick2":"V-wounds-2","V_kick3":"V-wounds-3","V_laugh":"menu","V_laugh1":"V-wounds-1","V_laugh2":"V-wounds-2","V_laugh3":"V-wounds-3","V_low":"V-poses","V_low1":"V-wounds-1","V_low2":"V-wounds-2","V_low3":"V-wounds-3","V_roar":"V-poses","V_roar1":"V-wounds-1","V_roar2":"V-wounds-2","V_roar3":"V-wounds-3","V_sad":"V-poses","V_sad1":"V-wounds-1","V_sad2":"V-wounds-2","V_sad3":"V-wounds-3","V_slash":"V-poses","V_slash1":"V-wounds-1","V_slash2":"V-wounds-2","V_slash3":"V-wounds-3","V_stressed":"V-poses","V_stressed1":"V-wounds-1","V_stressed2":"V-wounds-2","V_stressed3":"V-wounds-3","V_tired":"V-poses","V_tired1":"V-wounds-1","V_tired2":"V-wounds-2","V_tired3":"V-wounds-3","V_upper":"V-poses","V_upper1":"V-wounds-1","V_upper2":"V-wounds-2","V_upper3":"V-wounds-3","X_Rbot":"effects","X_Rtop":"effects","X_Sbot":"effects","X_Stop":"effects","X_apple":"effects","X_badluck":"effects","X_ball":"effects","X_banner":"effects","X_beam":"effects","X_bent":"effects","X_blade":"effects","X_blast":"effects","X_boom1":"effects","X_boom2":"effects","X_bottle":"effects","X_bulb":"effects","X_bullet":"effects","X_burn1":"effects","X_burn10":"effects","X_burn11":"effects","X_burn2":"effects","X_burn3":"effects","X_burn4":"effects","X_burn5":"effects","X_burn6":"effects","X_burn7":"effects","X_burn8":"effects","X_burn9":"effects","X_camcorder":"effects","X_cat1":"effects","X_cat3":"effects","X_cat4":"effects","X_cat5":"effects","X_cat6":"effects","X_cat8":"effects","X_chick1":"effects","X_chick2":"effects","X_chick3":"effects","X_chopshop":"effects","X_chupa1":"effects","X_chupa2":"effects","X_chupa3":"effects","X_chupa4":"effects","X_chupa5":"effects","X_chupa6":"effects","X_chupa7":"effects","X_chupasay":"effects","X_cig":"effects","X_cloud":"effects","X_cocoon":"effects","X_cocoon2":"effects","X_doll":"effects","X_dolldead":"effects","X_egg1":"effects","X_egg2":"effects","X_egg3":"effects","X_elbC":"effects","X_elbF":"effects","X_elbG":"effects","X_elbK":"effects","X_elbL":"effects","X_elbO":"effects","X_elbR":"effects","X_elbS":"effects","X_elbV":"effects","X_elcC":"effects","X_elcF":"effects","X_elcG":"effects","X_elcK":"effects","X_elcL":"effects","X_elcO":"effects","X_elcR":"effects","X_elcS":"effects","X_elcV":"effects","X_fire1":"effects","X_fire2":"effects","X_fire3":"effects","X_fixher":"effects","X_flash":"effects","X_g8arc":"effects","X_g8ball":"effects","X_g8bill":"effects","X_g8burst":"effects","X_g8gate":"effects","X_g8gate2":"effects","X_g8orb1":"effects","X_g8orb2":"effects","X_g8orb3":"effects","X_g8pig":"effects","X_g8pig2":"effects","X_g8pig3":"effects","X_g8pig4":"effects","X_gash":"effects","X_gore":"effects","X_goth1":"effects","X_goth2":"effects","X_goth3":"effects","X_goth4":"effects","X_goth5":"effects","X_goth6":"effects","X_goth7":"effects","X_goth8":"effects","X_grip":"effects","X_gun":"effects","X_head":"effects","X_hen1":"effects","X_hen2":"effects","X_hen3":"effects","X_hole":"effects","X_jeep1":"effects","X_jeep2":"effects","X_jeep3":"effects","X_juice":"effects","X_kaboom1":"effects","X_kaboom2":"effects","X_lava1":"effects","X_lava2":"effects","X_lava3":"effects","X_lsp":"effects","X_mask1":"effects","X_mask2":"effects","X_mask3":"effects","X_mask4":"effects","X_muzzle":"effects","X_open":"effects","X_pfire1":"effects","X_pfire2":"effects","X_pfire3":"effects","X_pin":"effects","X_pinbent":"effects","X_pincushion":"effects","X_pinflare":"effects","X_pinhole":"effects","X_pinkbeam":"effects","X_pinkblast":"effects","X_pinkorb":"effects","X_pinkring":"effects","X_pinstuck":"effects","X_pit":"effects","X_portal":"effects","X_puff":"effects","X_rot":"effects","X_ruinme":"effects","X_runC":"effects","X_runF":"effects","X_runG":"effects","X_runL":"effects","X_runO":"effects","X_runR":"effects","X_runS":"effects","X_runV":"effects","X_scrap1":"effects","X_scrap2":"effects","X_scrap3":"effects","X_scrap4":"effects","X_shothit":"effects","X_skull":"effects","X_spit":"effects","X_splash":"effects","X_staple":"effects","X_thorn":"effects","X_thread":"effects","X_tiedCh":"effects","X_tiedF":"effects","X_tiedFb":"effects","X_tiedFc":"effects","X_tiedFh":"effects","X_tiedG":"effects","X_tiedGb":"effects","X_tiedGc":"effects","X_tiedGh":"effects","X_tiedK":"effects","X_tiedKb":"effects","X_tiedKc":"effects","X_tiedKh":"effects","X_tiedL":"effects","X_tiedLb":"effects","X_tiedLc":"effects","X_tiedLh":"effects","X_tiedO":"effects","X_tiedOb":"effects","X_tiedOc":"effects","X_tiedOh":"effects","X_tiedR":"effects","X_tiedRb":"effects","X_tiedRc":"effects","X_tiedRh":"effects","X_tiedS":"effects","X_tiedSb":"effects","X_tiedSc":"effects","X_tiedSh":"effects","X_tiedV":"effects","X_tiedVb":"effects","X_tiedVc":"effects","X_tiedVh":"effects","X_tripod":"effects","X_varc":"effects","X_vball":"effects","X_vbulb":"effects","X_vburst":"effects","X_vcap":"effects","X_vchair":"effects","X_vchair2":"effects","X_veins":"effects","X_vorb1":"effects","X_vorb2":"effects","X_vorb3":"effects","X_vsw1":"effects","X_vsw2":"effects","X_webball":"effects","Z_basement":"stage","Z_jungle":"stage","Z_roxy":"stage","r_crow":"effects","r_peck":"effects","r_run":"effects"}</script><script>(() => {
+</main><p id="load">Filling the glass</p><script>window.FIGHT_PACKS={"C_air":"C-poses","C_air1":"C-wounds-1","C_air2":"C-wounds-2","C_air3":"C-wounds-3","C_angry":"C-poses","C_angry1":"C-wounds-1","C_angry2":"C-wounds-2","C_angry3":"C-wounds-3","C_beaten":"C-poses","C_beaten1":"C-wounds-1","C_beaten2":"C-wounds-2","C_beaten3":"C-wounds-3","C_block":"C-poses","C_block1":"C-wounds-1","C_block2":"C-wounds-2","C_block3":"C-wounds-3","C_bottle":"C-poses","C_bottle1":"C-wounds-1","C_bottle2":"C-wounds-2","C_bottle3":"C-wounds-3","C_calm":"menu","C_calm1":"C-wounds-1","C_calm2":"C-wounds-2","C_calm3":"C-wounds-3","C_chamber":"C-poses","C_chamber1":"C-wounds-1","C_chamber2":"C-wounds-2","C_chamber3":"C-wounds-3","C_clap":"C-poses","C_clap1":"C-wounds-1","C_clap2":"C-wounds-2","C_clap3":"C-wounds-3","C_film":"C-poses","C_film1":"C-wounds-1","C_film2":"C-wounds-2","C_film3":"C-wounds-3","C_flat":"C-poses","C_flat1":"C-wounds-1","C_flat2":"C-wounds-2","C_flat3":"C-wounds-3","C_furious":"C-poses","C_furious1":"C-wounds-1","C_furious2":"C-wounds-2","C_furious3":"C-wounds-3","C_heavy":"C-poses","C_heavy1":"C-wounds-1","C_heavy2":"C-wounds-2","C_heavy3":"C-wounds-3","C_hit":"C-poses","C_hit1":"C-wounds-1","C_hit2":"C-wounds-2","C_hit3":"C-wounds-3","C_jab":"C-poses","C_jab1":"C-wounds-1","C_jab2":"C-wounds-2","C_jab3":"C-wounds-3","C_khigh":"C-poses","C_khigh1":"C-wounds-1","C_khigh2":"C-wounds-2","C_khigh3":"C-wounds-3","C_kick":"C-poses","C_kick1":"C-wounds-1","C_kick2":"C-wounds-2","C_kick3":"C-wounds-3","C_klow":"C-poses","C_klow1":"C-wounds-1","C_klow2":"C-wounds-2","C_klow3":"C-wounds-3","C_kneel":"C-poses","C_kneel1":"C-wounds-1","C_kneel2":"C-wounds-2","C_kneel3":"C-wounds-3","C_kslash":"C-poses","C_kslash1":"C-wounds-1","C_kslash2":"C-wounds-2","C_kslash3":"C-wounds-3","C_kstab":"C-poses","C_kstab1":"C-wounds-1","C_kstab2":"C-wounds-2","C_kstab3":"C-wounds-3","C_kup":"C-poses","C_kup1":"C-wounds-1","C_kup2":"C-wounds-2","C_kup3":"C-wounds-3","C_laugh":"menu","C_laugh1":"C-wounds-1","C_laugh2":"C-wounds-2","C_laugh3":"C-wounds-3","C_round":"C-poses","C_round1":"C-wounds-1","C_round2":"C-wounds-2","C_round3":"C-wounds-3","C_sad":"C-poses","C_sad1":"C-wounds-1","C_sad2":"C-wounds-2","C_sad3":"C-wounds-3","C_slate":"C-poses","C_slate1":"C-wounds-1","C_slate2":"C-wounds-2","C_slate3":"C-wounds-3","C_stressed":"C-poses","C_stressed1":"C-wounds-1","C_stressed2":"C-wounds-2","C_stressed3":"C-wounds-3","C_tired":"C-poses","C_tired1":"C-wounds-1","C_tired2":"C-wounds-2","C_tired3":"C-wounds-3","C_upper":"C-poses","C_upper1":"C-wounds-1","C_upper2":"C-wounds-2","C_upper3":"C-wounds-3","C_windup":"C-poses","C_windup1":"C-wounds-1","C_windup2":"C-wounds-2","C_windup3":"C-wounds-3","F_angry":"F-poses","F_angry1":"F-wounds-1","F_angry2":"F-wounds-2","F_angry3":"F-wounds-3","F_beaten":"F-poses","F_beaten1":"F-wounds-1","F_beaten2":"F-wounds-2","F_beaten3":"F-wounds-3","F_boot":"F-poses","F_boot1":"F-wounds-1","F_boot2":"F-wounds-2","F_boot3":"F-wounds-3","F_calm2":"menu","F_calm21":"F-wounds-1","F_calm22":"F-wounds-2","F_calm23":"F-wounds-3","F_carve":"F-poses","F_carve1":"F-wounds-1","F_carve2":"F-wounds-2","F_carve3":"F-wounds-3","F_cord":"F-poses","F_cord1":"F-wounds-1","F_cord2":"F-wounds-2","F_cord3":"F-wounds-3","F_furious":"F-poses","F_furious1":"F-wounds-1","F_furious2":"F-wounds-2","F_furious3":"F-wounds-3","F_hit":"F-poses","F_hit1":"F-wounds-1","F_hit2":"F-wounds-2","F_hit3":"F-wounds-3","F_laugh":"menu","F_laugh1":"F-wounds-1","F_laugh2":"F-wounds-2","F_laugh3":"F-wounds-3","F_over":"F-poses","F_over1":"F-wounds-1","F_over2":"F-wounds-2","F_over3":"F-wounds-3","F_point":"F-poses","F_point1":"F-wounds-1","F_point2":"F-wounds-2","F_point3":"F-wounds-3","F_proud":"menu","F_proud1":"F-wounds-1","F_proud2":"F-wounds-2","F_proud3":"F-wounds-3","F_roar":"F-poses","F_roar1":"F-wounds-1","F_roar2":"F-wounds-2","F_roar3":"F-wounds-3","F_sad":"F-poses","F_sad1":"F-wounds-1","F_sad2":"F-wounds-2","F_sad3":"F-wounds-3","F_saw":"F-poses","F_saw1":"F-wounds-1","F_saw2":"F-wounds-2","F_saw3":"F-wounds-3","F_shove":"F-poses","F_shove1":"F-wounds-1","F_shove2":"F-wounds-2","F_shove3":"F-wounds-3","F_staple":"F-poses","F_staple1":"F-wounds-1","F_staple2":"F-wounds-2","F_staple3":"F-wounds-3","F_stressed":"F-poses","F_stressed1":"F-wounds-1","F_stressed2":"F-wounds-2","F_stressed3":"F-wounds-3","F_tired":"F-poses","F_tired1":"F-wounds-1","F_tired2":"F-wounds-2","F_tired3":"F-wounds-3","G_air":"G-poses","G_air1":"G-wounds-1","G_air2":"G-wounds-2","G_air3":"G-wounds-3","G_angry":"G-poses","G_angry1":"G-wounds-1","G_angry2":"G-wounds-2","G_angry3":"G-wounds-3","G_beaten":"G-poses","G_beaten1":"G-wounds-1","G_beaten2":"G-wounds-2","G_beaten3":"G-wounds-3","G_block":"G-poses","G_block1":"G-wounds-1","G_block2":"G-wounds-2","G_block3":"G-wounds-3","G_calm":"menu","G_calm1":"G-wounds-1","G_calm2":"G-wounds-2","G_calm3":"G-wounds-3","G_crow":"G-poses","G_crow1":"G-wounds-1","G_crow2":"G-wounds-2","G_crow3":"G-wounds-3","G_flat":"G-poses","G_flat1":"G-wounds-1","G_flat2":"G-wounds-2","G_flat3":"G-wounds-3","G_furious":"G-poses","G_furious1":"G-wounds-1","G_furious2":"G-wounds-2","G_furious3":"G-wounds-3","G_heart":"G-poses","G_heart1":"G-wounds-1","G_heart2":"G-wounds-2","G_heart3":"G-wounds-3","G_heavy":"G-poses","G_heavy1":"G-wounds-1","G_heavy2":"G-wounds-2","G_heavy3":"G-wounds-3","G_heel":"G-poses","G_heel1":"G-wounds-1","G_heel2":"G-wounds-2","G_heel3":"G-wounds-3","G_hit":"G-poses","G_hit1":"G-wounds-1","G_hit2":"G-wounds-2","G_hit3":"G-wounds-3","G_jab":"G-poses","G_jab1":"G-wounds-1","G_jab2":"G-wounds-2","G_jab3":"G-wounds-3","G_kneel":"G-poses","G_kneel1":"G-wounds-1","G_kneel2":"G-wounds-2","G_kneel3":"G-wounds-3","G_laugh":"menu","G_laugh1":"G-wounds-1","G_laugh2":"G-wounds-2","G_laugh3":"G-wounds-3","G_low":"G-poses","G_low1":"G-wounds-1","G_low2":"G-wounds-2","G_low3":"G-wounds-3","G_mic":"G-poses","G_mic1":"G-wounds-1","G_mic2":"G-wounds-2","G_mic3":"G-wounds-3","G_nail":"G-poses","G_nail1":"G-wounds-1","G_nail2":"G-wounds-2","G_nail3":"G-wounds-3","G_pry":"G-poses","G_pry1":"G-wounds-1","G_pry2":"G-wounds-2","G_pry3":"G-wounds-3","G_sad":"G-poses","G_sad1":"G-wounds-1","G_sad2":"G-wounds-2","G_sad3":"G-wounds-3","G_shades":"G-poses","G_shades1":"G-wounds-1","G_shades2":"G-wounds-2","G_shades3":"G-wounds-3","G_stomp":"G-poses","G_stomp1":"G-wounds-1","G_stomp2":"G-wounds-2","G_stomp3":"G-wounds-3","G_stressed":"G-poses","G_stressed1":"G-wounds-1","G_stressed2":"G-wounds-2","G_stressed3":"G-wounds-3","G_swing":"G-poses","G_swing1":"G-wounds-1","G_swing2":"G-wounds-2","G_swing3":"G-wounds-3","G_tired":"G-poses","G_tired1":"G-wounds-1","G_tired2":"G-wounds-2","G_tired3":"G-wounds-3","G_upper":"G-poses","G_upper1":"G-wounds-1","G_upper2":"G-wounds-2","G_upper3":"G-wounds-3","G_vcalm":"G-poses","G_vcalm1":"G-wounds-1","G_vcalm2":"G-wounds-2","G_vcalm3":"G-wounds-3","G_vcast":"G-poses","G_vcast1":"G-wounds-1","G_vcast2":"G-wounds-2","G_vcast3":"G-wounds-3","G_vdive":"G-poses","G_vdive1":"G-wounds-1","G_vdive2":"G-wounds-2","G_vdive3":"G-wounds-3","G_vfloat":"G-poses","G_vfloat1":"G-wounds-1","G_vfloat2":"G-wounds-2","G_vfloat3":"G-wounds-3","G_volt":"G-poses","G_volt1":"G-wounds-1","G_volt2":"G-wounds-2","G_volt3":"G-wounds-3","G_vroar":"G-poses","G_vroar1":"G-wounds-1","G_vroar2":"G-wounds-2","G_vroar3":"G-wounds-3","G_vslash":"G-poses","G_vslash1":"G-wounds-1","G_vslash2":"G-wounds-2","G_vslash3":"G-wounds-3","G_windup":"G-poses","G_windup1":"G-wounds-1","G_windup2":"G-wounds-2","G_windup3":"G-wounds-3","K_air":"K-poses","K_air1":"K-wounds-1","K_air2":"K-wounds-2","K_air3":"K-wounds-3","K_beaten":"K-poses","K_beaten1":"K-wounds-1","K_beaten2":"K-wounds-2","K_beaten3":"K-wounds-3","K_block":"K-poses","K_block1":"K-wounds-1","K_block2":"K-wounds-2","K_block3":"K-wounds-3","K_calm":"menu","K_calm1":"K-wounds-1","K_calm2":"K-wounds-2","K_calm3":"K-wounds-3","K_crow":"K-poses","K_crow1":"K-wounds-1","K_crow2":"K-wounds-2","K_crow3":"K-wounds-3","K_flat":"K-poses","K_flat1":"K-wounds-1","K_flat2":"K-wounds-2","K_flat3":"K-wounds-3","K_furious":"K-poses","K_furious1":"K-wounds-1","K_furious2":"K-wounds-2","K_furious3":"K-wounds-3","K_gut":"K-poses","K_gut1":"K-wounds-1","K_gut2":"K-wounds-2","K_gut3":"K-wounds-3","K_hit":"K-poses","K_hit1":"K-wounds-1","K_hit2":"K-wounds-2","K_hit3":"K-wounds-3","K_laugh":"menu","K_laugh1":"K-wounds-1","K_laugh2":"K-wounds-2","K_laugh3":"K-wounds-3","K_peck":"K-poses","K_peck1":"K-wounds-1","K_peck2":"K-wounds-2","K_peck3":"K-wounds-3","K_power":"K-poses","K_power1":"K-wounds-1","K_power2":"K-wounds-2","K_power3":"K-wounds-3","K_run":"K-poses","K_run1":"K-wounds-1","K_run2":"K-wounds-2","K_run3":"K-wounds-3","K_slap":"K-poses","K_slap1":"K-wounds-1","K_slap2":"K-wounds-2","K_slap3":"K-wounds-3","K_spur":"K-poses","K_spur1":"K-wounds-1","K_spur2":"K-wounds-2","K_spur3":"K-wounds-3","K_stressed":"K-poses","K_stressed1":"K-wounds-1","K_stressed2":"K-wounds-2","K_stressed3":"K-wounds-3","K_tired":"K-poses","K_tired1":"K-wounds-1","K_tired2":"K-wounds-2","K_tired3":"K-wounds-3","K_upper":"K-poses","K_upper1":"K-wounds-1","K_upper2":"K-wounds-2","K_upper3":"K-wounds-3","L_angry":"L-poses","L_angry1":"L-wounds-1","L_angry2":"L-wounds-2","L_angry3":"L-wounds-3","L_beaten":"L-poses","L_beaten1":"L-wounds-1","L_beaten2":"L-wounds-2","L_beaten3":"L-wounds-3","L_block":"L-poses","L_block1":"L-wounds-1","L_block2":"L-wounds-2","L_block3":"L-wounds-3","L_calm":"menu","L_calm1":"L-wounds-1","L_calm2":"L-wounds-2","L_calm3":"L-wounds-3","L_charge":"L-poses","L_charge1":"L-wounds-1","L_charge2":"L-wounds-2","L_charge3":"L-wounds-3","L_cross":"L-poses","L_cross1":"L-wounds-1","L_cross2":"L-wounds-2","L_cross3":"L-wounds-3","L_flat":"L-poses","L_flat1":"L-wounds-1","L_flat2":"L-wounds-2","L_flat3":"L-wounds-3","L_furious":"L-poses","L_furious1":"L-wounds-1","L_furious2":"L-wounds-2","L_furious3":"L-wounds-3","L_gut":"L-poses","L_gut1":"L-wounds-1","L_gut2":"L-wounds-2","L_gut3":"L-wounds-3","L_heavy":"L-poses","L_heavy1":"L-wounds-1","L_heavy2":"L-wounds-2","L_heavy3":"L-wounds-3","L_howl":"L-poses","L_howl1":"L-wounds-1","L_howl2":"L-wounds-2","L_howl3":"L-wounds-3","L_jab":"L-poses","L_jab1":"L-wounds-1","L_jab2":"L-wounds-2","L_jab3":"L-wounds-3","L_kick":"L-poses","L_kick1":"L-wounds-1","L_kick2":"L-wounds-2","L_kick3":"L-wounds-3","L_knee":"L-poses","L_knee1":"L-wounds-1","L_knee2":"L-wounds-2","L_knee3":"L-wounds-3","L_kneel":"L-poses","L_kneel1":"L-wounds-1","L_kneel2":"L-wounds-2","L_kneel3":"L-wounds-3","L_laugh":"menu","L_laugh1":"L-wounds-1","L_laugh2":"L-wounds-2","L_laugh3":"L-wounds-3","L_launch":"L-poses","L_launch1":"L-wounds-1","L_launch2":"L-wounds-2","L_launch3":"L-wounds-3","L_mask":"L-poses","L_mask1":"L-wounds-1","L_mask2":"L-wounds-2","L_mask3":"L-wounds-3","L_power":"L-poses","L_power1":"L-wounds-1","L_power2":"L-wounds-2","L_power3":"L-wounds-3","L_rise":"L-poses","L_rise1":"L-wounds-1","L_rise2":"L-wounds-2","L_rise3":"L-wounds-3","L_round":"L-poses","L_round1":"L-wounds-1","L_round2":"L-wounds-2","L_round3":"L-wounds-3","L_sad":"L-poses","L_sad1":"L-wounds-1","L_sad2":"L-wounds-2","L_sad3":"L-wounds-3","L_shove":"L-poses","L_shove1":"L-wounds-1","L_shove2":"L-wounds-2","L_shove3":"L-wounds-3","L_stressed":"L-poses","L_stressed1":"L-wounds-1","L_stressed2":"L-wounds-2","L_stressed3":"L-wounds-3","L_swing":"L-poses","L_swing1":"L-wounds-1","L_swing2":"L-wounds-2","L_swing3":"L-poses","L_swing31":"L-wounds-1","L_swing32":"L-wounds-2","L_swing33":"L-wounds-3","L_tired":"L-poses","L_tired1":"L-wounds-1","L_tired2":"L-wounds-2","L_tired3":"L-wounds-3","L_upper":"L-poses","L_upper1":"L-wounds-1","L_upper2":"L-wounds-2","L_upper3":"L-wounds-3","L_wind":"L-poses","L_wind1":"L-wounds-1","L_wind2":"L-wounds-2","L_wind3":"L-wounds-3","L_windup":"L-poses","L_windup1":"L-wounds-1","L_windup2":"L-wounds-2","L_windup3":"L-wounds-3","M_down":"effects","M_side":"effects","M_up":"effects","O_aim":"O-poses","O_aim1":"O-wounds-1","O_aim2":"O-wounds-2","O_aim3":"O-wounds-3","O_air":"O-poses","O_air1":"O-wounds-1","O_air2":"O-wounds-2","O_air3":"O-wounds-3","O_angry":"O-poses","O_angry1":"O-wounds-1","O_angry2":"O-wounds-2","O_angry3":"O-wounds-3","O_batlow":"O-poses","O_batlow1":"O-wounds-1","O_batlow2":"O-wounds-2","O_batlow3":"O-wounds-3","O_batup":"O-poses","O_batup1":"O-wounds-1","O_batup2":"O-wounds-2","O_batup3":"O-wounds-3","O_beaten":"O-poses","O_beaten1":"O-wounds-1","O_beaten2":"O-wounds-2","O_beaten3":"O-wounds-3","O_block":"O-poses","O_block1":"O-wounds-1","O_block2":"O-wounds-2","O_block3":"O-wounds-3","O_calm":"menu","O_calm1":"O-wounds-1","O_calm2":"O-wounds-2","O_calm3":"O-wounds-3","O_chamber":"O-poses","O_chamber1":"O-wounds-1","O_chamber2":"O-wounds-2","O_chamber3":"O-wounds-3","O_claw":"O-poses","O_claw1":"O-wounds-1","O_claw2":"O-wounds-2","O_claw3":"O-wounds-3","O_clawup":"O-poses","O_clawup1":"O-wounds-1","O_clawup2":"O-wounds-2","O_clawup3":"O-wounds-3","O_flat":"O-poses","O_flat1":"O-wounds-1","O_flat2":"O-wounds-2","O_flat3":"O-wounds-3","O_flick":"O-poses","O_flick1":"O-wounds-1","O_flick2":"O-wounds-2","O_flick3":"O-wounds-3","O_furious":"O-poses","O_furious1":"O-wounds-1","O_furious2":"O-wounds-2","O_furious3":"O-wounds-3","O_gas":"O-poses","O_gas1":"O-wounds-1","O_gas2":"O-wounds-2","O_gas3":"O-wounds-3","O_gasdown":"O-poses","O_gasdown1":"O-wounds-1","O_gasdown2":"O-wounds-2","O_gasdown3":"O-wounds-3","O_grin":"O-poses","O_grin1":"O-wounds-1","O_grin2":"O-wounds-2","O_grin3":"O-wounds-3","O_hit":"O-poses","O_hit1":"O-wounds-1","O_hit2":"O-wounds-2","O_hit3":"O-wounds-3","O_kick":"O-poses","O_kick1":"O-wounds-1","O_kick2":"O-wounds-2","O_kick3":"O-wounds-3","O_kneel":"O-poses","O_kneel1":"O-wounds-1","O_kneel2":"O-wounds-2","O_kneel3":"O-wounds-3","O_laugh":"menu","O_laugh1":"O-wounds-1","O_laugh2":"O-wounds-2","O_laugh3":"O-wounds-3","O_point":"O-poses","O_point1":"O-wounds-1","O_point2":"O-wounds-2","O_point3":"O-wounds-3","O_pull":"O-poses","O_pull1":"O-wounds-1","O_pull2":"O-wounds-2","O_pull3":"O-wounds-3","O_round":"O-poses","O_round1":"O-wounds-1","O_round2":"O-wounds-2","O_round3":"O-wounds-3","O_sad":"O-poses","O_sad1":"O-wounds-1","O_sad2":"O-wounds-2","O_sad3":"O-wounds-3","O_send":"O-poses","O_send1":"O-wounds-1","O_send2":"O-wounds-2","O_send3":"O-wounds-3","O_smoke":"O-poses","O_smoke1":"O-wounds-1","O_smoke2":"O-wounds-2","O_smoke3":"O-wounds-3","O_stand":"O-poses","O_stand1":"O-wounds-1","O_stand2":"O-wounds-2","O_stand3":"O-wounds-3","O_stressed":"O-poses","O_stressed1":"O-wounds-1","O_stressed2":"O-wounds-2","O_stressed3":"O-wounds-3","O_swing":"O-poses","O_swing1":"O-wounds-1","O_swing2":"O-wounds-2","O_swing3":"O-wounds-3","O_tired":"O-poses","O_tired1":"O-wounds-1","O_tired2":"O-wounds-2","O_tired3":"O-wounds-3","O_walk1":"O-poses","O_walk11":"O-wounds-1","O_walk12":"O-wounds-2","O_walk13":"O-wounds-3","O_walk2":"O-poses","O_walk21":"O-wounds-1","O_walk22":"O-wounds-2","O_walk23":"O-wounds-3","R_air":"R-poses","R_air1":"R-wounds-1","R_air2":"R-wounds-2","R_air3":"R-wounds-3","R_angry":"R-poses","R_angry1":"R-wounds-1","R_angry2":"R-wounds-2","R_angry3":"R-wounds-3","R_beaten":"R-poses","R_beaten1":"R-wounds-1","R_beaten2":"R-wounds-2","R_beaten3":"R-wounds-3","R_block":"R-poses","R_block1":"R-wounds-1","R_block2":"R-wounds-2","R_block3":"R-wounds-3","R_calm":"menu","R_calm1":"R-wounds-1","R_calm2":"R-wounds-2","R_calm3":"R-wounds-3","R_claw":"R-poses","R_claw1":"R-wounds-1","R_claw2":"R-wounds-2","R_claw3":"R-wounds-3","R_flat":"R-poses","R_flat1":"R-wounds-1","R_flat2":"R-wounds-2","R_flat3":"R-wounds-3","R_fling":"R-poses","R_fling1":"R-wounds-1","R_fling2":"R-wounds-2","R_fling3":"R-wounds-3","R_frenzy":"R-poses","R_frenzy1":"R-wounds-1","R_frenzy2":"R-wounds-2","R_frenzy3":"R-wounds-3","R_furious":"R-poses","R_furious1":"R-wounds-1","R_furious2":"R-wounds-2","R_furious3":"R-wounds-3","R_heavy":"R-poses","R_heavy1":"R-wounds-1","R_heavy2":"R-wounds-2","R_heavy3":"R-wounds-3","R_hit":"R-poses","R_hit1":"R-wounds-1","R_hit2":"R-wounds-2","R_hit3":"R-wounds-3","R_jab":"R-poses","R_jab1":"R-wounds-1","R_jab2":"R-wounds-2","R_jab3":"R-wounds-3","R_kick":"R-poses","R_kick1":"R-wounds-1","R_kick2":"R-wounds-2","R_kick3":"R-wounds-3","R_laugh":"menu","R_laugh1":"R-wounds-1","R_laugh2":"R-wounds-2","R_laugh3":"R-wounds-3","R_low":"R-poses","R_low1":"R-wounds-1","R_low2":"R-wounds-2","R_low3":"R-wounds-3","R_needles":"R-poses","R_needles1":"R-wounds-1","R_needles2":"R-wounds-2","R_needles3":"R-wounds-3","R_peace":"R-poses","R_peace1":"R-wounds-1","R_peace2":"R-wounds-2","R_peace3":"R-wounds-3","R_raise":"R-poses","R_raise1":"R-wounds-1","R_raise2":"R-wounds-2","R_raise3":"R-wounds-3","R_round":"R-poses","R_round1":"R-wounds-1","R_round2":"R-wounds-2","R_round3":"R-wounds-3","R_sad":"R-poses","R_sad1":"R-wounds-1","R_sad2":"R-wounds-2","R_sad3":"R-wounds-3","R_slam":"R-poses","R_slam1":"R-wounds-1","R_slam2":"R-wounds-2","R_slam3":"R-wounds-3","R_stab":"R-poses","R_stab1":"R-wounds-1","R_stab2":"R-wounds-2","R_stab3":"R-wounds-3","R_stressed":"R-poses","R_stressed1":"R-wounds-1","R_stressed2":"R-wounds-2","R_stressed3":"R-wounds-3","R_teeth":"R-poses","R_teeth1":"R-wounds-1","R_teeth2":"R-wounds-2","R_teeth3":"R-wounds-3","R_throw":"R-poses","R_throw1":"R-wounds-1","R_throw2":"R-wounds-2","R_throw3":"R-wounds-3","R_tired":"R-poses","R_tired1":"R-wounds-1","R_tired2":"R-wounds-2","R_tired3":"R-wounds-3","R_trophy":"R-poses","R_trophy1":"R-wounds-1","R_trophy2":"R-wounds-2","R_trophy3":"R-wounds-3","R_twist":"R-poses","R_twist1":"R-wounds-1","R_twist2":"R-wounds-2","R_twist3":"R-wounds-3","R_wind":"R-poses","R_wind1":"R-wounds-1","R_wind2":"R-wounds-2","R_wind3":"R-wounds-3","S_air":"S-poses","S_air1":"S-wounds-1","S_air2":"S-wounds-2","S_air3":"S-wounds-3","S_angry":"S-poses","S_angry1":"S-wounds-1","S_angry2":"S-wounds-2","S_angry3":"S-wounds-3","S_beaten":"S-poses","S_beaten1":"S-wounds-1","S_beaten2":"S-wounds-2","S_beaten3":"S-wounds-3","S_bite":"S-poses","S_bite1":"S-wounds-1","S_bite2":"S-wounds-2","S_bite3":"S-wounds-3","S_block":"S-poses","S_block1":"S-wounds-1","S_block2":"S-wounds-2","S_block3":"S-wounds-3","S_boom":"menu","S_boom1":"S-wounds-1","S_boom2":"S-wounds-2","S_boom3":"S-wounds-3","S_cackle":"S-poses","S_cackle1":"S-wounds-1","S_cackle2":"S-wounds-2","S_cackle3":"S-wounds-3","S_calm":"menu","S_calm1":"S-wounds-1","S_calm2":"S-wounds-2","S_calm3":"S-wounds-3","S_cross":"S-poses","S_cross1":"S-wounds-1","S_cross2":"S-wounds-2","S_cross3":"S-wounds-3","S_crush":"S-poses","S_crush1":"S-wounds-1","S_crush2":"S-wounds-2","S_crush3":"S-wounds-3","S_dance":"S-poses","S_dance1":"S-wounds-1","S_dance2":"S-wounds-2","S_dance3":"S-wounds-3","S_fire":"S-poses","S_fire1":"S-wounds-1","S_fire2":"S-wounds-2","S_fire3":"S-wounds-3","S_flat":"S-poses","S_flat1":"S-wounds-1","S_flat2":"S-wounds-2","S_flat3":"S-wounds-3","S_furious":"S-poses","S_furious1":"S-wounds-1","S_furious2":"S-wounds-2","S_furious3":"S-wounds-3","S_heavy":"S-poses","S_heavy1":"S-wounds-1","S_heavy2":"S-wounds-2","S_heavy3":"S-wounds-3","S_hit":"S-poses","S_hit1":"S-wounds-1","S_hit2":"S-wounds-2","S_hit3":"S-wounds-3","S_jab":"S-poses","S_jab1":"S-wounds-1","S_jab2":"S-wounds-2","S_jab3":"S-wounds-3","S_kick":"S-poses","S_kick1":"S-wounds-1","S_kick2":"S-wounds-2","S_kick3":"S-wounds-3","S_laugh":"menu","S_laugh1":"S-wounds-1","S_laugh2":"S-wounds-2","S_laugh3":"S-wounds-3","S_mic":"S-poses","S_mic1":"S-wounds-1","S_mic2":"S-wounds-2","S_mic3":"S-wounds-3","S_offer":"S-poses","S_offer1":"S-wounds-1","S_offer2":"S-wounds-2","S_offer3":"S-wounds-3","S_palm":"S-poses","S_palm1":"S-wounds-1","S_palm2":"S-wounds-2","S_palm3":"S-wounds-3","S_round":"S-poses","S_round1":"S-wounds-1","S_round2":"S-wounds-2","S_round3":"S-wounds-3","S_sad":"S-poses","S_sad1":"S-wounds-1","S_sad2":"S-wounds-2","S_sad3":"S-wounds-3","S_stressed":"S-poses","S_stressed1":"S-wounds-1","S_stressed2":"S-wounds-2","S_stressed3":"S-wounds-3","S_thrust":"S-poses","S_thrust1":"S-wounds-1","S_thrust2":"S-wounds-2","S_thrust3":"S-wounds-3","S_tired":"S-poses","S_tired1":"S-wounds-1","S_tired2":"S-wounds-2","S_tired3":"S-wounds-3","S_wind":"S-poses","S_wind1":"S-wounds-1","S_wind2":"S-wounds-2","S_wind3":"S-wounds-3","S_windup":"S-poses","S_windup1":"S-wounds-1","S_windup2":"S-wounds-2","S_windup3":"S-wounds-3","V_air":"V-poses","V_air1":"V-wounds-1","V_air2":"V-wounds-2","V_air3":"V-wounds-3","V_angry":"V-poses","V_angry1":"V-wounds-1","V_angry2":"V-wounds-2","V_angry3":"V-wounds-3","V_beaten":"V-poses","V_beaten1":"V-wounds-1","V_beaten2":"V-wounds-2","V_beaten3":"V-wounds-3","V_block":"V-poses","V_block1":"V-wounds-1","V_block2":"V-wounds-2","V_block3":"V-wounds-3","V_calm":"menu","V_calm1":"V-wounds-1","V_calm2":"V-wounds-2","V_calm3":"V-wounds-3","V_cast":"V-poses","V_cast1":"V-wounds-1","V_cast2":"V-wounds-2","V_cast3":"V-wounds-3","V_crush":"V-poses","V_crush1":"V-wounds-1","V_crush2":"V-wounds-2","V_crush3":"V-wounds-3","V_dive":"V-poses","V_dive1":"V-wounds-1","V_dive2":"V-wounds-2","V_dive3":"V-wounds-3","V_empty":"V-poses","V_empty1":"V-wounds-1","V_empty2":"V-wounds-2","V_empty3":"V-wounds-3","V_flat":"V-poses","V_flat1":"V-wounds-1","V_flat2":"V-wounds-2","V_flat3":"V-wounds-3","V_float":"V-poses","V_float1":"V-wounds-1","V_float2":"V-wounds-2","V_float3":"V-wounds-3","V_furious":"V-poses","V_furious1":"V-wounds-1","V_furious2":"V-wounds-2","V_furious3":"V-wounds-3","V_gut":"V-poses","V_gut1":"V-wounds-1","V_gut2":"V-wounds-2","V_gut3":"V-wounds-3","V_high":"V-poses","V_high1":"V-wounds-1","V_high2":"V-wounds-2","V_high3":"V-wounds-3","V_hit":"V-poses","V_hit1":"V-wounds-1","V_hit2":"V-wounds-2","V_hit3":"V-wounds-3","V_jab":"V-poses","V_jab1":"V-wounds-1","V_jab2":"V-wounds-2","V_jab3":"V-wounds-3","V_kick":"V-poses","V_kick1":"V-wounds-1","V_kick2":"V-wounds-2","V_kick3":"V-wounds-3","V_laugh":"menu","V_laugh1":"V-wounds-1","V_laugh2":"V-wounds-2","V_laugh3":"V-wounds-3","V_low":"V-poses","V_low1":"V-wounds-1","V_low2":"V-wounds-2","V_low3":"V-wounds-3","V_roar":"V-poses","V_roar1":"V-wounds-1","V_roar2":"V-wounds-2","V_roar3":"V-wounds-3","V_sad":"V-poses","V_sad1":"V-wounds-1","V_sad2":"V-wounds-2","V_sad3":"V-wounds-3","V_slash":"V-poses","V_slash1":"V-wounds-1","V_slash2":"V-wounds-2","V_slash3":"V-wounds-3","V_stressed":"V-poses","V_stressed1":"V-wounds-1","V_stressed2":"V-wounds-2","V_stressed3":"V-wounds-3","V_tired":"V-poses","V_tired1":"V-wounds-1","V_tired2":"V-wounds-2","V_tired3":"V-wounds-3","V_upper":"V-poses","V_upper1":"V-wounds-1","V_upper2":"V-wounds-2","V_upper3":"V-wounds-3","X_Rbot":"effects","X_Rtop":"effects","X_Sbot":"effects","X_Stop":"effects","X_apple":"effects","X_badluck":"effects","X_ball":"effects","X_banner":"effects","X_beam":"effects","X_bent":"effects","X_blade":"effects","X_blast":"effects","X_boom1":"effects","X_boom2":"effects","X_bottle":"effects","X_bulb":"effects","X_bullet":"effects","X_burn1":"effects","X_burn10":"effects","X_burn11":"effects","X_burn2":"effects","X_burn3":"effects","X_burn4":"effects","X_burn5":"effects","X_burn6":"effects","X_burn7":"effects","X_burn8":"effects","X_burn9":"effects","X_camcorder":"effects","X_cat1":"effects","X_cat3":"effects","X_cat4":"effects","X_cat5":"effects","X_cat6":"effects","X_cat8":"effects","X_chick1":"effects","X_chick2":"effects","X_chick3":"effects","X_chopshop":"effects","X_chupa1":"effects","X_chupa2":"effects","X_chupa3":"effects","X_chupa4":"effects","X_chupa5":"effects","X_chupa6":"effects","X_chupa7":"effects","X_chupasay":"effects","X_cig":"effects","X_cloud":"effects","X_cocoon":"effects","X_cocoon2":"effects","X_dish":"effects","X_doll":"effects","X_dolldead":"effects","X_dome":"effects","X_egg1":"effects","X_egg2":"effects","X_egg3":"effects","X_elbC":"effects","X_elbF":"effects","X_elbG":"effects","X_elbK":"effects","X_elbL":"effects","X_elbO":"effects","X_elbR":"effects","X_elbS":"effects","X_elbV":"effects","X_elcC":"effects","X_elcF":"effects","X_elcG":"effects","X_elcK":"effects","X_elcL":"effects","X_elcO":"effects","X_elcR":"effects","X_elcS":"effects","X_elcV":"effects","X_fire1":"effects","X_fire2":"effects","X_fire3":"effects","X_fixher":"effects","X_flash":"effects","X_g8arc":"effects","X_g8ball":"effects","X_g8bill":"effects","X_g8burst":"effects","X_g8gate":"effects","X_g8gate2":"effects","X_g8orb1":"effects","X_g8orb2":"effects","X_g8orb3":"effects","X_g8pig":"effects","X_g8pig2":"effects","X_g8pig3":"effects","X_g8pig4":"effects","X_gash":"effects","X_gore":"effects","X_goth1":"effects","X_goth2":"effects","X_goth3":"effects","X_goth4":"effects","X_goth5":"effects","X_goth6":"effects","X_goth7":"effects","X_goth8":"effects","X_grip":"effects","X_gun":"effects","X_head":"effects","X_hen1":"effects","X_hen2":"effects","X_hen3":"effects","X_hole":"effects","X_jaw":"effects","X_jeep1":"effects","X_jeep2":"effects","X_jeep3":"effects","X_juice":"effects","X_kaboom1":"effects","X_kaboom2":"effects","X_katana":"effects","X_key":"effects","X_lava1":"effects","X_lava2":"effects","X_lava3":"effects","X_lsp":"effects","X_mask1":"effects","X_mask2":"effects","X_mask3":"effects","X_mask4":"effects","X_muzzle":"effects","X_open":"effects","X_pfire1":"effects","X_pfire2":"effects","X_pfire3":"effects","X_pin":"effects","X_pinbent":"effects","X_pincushion":"effects","X_pinflare":"effects","X_pinhole":"effects","X_pinkbeam":"effects","X_pinkblast":"effects","X_pinkorb":"effects","X_pinkring":"effects","X_pinstuck":"effects","X_pit":"effects","X_portal":"effects","X_puff":"effects","X_rot":"effects","X_ruinme":"effects","X_runC":"effects","X_runF":"effects","X_runG":"effects","X_runK":"effects","X_runL":"effects","X_runO":"effects","X_runR":"effects","X_runS":"effects","X_runV":"effects","X_saya":"effects","X_scrap1":"effects","X_scrap2":"effects","X_scrap3":"effects","X_scrap4":"effects","X_shell0":"effects","X_shell1":"effects","X_shell2":"effects","X_shothit":"effects","X_skull":"effects","X_spit":"effects","X_splash":"effects","X_stack":"effects","X_staple":"effects","X_table":"effects","X_thorn":"effects","X_thread":"effects","X_tiedCh":"effects","X_tiedF":"effects","X_tiedFb":"effects","X_tiedFc":"effects","X_tiedFh":"effects","X_tiedG":"effects","X_tiedGb":"effects","X_tiedGc":"effects","X_tiedGh":"effects","X_tiedK":"effects","X_tiedKb":"effects","X_tiedKc":"effects","X_tiedKh":"effects","X_tiedL":"effects","X_tiedLb":"effects","X_tiedLc":"effects","X_tiedLh":"effects","X_tiedO":"effects","X_tiedOb":"effects","X_tiedOc":"effects","X_tiedOh":"effects","X_tiedR":"effects","X_tiedRb":"effects","X_tiedRc":"effects","X_tiedRh":"effects","X_tiedS":"effects","X_tiedSb":"effects","X_tiedSc":"effects","X_tiedSh":"effects","X_tiedV":"effects","X_tiedVb":"effects","X_tiedVc":"effects","X_tiedVh":"effects","X_timer":"effects","X_tripod":"effects","X_varc":"effects","X_vball":"effects","X_vbulb":"effects","X_vburst":"effects","X_vcap":"effects","X_vchair":"effects","X_vchair2":"effects","X_veins":"effects","X_vorb1":"effects","X_vorb2":"effects","X_vorb3":"effects","X_vsw1":"effects","X_vsw2":"effects","X_wab":"effects","X_web":"effects","X_webball":"effects","X_wfg":"effects","X_whd":"effects","X_wl1":"effects","X_wl2":"effects","Z_basement":"stage","Z_jungle":"stage","Z_roxy":"stage","r_crow":"effects","r_peck":"effects","r_run":"effects"}</script><script>(() => {
   // src/turn.js
   var SIDE = /[?&]side=1/.test(location.search) && self !== top;
   var canTurn = () => !SIDE && self === top && location.protocol !== "file:";
@@ -720,8 +720,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // I Can Fix Her! (And She Can Ruin Me!), only for Lyonz: once `hurt` capsules have landed on him since her last visit the Goth Girl steps in. She spits on his tank and up to `clean` gems melt away, junk first;
     // then she kicks the rival where it hurts and up to `ruin` of their best gems turn to junk that takes `seal` drops to crack open. `spit`, `gap`, `kiss` are the ticks each part takes
     crush: { hurt: 44, clean: 8, ruin: 5, seal: 2, spit: 100, gap: 50, kick: 40 },
-    // Near misses: a turn that reaches `from` but not the trick takes one off what the next trick needs, `most` off at the lowest (4, then 3). The trick itself puts it back to 4. This is every fighter's trick, `big` is the chain that ends in the big scene.
-    near: { size: 4, from: 3, most: 1, big: 6 },
+    // Near misses: a turn that reaches `from` but not the trick takes one off what the next trick needs, `most` off at the lowest (4, then 3). The trick itself puts it back to 4. This is every fighter's trick, `big` is the chain that ends in the big scene or a finish; so does a combo of `gems` crystals, whatever its chain.
+    near: { size: 4, from: 3, most: 1, big: 6, gems: 16 },
     // Chop Shop!, only for Freakshow: a 4 chain saws the rival's tank in half. The halves trade places and are stapled back together for `ticks`. Nothing joins across the cut.
     // Each of his bursts rips out a staple for `pay` attack; the rival pulls one with every group burst against the cut. No staples left, and the tank is whole again.
     // `room`: rows that must be free above the half that lands under the entry lane, or the halves stay where they are.
@@ -1698,7 +1698,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       g2.setTargetAtTime(v * to, t, 0.03);
       if (s) g2.setTargetAtTime(v, t + s, 0.2);
     }
-    hook(id) {
+    hook(id, at2 = 0) {
       const tune = id === "katana" ? this.cut : this.tune;
       if (id === (this.hooked || 0) || !this.bus || id && !tune) return;
       const x = this.audio.ctx, t = x.currentTime, fade = (g2, v, k) => {
@@ -1706,14 +1706,14 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         g2.setTargetAtTime(v, t, k);
       };
       if (this.reel) {
-        const { s, g: g2, at: at2 } = this.reel;
-        this.spun = [this.hooked, t - at2];
+        const { s, g: g2, at: at3 } = this.reel;
+        this.spun = [this.hooked, t - at3];
         fade(g2.gain, 0, 0.04);
         s.stop(t + 0.3);
         this.reel = null;
       }
       if (id) {
-        const from = this.spun?.[0] === id ? this.spun[1] % tune.duration : 0, s = x.createBufferSource(), g2 = x.createGain();
+        const from = id === "katana" ? Math.min(at2, tune.duration - 0.1) : this.spun?.[0] === id ? this.spun[1] % tune.duration : 0, s = x.createBufferSource(), g2 = x.createGain();
         s.buffer = tune;
         s.loop = id !== "katana";
         s.connect(g2).connect(this.hg);
@@ -10531,7 +10531,7 @@ void main(){
 
   // src/samples.js
   var import_meta = {};
-  var SET = { crow: 4, squawk: 6, hook: 1, lilith: 3, cackle: 2, laugh: 2, smack: 4, punch: 3, crunch: 3, gore: 3, axe: 3, clang: 3, boom: 2, heavewhoosh: 3, sawrev: 2, sawcut: 3, engine: 1, burnout: 1, thunder: 2, roar: 2, meow: 3, hiss: 2, purr: 1, shotgun: 2, pump: 1, web: 1, wood: 2, fire: 1, smallz: 2, oink: 5, pigscream: 3 };
+  var SET = { katana: 1, crow: 4, squawk: 6, hook: 1, lilith: 3, cackle: 2, laugh: 2, smack: 4, punch: 3, crunch: 3, gore: 3, axe: 3, clang: 3, boom: 2, heavewhoosh: 3, sawrev: 2, sawcut: 3, engine: 1, burnout: 1, thunder: 2, roar: 2, meow: 3, hiss: 2, purr: 1, shotgun: 2, pump: 1, web: 1, wood: 2, fire: 1, smallz: 2, oink: 5, pigscream: 3 };
   var NAMES = Object.entries(SET).flatMap(([k, n]) => Array.from({ length: n }, (_, i) => k + i));
   var bytes = (u) => {
     const s = atob(u.slice(u.indexOf(",") + 1)), b = new Uint8Array(s.length);
@@ -12259,7 +12259,7 @@ void main(){
   var SECOND_FX = { "X_jaw": [230, 400, 190, 346], "X_timer": [250, 130, 125, 65], "X_key": [200, 90, 100, 45], "X_dish": [560, 130, 280, 66], "X_dome": [470, 330, 235, 312], "X_table": [788, 310, 394, 300], "X_stack": [420, 800, 210, 790], "X_katana": [660, 90, 88, 49], "X_saya": [560, 70, 20, 36], "X_runK": [516, 635, 295, 633, 364, 215], "X_shell1": [543, 690, 271, 676], "X_shell2": [543, 690, 271, 317], "X_shell0": [543, 690, 271, 676], "X_wab": [340, 380, 170, 352], "X_whd": [230, 230, 115, 20], "X_wfg": [60, 130, 30, 14], "X_wl1": [260, 70, 18, 35], "X_wl2": [300, 60, 14, 30], "X_web": [1240, 1240, 620, 620] };
 
   // src/second.js
-  if (TEST) Object.assign(FX, SECOND_FX);
+  Object.assign(FX, SECOND_FX);
   var TAU10 = Math.PI * 2;
   var clamp13 = (v, a, b) => Math.max(a, Math.min(b, v));
   var rnd9 = (a = 1, b = 0) => b + Math.random() * (a - b);
@@ -12271,27 +12271,119 @@ void main(){
   var PINK = ["#ff2fb0", "#8cff5a", "#ff9de6"];
   var SECOND = {
     // cuts: not shown with the blood turned off
-    L: { act: "katana", name: "Katana", len: 30, won: 99, cuts: true },
+    L: { act: "katana", name: "Katana", skip: 2.1, len: 30, won: 99, cuts: true },
     F: { act: "wannaPlay", name: "Wanna Play a Game?", len: 30, won: 99, cuts: true },
     S: { act: "feedback", name: "Feedback", len: 30, won: 99, cuts: true },
     R: { act: "shrunkenHead", name: "Shrunken Head", len: 30, won: 99, cuts: true },
     C: { act: "dinnersServed", name: "Dinner’s Served", len: 30, won: 99, cuts: true },
     O: { act: "blackWidow", name: "Black Widow", len: 30, won: 99 },
     G: { act: "plutocracy", name: "Plutocracy", len: 30, won: 99 },
-    V: { act: "seeAllEvil", name: "See All Evil", len: 30, won: 99 },
+    V: { act: "everyEye", name: "See All Evil", len: 30, won: 99 },
     K: { act: "swallowedWhole", name: "Swallowed Whole", len: 30, won: 99 }
   };
   var ENCORE = {
     pickFinish(a) {
       const two = SECOND[a.w];
-      if (!TEST && !SECOND.live || !two || two.cuts && !this.set.gore) return null;
-      const F2 = this.set.fin ||= {}, k = this.force ?? (F2[a.w] || 0);
+      if (!two || two.cuts && !this.set.gore) return null;
+      const F2 = this.set.fin ||= {}, k = this.force ?? (a.shown === "two" ? 0 : a.shown === "one" ? 1 : F2[a.w] || 0);
+      a.shown = "";
       F2[a.w] = 1 - (F2[a.w] || 0);
       return k ? two : null;
     },
+    // ---- the same finishes in the middle of a match: a 6 chain, or CFG.near.gems crystals in one combo. They stay inside the arena, the tanks play on ----
+    midFinish(a) {
+      const R = ROSTER[a.w], two = SECOND[a.w];
+      if (this.fast || !two || this.view.m?.lesson) return null;
+      const M = this.set.mid ||= {}, k = this.forceMid ?? (M[a.w] || 0) % 3;
+      M[a.w] = ((M[a.w] || 0) + 1) % 3;
+      if (k === 1) return null;
+      const one = { act: R.finish, name: "Ultimate Finish", len: (R.finishLen || 6.6) - 1.5, cuts: R.cuts, one: true }, F2 = k ? one : two;
+      return F2.cuts && !this.set.gore ? null : F2;
+    },
+    showpiece(side, F2, links = 0) {
+      const a = this.a[side], v = this.a[1 - side], R = ROSTER[a.w], d = a.dir, keep = this.a.map((z) => ({ spikes: z.spikes, sick: z.sick, sawn: z.sawn, pins: z.pins, combo: z.combo, comboT: z.comboT }));
+      if (a.out || v.out || this.super >= 0) return;
+      this.q = [];
+      this.props = [];
+      this.room = this.cam = this.pal = this.fount = this.halves = null;
+      this.tags = [];
+      this.talk = null;
+      for (const z of this.a) this.reset(z);
+      const o = this.midway = { t: F2.skip || 0, len: F2.len, won: 99, side, cut: 0, mid: true, one: F2.one, keep, links };
+      this.super = side;
+      this.theme = 0;
+      this.dkT = 0;
+      this.landing = 0;
+      a.shown = F2.one ? "one" : "two";
+      a.act = v.act = 99;
+      a.x = a.tx = d * -420;
+      v.x = v.tx = d * R.mark;
+      this.put(a, R.glare, 9);
+      this.put(v, v.w + "_stressed", 9);
+      this.hush?.(2600);
+      this.aura(a, 1.6);
+      this.freeze(0.12);
+      this.snd("boom", 1, 0.7);
+      this.snd("axe", 0.9, 0.8);
+      this.title(F2.name, a, true);
+      a.dmg = Math.min(a.dmg, 0.5);
+      let set2 = true;
+      this[F2.act](a, v, o, (t, f) => this.later(set2 ? Math.max(0, t - (F2.skip || 0)) : t, f), d);
+      set2 = false;
+    },
+    endScene(cut2) {
+      const o = this.midway, a = this.a[o.side], v = this.a[1 - o.side];
+      this.midway = null;
+      this.q = [];
+      this.props = [];
+      this.halves = this.fount = this.pal = this.room = this.cam = this.talk = this.big = this.chair = null;
+      this.super = -1;
+      this.theme = 0;
+      this.dkT = 0;
+      this.dark = cut2 ? 0 : 1;
+      this.tags = [];
+      this.landing = 0.3;
+      this.a.forEach((z, i) => {
+        this.reset(z);
+        const { spikes, sick, sawn, pins } = o.keep[i];
+        Object.assign(z, { spikes, sick, sawn, pins, x: z.home });
+      });
+      if (cut2) return;
+      this.put(a, a.w + "_laugh", 1.4);
+      v.dmg = 1;
+      v.x = v.home;
+      v.y = -760;
+      v.vy = 200;
+      v.air = true;
+      v.bounce = 1;
+      this.put(v, ROSTER[v.w].hurt, 1);
+      this.gush(v.x, -300, 30, a.dir, 0.8);
+      const L = this.lands.filter((l) => l.k === "land"), big = L.sort((p, q) => q.tier - p.tier)[0];
+      this.lands = this.lands.filter((l) => l.k !== "land" && l.k !== "junk" || l === big);
+      if (o.links >= 8) this.later(1.6, () => {
+        if (!v.out && this.super < 0) this.choke(v, a);
+      });
+    },
+    promote() {
+      const o = this.over = this.midway;
+      this.midway = null;
+      o.mid = false;
+      o.from = o.t;
+      this.a[o.side].shown = "";
+      this.lands = [];
+      this.landing = 0;
+      this.name = null;
+      const a = this.a[o.side], v = this.a[1 - o.side];
+      a.act = v.act = 99;
+      if (o.one) {
+        const R = ROSTER[a.w];
+        o.len = R.finishLen || 6.6;
+        o.won = R.wonAt || 4.2;
+      }
+    },
     close(o, rest, wait2 = 0.5) {
       o.won = o.t + wait2;
-      o.len = o.t + rest;
+      o.len = o.t + (o.mid ? Math.min(rest, 1.3) : rest);
     },
     // the winner's name, and how long the picture stays
     snap(v, n, make2) {
@@ -12349,7 +12441,7 @@ void main(){
       this.gibs(X, Y, 12 * n, d);
       this.wet = [X, Y, d];
       this.splashLens(2.2);
-      this.onHit?.(2, 1 - this.over.side);
+      this.onHit?.(2, 1 - this.show.side);
     },
     held(a, n, o = {}) {
       return this.prop(n, { life: 99, back: 1, r: 0, ...o, fn: (p, dt) => {
@@ -12368,7 +12460,7 @@ void main(){
       let K, saya;
       this.theme = "katana";
       o.sync = 1;
-      o.clock = 0;
+      o.clock = o.t;
       this.prop(null, { life: 14, fn: () => {
         if (v.hide) return;
         v.x = v.tx = X;
@@ -12466,6 +12558,7 @@ void main(){
         this.put(a, "L_heavy", 9);
         K.r = 0.12 * d;
         o.grey = 1;
+        if (o.mid) this.dkT = 0.8;
         this.blood = [];
         this.bits = [];
         this.slash(X, -330, 14 * d, 2600);
@@ -12503,7 +12596,7 @@ void main(){
       S2(6.86, () => {
         this.snd("clonk", 1.1, 1.7);
         this.snd("ding", 0.8, 1.5);
-        this.word("*CLICK*", a.x - 30 * d, -760, 74, "#fff", 0.8);
+        this.word("*CLICK*", a.x + (o.mid && this.view.L.arena.band ? 330 : -30) * d, o.mid && this.view.L.arena.band ? -520 : -760, 74, "#fff", 0.8);
         this.put(a, "L_block", 9);
       });
       S2(7.4, () => {
@@ -12517,6 +12610,7 @@ void main(){
       S2(8.93, () => {
         this.close(o, 4, 0.9);
         o.grey = 0;
+        this.dkT = 0;
         saya.life = 0;
         this.slices(v, d);
         this.bang(X, -330, d, 1.2);
@@ -12541,9 +12635,10 @@ void main(){
       });
     },
     beatWord(s, i, X) {
-      const big = i > 3;
+      const big = i > 3, low = this.midway && this.view.L.arena.band;
+      if (low && big) return this.title(s, this.a[this.midway.side], true);
       this.tags = this.tags.filter((g2) => g2.beat === void 0);
-      const t = { s, x: big ? 0 : [-430, 430, -430, 430][i], y: big ? -770 : [-690, -690, -660, -660][i], z: big ? 200 : 158, c: big ? "#ff2f25" : ["#fff", "#d9b3ff", "#fff", "#d9b3ff"][i], t: 0, life: big ? 1.1 : 0.42, r: big ? 0 : [-0.08, 0.07, -0.05, 0.06][i], beat: i };
+      const t = { s, x: big ? 0 : [-430, 430, -430, 430][i] * (low ? 1.35 : 1), y: low ? -520 : big ? -770 : [-690, -690, -660, -660][i], z: low ? 130 : big ? 200 : 158, c: big ? "#ff2f25" : ["#fff", "#d9b3ff", "#fff", "#d9b3ff"][i], t: 0, life: big ? 1.1 : 0.42, r: big ? 0 : [-0.08, 0.07, -0.05, 0.06][i], beat: i };
       this.tags.push(t);
     },
     slices(v, d) {
@@ -13708,7 +13803,7 @@ void main(){
       S2(P0 + 2.4, () => this.snd("laugh", 0.9, 1));
     },
     // ---- Volt: look at the spiral ----
-    seeAllEvil(a, v, o, S2, d) {
+    everyEye(a, v, o, S2, d) {
       const X = v.x, g8 = a.w === "G", V7 = (n) => g8 ? { V_roar: "G_vroar", V_cast: "G_vcast", V_float: "G_vfloat", V_laugh: "G_vroar", V_calm: "G_vcalm" }[n] : n, P0 = 3.75;
       let k = 0, eyes = 0, gone2 = 0, s;
       this.g8art?.();
@@ -14264,7 +14359,7 @@ void main(){
       this.q = [];
       this.lands = [];
       this.landing = 0;
-      this.over = this.halves = this.fount = this.pal = this.name = null;
+      this.over = this.midway = this.halves = this.fount = this.pal = this.name = null;
       this.dark = 0;
       this.dkT = 0;
       this.stop = 0;
@@ -14285,6 +14380,10 @@ void main(){
         x.globalCompositeOperation = "source-over";
       }
     }
+    get show() {
+      return this.over || this.midway;
+    }
+    // a finish: on the full screen, or in the middle of a match
     busy() {
       return !!this.over && this.over.t < this.over.len;
     }
@@ -14625,12 +14724,13 @@ void main(){
         o.tier = Math.max(o.tier, t.tier, 1);
         o.links += t.links;
         o.n += t.n;
+        o.gems = Math.max(o.gems || 0, t.n);
         o.reactors += t.reactors;
         o.spec ||= t.spec;
         o.sup ||= t.sup;
         a.turn = freshLoad();
         if (live() && this.view.m.lesson) {
-          this.lands.push({ k: "land", side: d.side, links: o.links, tier: o.tier, n: d.strength, reactors: o.reactors, spec: o.spec, sup: o.sup, t: 0 });
+          this.lands.push({ k: "land", side: d.side, links: o.links, tier: o.tier, n: d.strength, reactors: o.reactors, gems: o.gems, spec: o.spec, sup: o.sup, t: 0 });
           a.load = null;
         }
         if (ok(d) && idle(v) && d.strength > 2) this.put(v, v.w + "_stressed", 0.6);
@@ -14641,11 +14741,12 @@ void main(){
         else if (o) a.load = freshLoad();
         if (!live()) return;
         if (!o) return void this.lands.push({ k: "junk", side: d.side, p: d.strength, t: 0 });
-        const w = this.lands.find((l2) => l2.k === "land" && l2.side === a.i), l = { k: "land", side: a.i, links: o.links, tier: Math.max(1, o.tier, d.strength > 5 ? 2 : 1), n: d.strength, reactors: o.reactors, spec: o.spec, sup: o.sup, t: 0 };
+        const w = this.lands.find((l2) => l2.k === "land" && l2.side === a.i), l = { k: "land", side: a.i, links: o.links, tier: Math.max(1, o.tier, d.strength > 5 ? 2 : 1), n: d.strength, reactors: o.reactors, gems: o.gems, spec: o.spec, sup: o.sup, t: 0 };
         if (w) {
           w.tier = Math.max(w.tier, l.tier);
           w.links += l.links;
           w.n += l.n;
+          w.gems = Math.max(w.gems || 0, l.gems || 0);
           w.reactors += l.reactors;
           w.spec ||= l.spec;
           w.sup ||= l.sup;
@@ -14876,7 +14977,11 @@ void main(){
         this.hit(v, kind, { by: a, p: Math.min(1.3, 0.75 + i * 0.06), dir: a.dir, hold: true });
         this.verse?.beat(l.side);
       });
-      const G = k >= CFG.near.big && (this.volted(a) ? ["Overload", "overload", 2.9] : R.grands ? R.grands[a.gn = ((a.gn ?? -1) + 1) % R.grands.length] : R.grand), end = () => {
+      const huge = k >= CFG.near.big || (l.gems || 0) >= CFG.near.gems, F2 = huge && this.midFinish(a), G = huge && !F2 && (this.volted(a) ? ["Overload", "overload", 2.9] : R.grands ? R.grands[a.gn = ((a.gn ?? -1) + 1) % R.grands.length] : R.grand), end = () => {
+        if (F2) {
+          this.up(v);
+          return this.showpiece(l.side, F2, links);
+        }
         if (G) {
           this.up(v);
           this.superMove(l.side, 0, G);
@@ -14892,7 +14997,7 @@ void main(){
         });
       };
       lead ? this.later(long, end) : end();
-      if (l.spec && k !== R.special) this.later(long + (G ? G[2] + 0.35 : 0.55), () => {
+      if (l.spec && !F2 && k !== R.special) this.later(long + (G ? G[2] + 0.35 : 0.55), () => {
         if (this.super < 0 && !v.out) {
           this.up(v);
           this.aura(a, 1);
@@ -18028,6 +18133,10 @@ void main(){
     // ---- match point ----
     win(side, last2) {
       const a = this.a[side], v = this.a[1 - side], R = ROSTER[a.w], [wind, heavy2, round] = R.ko;
+      if (this.midway) {
+        if (last2 && this.midway.side === side && (this.midway.one ? this.midway.t < 3 : this.midway.len > 20) && !this.fast) return this.promote();
+        this.endScene(true);
+      }
       this.q = [];
       this.props = [];
       this.room = this.cam = null;
@@ -18087,6 +18196,7 @@ void main(){
     }
     // a move's painted name is up: no other words over it
     shoutOut(o, s) {
+      if (o.mid) this.title(s, this.a[o.side], true);
       o.say = s;
       o.t0 = o.t;
     }
@@ -18690,7 +18800,7 @@ void main(){
         let goal2 = clamp14((f[i] - 0.16) / 0.62 + Math.max(0, f[i] - f[1 - i]) * 0.35 + Math.min(0.15, b.pending * 0.012) + a.scars, 0, 1);
         if (b.danger) goal2 = Math.max(goal2, 0.82);
         if (this.force) goal2 = this.force[i];
-        if (a.out || this.over && i !== this.over.side) goal2 = 1;
+        if (a.out || this.show && i !== this.show.side) goal2 = 1;
         const was = a.dmg;
         a.dmg += clamp14(goal2 - a.dmg, -dt * (this.force ? 1.5 : this.t < a.heal ? 0.5 : 0.13), dt * (this.force ? 1.5 : 0.3));
         a.bump = Math.max(0, a.bump - dt * 0.05);
@@ -18727,7 +18837,7 @@ void main(){
       return ROSTER[w].idle;
     }
     step(dt, m) {
-      const S2 = this.over;
+      const S2 = this.show;
       if (S2?.sync) {
         if (S2.late > 0) {
           for (const o of this.q) o.t -= S2.late;
@@ -18761,7 +18871,7 @@ void main(){
         }
         a.jig *= Math.exp(-dt * 7);
         a.squash *= Math.exp(-dt * 11);
-        if (a.press && !this.over) a.press = Math.max(0, a.press - dt * 1.5);
+        if (a.press && !this.show) a.press = Math.max(0, a.press - dt * 1.5);
         a.trailT = Math.max(0, (a.trailT || 0) - dt);
         a.saw = Math.max(0, a.saw - dt);
         if (a.saw > 0 && Math.random() < dt * 14) this.bits.push({ k: "d", x: a.x + 60, y: -260, vx: rnd10(120, -40), vy: -160, r: rnd10(26, 12), t: 0, life: 0.6 });
@@ -18830,7 +18940,7 @@ void main(){
           if (a.act <= 0) a.tx = null;
           if (Math.abs(a.vx) < 140) a.x += (goal2 - a.x) * (1 - Math.exp(-dt * (a.act > 0 ? 22 : 7)));
           a.x = clamp14(a.x, -this.half + 110, this.half - 110);
-          if (a.hold <= 0 && !this.over && !a.out) {
+          if (a.hold <= 0 && !this.show && !a.out) {
             const n = this.mood(a);
             if (n !== a.pose && a.at > 0.35) {
               a.pose = n;
@@ -19135,7 +19245,7 @@ void main(){
         x.restore();
       }
       const N = CHEST[a.pose], worn = N && this.view.m?.boards[a.i].worn;
-      if (worn?.length && !this.over) this.necklace(x, a, N, worn, flip, (off) => sway2 * off * off + jig * Math.sin(off * 9 - T2 * 55) * (0.25 + off));
+      if (worn?.length && !this.show) this.necklace(x, a, N, worn, flip, (off) => sway2 * off * off + jig * Math.sin(off * 9 - T2 * 55) * (0.25 + off));
       if (a.flash > 0 && !this.set.calm) {
         a.white ||= canvas(w, h, (q) => {
           q.drawImage(c, 0, 0);
@@ -19250,7 +19360,7 @@ void main(){
         x.drawImage(im, -P2[2], -P2[3]);
         x.restore();
       };
-      if (!this.over && !this.room) for (const a of this.a) this.platter(x, a);
+      if (!this.show && !this.room) for (const a of this.a) this.platter(x, a);
       this.draws(x, 0);
       if (!this.room) this.petDraw(x);
       const [p, q] = this.a, first = this.front === 1 ? [p, q] : [q, p];
@@ -19387,7 +19497,7 @@ void main(){
       }
     }
     cutting(x) {
-      const o = this.over;
+      const o = this.show;
       if (!o?.saw || this.halves || !o.cut) return;
       const v = this.a[1 - o.side], y = -640 + o.cut * 600;
       x.lineCap = "round";
@@ -19586,9 +19696,10 @@ void main(){
         if (!a.out && a.down <= 0) this.say(a, l.s);
       }
       if (this.over) this.over.t += dt;
+      else if (this.midway && (this.midway.t += dt) >= this.midway.len) this.endScene();
       this.tick = dt;
-      if (this.over?.sync && this.theme) {
-        const o = this.over, at2 = this.songAt?.();
+      if (this.show?.sync && this.theme) {
+        const o = this.show, at2 = this.songAt?.();
         if (at2 == null) o.late = (o.late || 0) + (this.stop > 0 ? dt : 0);
         else if (dt) o.late = Math.max(0, at2 - o.clock - dt);
       }
@@ -19602,7 +19713,7 @@ void main(){
         if (dt) for (let i = 0; i < n; i++) this.step(dt / n, m);
       }
       if (this.over) return;
-      if (this.halves) this.halves = null;
+      if (this.halves && !this.midway) this.halves = null;
       this.view.bigMove = this.super >= 0;
       if (this.super < 0) this.fixing = this.ruining = false;
       const f = A.fighters[0], k = Math.min(f.h / 640, A.w / 1560), cx = A.x + A.w / 2, _ = this.half = Math.min(LANE, A.w / 2 / k), z = this.set.calm ? 1 : this.zoom, sh = this.sh ** 1.4 * 26 * k * 1.6, sx = Math.sin(now * 0.083) * sh, sy = Math.cos(now * 0.071) * sh * 0.7;
@@ -19610,7 +19721,13 @@ void main(){
       x.save();
       x.beginPath();
       x.rect(A.x, A.y, A.w, A.h);
-      x.clip();
+      if (this.midway || this.room) {
+        for (const n of this.view.L.next) if (n && n.x + n.w > A.x && n.x < A.x + A.w && n.y + n.h > A.y && n.y < A.y + A.h) {
+          const l2 = Math.max(n.x, A.x), t = Math.max(n.y, A.y);
+          x.rect(l2, t, Math.min(n.x + n.w, A.x + A.w) - l2, Math.min(n.y + n.h, A.y + A.h) - t);
+        }
+      }
+      x.clip("evenodd");
       this.a[0].home = -(cx - A.fighters[0].x) / k * 0.94;
       this.a[1].home = -this.a[0].home;
       if (this.tint) {
@@ -19618,13 +19735,14 @@ void main(){
         x.fillRect(A.x, A.y, A.w, A.h);
       }
       x.save();
-      this.wide_ = (this.wide_ ?? 1) + ((A.band && this.super >= 0 && this.fixing ? 0.7 : 1) - (this.wide_ ?? 1)) * (1 - Math.exp(-dt * 9));
+      this.wide_ = (this.wide_ ?? 1) + ((this.midway ? Math.min(1, _ / 860) : A.band && this.super >= 0 && this.fixing ? 0.7 : 1) - (this.wide_ ?? 1)) * (1 - Math.exp(-dt * 9));
       const near = (this.room && !A.band ? 1.27 : 1) * this.wide_;
       x.translate(cx + sx, f.y + sy);
       x.scale(k * z * near, k * z * near);
       x.translate(-this.zx * (z - 1), 0);
       this.world(x);
       x.restore();
+      if (this.midway?.grey) this.bleach(x, A);
       this.tape(x, A.x, A.y, A.w, A.h, dt);
       for (const a of this.a) if (a.comboT > 0 && a.combo > 1 && !(A.band && this.clucking())) {
         const n = a.combo + " HITS", gap = A.y + A.h - A.floor, s = (A.band ? Math.min(24, gap * 0.72) : clamp14(A.w * 0.085, 17, 62)) * (1 + (this.set.calm ? 0 : a.pop * (A.band ? 0.16 : 0.55))), al = Math.min(1, a.comboT * 3), Y = A.band ? A.floor + gap * 0.56 : A.clear + s * 0.35, R = a.i, X = R ? A.x + A.w - 8 : A.x + 8, c = A.band ? "#ffd23f" : HOT2[Math.min(4, 1 + (a.combo / 4 | 0))];
@@ -19705,10 +19823,28 @@ void main(){
       b.rows.forEach((t, i) => x.fillText(t, ex, ey + (i - (b.rows.length - 1) / 2) * z * 1.12 + z * 0.04));
       x.restore();
     }
+    bleach(x, A) {
+      const m = x.getTransform(), p = m.a, w = Math.ceil(A.w * p), h = Math.ceil(A.h * p), X = Math.round(A.x * p + m.e), Y = Math.round(A.y * p + m.f), c = this.pale ||= document.createElement("canvas"), q = c.getContext("2d");
+      if (c.width !== w || c.height !== h) {
+        c.width = w;
+        c.height = h;
+      }
+      q.globalCompositeOperation = "copy";
+      q.drawImage(x.canvas, -X, -Y);
+      q.globalCompositeOperation = "saturation";
+      q.fillStyle = "#808080";
+      q.fillRect(0, 0, w, h);
+      q.globalCompositeOperation = "destination-in";
+      q.drawImage(x.canvas, -X, -Y);
+      x.save();
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.drawImage(c, X, Y);
+      x.restore();
+    }
     finish(x) {
       const o = this.over;
       if (!o) return;
-      const V7 = this.view, w = V7.W, h = V7.H, A = V7.L.arena, u = smooth3(Math.min(1, o.t / 0.35)), tall = h > w, k = Math.min(h * (tall ? 0.4 : 0.62) / 640, w / (tall ? 1330 : 1720)), fy = h * (tall ? 0.66 : 0.86), now = performance.now(), sh = this.sh ** 1.3 * 22 * (this.set.calm ? 0 : 1), sx = Math.sin(now * 0.083) * sh, sy = Math.cos(now * 0.071) * sh, wide2 = ROSTER[this.a[o.side].w].wide, z = (o.t < 0.7 ? mix4(1, wide2, smooth3(o.t / 0.7)) : this.halves && o.t > 3 ? mix4(wide2, 0.98, smooth3(Math.min(1, (o.t - 3) / 0.8))) : wide2 + 0.04 * Math.min(1, (o.t - 0.7) / 1.2)) + (this.zoom - 1) * 0.6;
+      const V7 = this.view, w = V7.W, h = V7.H, A = V7.L.arena, u = smooth3(Math.min(1, (o.t - (o.from || 0)) / 0.35)), tall = h > w, k = Math.min(h * (tall ? 0.4 : 0.62) / 640, w / (tall ? 1330 : 1720)), fy = h * (tall ? 0.66 : 0.86), now = performance.now(), sh = this.sh ** 1.3 * 22 * (this.set.calm ? 0 : 1), sx = Math.sin(now * 0.083) * sh, sy = Math.cos(now * 0.071) * sh, wide2 = ROSTER[this.a[o.side].w].wide, z = (o.t < 0.7 ? mix4(1, wide2, smooth3(o.t / 0.7)) : this.halves && o.t > 3 ? mix4(wide2, 0.98, smooth3(Math.min(1, (o.t - 3) / 0.8))) : wide2 + 0.04 * Math.min(1, (o.t - 0.7) / 1.2)) + (this.zoom - 1) * 0.6;
       x.save();
       x.globalAlpha = 1;
       x.fillStyle = "#08020a";
@@ -19768,8 +19904,8 @@ void main(){
       x.fillStyle = "#000";
       x.fillRect(0, 0, w, bar);
       x.fillRect(0, h - bar, w, bar);
-      if (o.t < 1.25) this.text(x, "ULTIMATE FINISH", w / 2, bar + Math.min(w * 0.06, 60), Math.min(w * 0.1, h * 0.12, 92) * (1 + Math.max(0, 0.15 - o.t) * 6), "#ff2f25", 0, Math.min(1, (1.25 - o.t) * 5));
-      if (o.say) {
+      if (o.t - (o.from || 0) < 1.25) this.text(x, "ULTIMATE FINISH", w / 2, bar + Math.min(w * 0.06, 60), Math.min(w * 0.1, h * 0.12, 92) * (1 + Math.max(0, 0.15 - o.t + (o.from || 0)) * 6), "#ff2f25", 0, Math.min(1, (1.25 - o.t + (o.from || 0)) * 5));
+      if (o.say && o.t - (o.from || 0) >= (o.from ? 1.25 : 0)) {
         const u2 = o.t - (o.t0 ||= o.t);
         this.text(x, o.say, w / 2, bar + Math.min(w * 0.065, 66), Math.min(w * 0.1, h * 0.13, 100) * (this.set.calm ? 1 : 1 + Math.max(0, 0.14 - u2) * 6 + 0.02 * Math.sin(u2 * 20)), "#ff2f25", -0.03, 1);
       }
@@ -20004,7 +20140,7 @@ void main(){
         row("Chain 2", M(2));
         row("Chain 3", M(3), "Warms up the trick: a 3 is enough next time");
         row("Chain 4 or 5", R.six.replace("!", ""), TRICK2[a.w], true);
-        row("Chain 6 and up", R.grands ? R.grands.map((g2) => g2[0]).join(" or ") : R.grand[0], "The trick first, then the big scene", true);
+        row("Chain 6 and up", [SECOND[a.w].name, ...R.grands ? R.grands.map((g2) => g2[0]) : [R.grand[0]], ABOUT[a.w].finish].join(", "), "They take turns. 16 crystals smashed in one combo does it too", true);
         row("Full Freak Meter", R.superName, "Bursts fill it fastest");
         if (volt) row("Near the top", "Volt", "For five turns your 4 chain is Glitch: it hides their next gems");
         if (R.hit) row("Hit enough", R.hit.replace("!", ""), "She melts your junk, then ruins their best gems");
@@ -20070,7 +20206,7 @@ void main(){
         $("sel-skin").textContent = `Outfit: ${S2.skin[w] ? OUTFIT[w] : "Classic"}`;
         $("sel-skin").setAttribute("aria-pressed", !!S2.skin[w]);
       }
-      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (SHE(w) ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". Hit him enough and the Goth Girl steps in: she fixes his tank and ruins theirs." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "C" ? ". Films his attacks and plays them back. His logo gems drop a saw blade in their tank." : "") + (w === "O" ? ". Her black cat walks on their stack and swats their gems away. Her logo gems drop a saw blade in their tank." : "") + (w === "G" ? ". Rolls their gems up as pig cops. Close to the top, Volt takes over and hides their next gems." : "") + (w === "V" ? ". Turns the lights off in their tank." : "") + (w === "K" ? ". Lays rotten eggs in their tank. What hatches eats their gems." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["4 chain", R.six], ["6+ chain", R.grand[0]], ["Freak Meter", R.superName], ...R.hit ? [["When hit", R.hit]] : [], ["Finisher", ABOUT[w].finish]].map(([k, v]) => {
+      $("sel-info").replaceChildren(el2("p", "", ABOUT[w].tag + (SHE(w) ? ". Her shrunken head gems eat their crystals." : w === "L" ? ". Hit him enough and the Goth Girl steps in: she fixes his tank and ruins theirs." : "") + (w === "S" ? " Her apples turn attacks around." : w === "R" ? " Her pins hang gems in mid-air." : "") + (w === "C" ? ". Films his attacks and plays them back. His logo gems drop a saw blade in their tank." : "") + (w === "O" ? ". Her black cat walks on their stack and swats their gems away. Her logo gems drop a saw blade in their tank." : "") + (w === "G" ? ". Rolls their gems up as pig cops. Close to the top, Volt takes over and hides their next gems." : "") + (w === "V" ? ". Turns the lights off in their tank." : "") + (w === "K" ? ". Lays rotten eggs in their tank. What hatches eats their gems." : "") + (w === "F" ? ". Saws their tank in half and staples it back wrong." : "")), ...[["4 chain", R.six], ["6+ chain", R.grand[0]], ["Freak Meter", R.superName], ...R.hit ? [["When hit", R.hit]] : [], ["Finishers", `${SECOND[w].name}, ${ABOUT[w].finish}`]].map(([k, v]) => {
         const r = el2("span", "mv");
         r.append(el2("i", "", k), el2("em", "", v));
         return r;
@@ -20893,9 +21029,9 @@ void main(){
   var log = new RoundLog();
   var chainNow = 0;
   var logged = 0;
-  var tapeIn = (h) => TEST ? tapeUrl(h) : null;
+  var tapeIn = (h) => tapeUrl(h);
   var cursed = tapeIn(location.hash) || tapeIn(location.search);
-  var ripped = TEST && !cursed && /[#&?]tape=/.test(location.hash + location.search);
+  var ripped = !cursed && /[#&?]tape=/.test(location.hash + location.search);
   var foe = "F";
   var other = (w) => {
     const all = ORDER.filter((k) => k !== w && k !== foe && open(k, set.trophies));
@@ -21080,7 +21216,6 @@ void main(){
     $2("panel").dataset.s = sec;
     if (sec === "pause") $2("p-again").hidden = lastGame === "tower" && set.tower.kind === "endless" && lesson < 0;
     if (sec === "home") {
-      $2("h-tape").hidden = !TEST;
       $2("h-cursed").hidden = !cursed;
       if (cursed) $2("h-cursed").textContent = `Cursed by ${cursed.name || "a friend"}: press play`;
       const R = set.run, W2 = set.tower;
@@ -21333,7 +21468,7 @@ void main(){
     $2(say).textContent = ok ? good : "Could not copy it here. Hold it down to copy it yourself.";
   }
   addEventListener("hashchange", () => {
-    if (TEST && /tape=/.test(location.hash)) {
+    if (/tape=/.test(location.hash)) {
       cursed = tapeIn(location.hash);
       ripped = !cursed;
       if (title?.on && (mode === "home" || mode === "over")) tapeScreen();
@@ -22121,7 +22256,7 @@ void main(){
       songs.on = null;
       view.mic = -1;
     }
-    songs.hook(fighting() ? fight.anthem : 0);
+    songs.hook(fighting() ? fight.anthem : 0, fight.show?.clock);
     songs.play(fighting() || mode === "over" && lesson < 0 && !document.hidden, mode === "over" ? 0.55 : 1);
   }
   async function boot(d) {
