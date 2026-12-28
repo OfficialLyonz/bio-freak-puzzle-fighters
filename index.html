@@ -10325,19 +10325,26 @@ void main(){
         x.globalAlpha = Math.min(on ? 0.94 : 1, (1 - k) * 4);
         x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
         x.font = `800 ${Math.round(size2)}px ${FONT3}`;
-        const wd = x.measureText(p.big).width + size2 * 0.3, zf = Math.min(z, Math.max(1, (this.W - 8) / wd)), Xf = zf * wd < this.W - 8 ? clamp12(X, 4 + zf * wd / 2, this.W - 4 - zf * wd / 2) : this.W / 2;
-        x.setTransform(this.dpr * zf, 0, 0, this.dpr * zf, Xf * this.dpr, Y * this.dpr);
-        this.label((lit ? "B" : "b") + p.side, p.big, size2, lit ? p.c.light : "#fff", lit ? "#fff" : p.c.css, 0, 0, 0, 800);
+        const sz = clamp12(size2 * 0.4, 15, 34);
+        let rows = [];
         if (p.small && size2 > 15) {
-          const z2 = clamp12(size2 * 0.4, 15, 34), room = (on ? tank.w : a.wide || a.w) - 8, W_ = p.small.split(" ");
-          let rows = [p.small];
-          if (p.small.length * z2 * 0.43 > room && W_.length > 2) {
+          const room = (on ? tank.w : a.wide || a.w) - 8, W_ = p.small.split(" ");
+          rows = [p.small];
+          if (p.small.length * sz * 0.43 > room && W_.length > 2) {
             let i = 1;
             while (i < W_.length - 1 && W_.slice(0, i).join(" ").length < p.small.length / 2) i++;
             rows = [W_.slice(0, i).join(" "), W_.slice(i).join(" ")];
           }
-          rows.forEach((r, i) => this.label("c" + p.side + (i || ""), r, z2, p.c.light, "#000", 0, size2 * 0.82 + i * z2 * 1.15));
         }
+        let wd = x.measureText(p.big).width + size2 * 0.3;
+        if (rows.length) {
+          x.font = `800 ${Math.round(sz)}px ${FONT3}`;
+          for (const r of rows) wd = Math.max(wd, x.measureText(r).width + sz * 0.6);
+        }
+        const zf = Math.min(z, Math.max(1, (this.W - 8) / wd)), Xf = zf * wd < this.W - 8 ? clamp12(X, 4 + zf * wd / 2, this.W - 4 - zf * wd / 2) : this.W / 2;
+        x.setTransform(this.dpr * zf, 0, 0, this.dpr * zf, Xf * this.dpr, Y * this.dpr);
+        this.label((lit ? "B" : "b") + p.side, p.big, size2, lit ? p.c.light : "#fff", lit ? "#fff" : p.c.css, 0, 0, 0, 800);
+        rows.forEach((r, i) => this.label("c" + p.side + (i || ""), r, sz, p.c.light, "#000", 0, size2 * 0.82 + i * sz * 1.15));
       }
       x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       x.globalAlpha = 1;
@@ -13645,7 +13652,7 @@ void main(){
           this.gush(hx, y, 20, d, 1.2);
           for (let k = 0; k < 4; k++) this.splat(hx + rnd11(190, -190), rnd11(50, -10), rnd11(28, 10));
           if (i & 1) this.splashLens(1.1);
-          if (this.set.words && !last2) this.word(["TILL", "DEATH", "DO", "US", "PART", "BABE", "♥"][i], hx + (i & 1 ? 90 : -120) * d, i & 1 ? -640 : -560, 120, i & 1 ? "#ffe08a" : "#ff6a7a", 0.4);
+          if (this.set.words && !last2) this.word(["TILL", "DEATH", "DO", "US", "PART", "BABE", "♥"][i], hx + (i & 1 ? 90 : 130) * d, i & 1 ? -640 : -760, 120, i & 1 ? "#ffe08a" : "#ff6a7a", 0.4);
           if (last2) {
             this.bang(hx, -120, d, 1.25);
             this.shards(hx, -150, 26, d);
@@ -14622,15 +14629,29 @@ void main(){
         this.snd("clonk", 1, 0.5);
         this.snd("bass", 0.8, 0.6);
       });
-      [0, 1, 2, 3].forEach((i) => S2(1 + i * 0.2, () => {
-        this.dark = 1;
-        this.slash(X + rnd12(120, -120), -400 + i * 50, [30, -40, 12, -20][i], 900);
-        this.snd("axe", 0.8, 1 + i * 0.08);
-        this.snd("gore", 1, 0.8 + i * 0.1);
-        this.wet = [X, -400, i & 1 ? 1 : -1];
-        this.splashLens(1.1);
-        this.shake(0.6);
-      }));
+      [[1.05, "C_kstab", 6, 40], [1.27, "C_kslash", -24, 20], [1.48, "C_khigh", 62, 130], [1.7, "C_kstab", -8, -40]].forEach(([t, pose, deg, out7], i) => {
+        if (i) S2(t - 0.09, () => {
+          this.put(a, i === 2 ? "C_klow" : "C_kup", 9);
+          a.x = a.tx = X - 330 * d;
+        });
+        S2(t, () => {
+          this.dark = 1;
+          this.put(a, pose, 9);
+          this.reachTo(a, X - out7 * d);
+          a.squash = 0.14;
+          this.put(v, ROSTER[W2].hurt, 9);
+          v.jig = 1.3;
+          v.x = v.tx = X + 14 * (i & 1 ? 1 : -1);
+          const Y = -[410, 480, 440, 390][i];
+          this.slash(X, Y, deg * d, 620);
+          this.gush(X, Y, 30, d, 1);
+          this.snd("axe", 0.8, 1 + i * 0.08);
+          this.snd("gore", 1, 0.8 + i * 0.1);
+          this.wet = [X, Y, i & 1 ? 1 : -1];
+          this.splashLens(1.1);
+          this.shake(0.6);
+        });
+      });
       S2(end, () => {
         this.down(1);
         this.dkT = 0;
@@ -20276,6 +20297,15 @@ void main(){
     aura(a, s) {
       this.fx.push({ k: "aura", on: a, x: 0, y: 0, r: 520, c: ROSTER[a.w].color, t: 0, life: s });
     }
+    inside(x, g2, z) {
+      const m = x.getTransform(), V7 = this.view, a = V7.L.arena, D = V7.dpr || 1, full2 = V7.finale || !a.w, l = full2 ? 0 : a.x, r = full2 ? V7.W : a.x + a.w, q = Math.abs(m.a) / D || 1;
+      x.save();
+      x.font = `800 ${z}px ${FONT4}`;
+      const h = (x.measureText(g2.s).width / 2 + z * 0.22) * q + 5;
+      x.restore();
+      const at2 = (m.a * g2.x + m.e) / D;
+      return h * 2 > r - l ? g2.x : (Math.max(l + h, Math.min(r - h, at2)) * D - m.e) / (m.a || 1);
+    }
     word(s, x, y, z, c, life = 0.85) {
       if (!this.set.words || this.sign()) return;
       this.tags = this.tags.filter((g2) => Math.abs(g2.y - y) > 90 || Math.abs(g2.x - x) > 420).slice(-3);
@@ -21170,7 +21200,7 @@ void main(){
       for (const g2 of this.tags) {
         if (talk && g2.y < -700) continue;
         const u = g2.t / g2.life, k = this.set.calm ? 1 : g2.t < 0.1 ? 1.6 - g2.t / 0.1 * 0.6 : 1 + 0.03 * Math.sin(g2.t * 26);
-        this.text(x, g2.s, g2.x, g2.y, g2.z * k, g2.c, g2.r, Math.min(1, (1 - u) * 5));
+        this.text(x, g2.s, this.inside(x, g2, g2.z * Math.max(k, 1.03)), g2.y, g2.z * k, g2.c, g2.r, Math.min(1, (1 - u) * 5));
       }
     }
     gone(x) {
@@ -21604,7 +21634,10 @@ void main(){
       if (o.t - (o.from || 0) < 1.25) this.text(x, "ULTIMATE FINISH", w / 2, bar + Math.min(w * 0.06, 60), Math.min(w * 0.1, h * 0.12, 92) * (1 + Math.max(0, 0.15 - o.t + (o.from || 0)) * 6), "#ff2f25", 0, Math.min(1, (1.25 - o.t + (o.from || 0)) * 5));
       if (o.say && o.t - (o.from || 0) >= (o.from ? 1.25 : 0)) {
         const u2 = o.t - (o.t0 ||= o.t);
-        this.text(x, o.say, w / 2, bar + Math.min(w * 0.065, 66), Math.min(w * 0.1, h * 0.13, 100) * (this.set.calm ? 1 : 1 + Math.max(0, 0.14 - u2) * 6 + 0.02 * Math.sin(u2 * 20)), "#ff2f25", -0.03, 1);
+        const sz = Math.min(w * 0.1, h * 0.13, 100);
+        x.font = `800 100px ${FONT4}`;
+        const mx = (w - 14) / (x.measureText(o.say).width + 30) * 100;
+        this.text(x, o.say, w / 2, bar + Math.min(w * 0.065, 66), Math.min(mx, sz * (this.set.calm ? 1 : 1 + Math.max(0, 0.14 - u2) * 6 + 0.02 * Math.sin(u2 * 20))), "#ff2f25", -0.03, 1);
       }
       const won = o.won;
       if (o.t > won) this.text(x, ROSTER[this.a[o.side].w].name.toUpperCase() + " WINS", w / 2, h - bar - Math.min(w * 0.05, 40), Math.min(w * 0.08, 58), "#ffe13a", 0, Math.min(1, (o.t - won) * 4));
