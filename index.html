@@ -1714,16 +1714,43 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var BASE = "assets/m/";
   var files = {};
   var LEVEL = 2.2;
-  var load = (n) => files[n] ||= fetch(window.FIGHT_SONGS?.[n] || BASE + n + ".mp3").then((r) => {
-    if (!r.ok) throw 0;
-    return r.blob();
-  }).then((b) => {
-    if (b.size < 9999) throw 0;
-    return URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }));
-  }).catch(() => {
-    delete files[n];
-    return null;
-  });
+  var prog = {};
+  var RATE = 16e3;
+  var mp3 = (b) => URL.createObjectURL(new Blob(b, { type: "audio/mpeg" }));
+  var load = (n) => files[n] ||= (async () => {
+    const p = prog[n] = { got: [], size: 0, stop: new AbortController() };
+    let t = 0;
+    const alive = () => {
+      clearTimeout(t);
+      t = setTimeout(() => p.stop.abort(), 15e3);
+    };
+    try {
+      alive();
+      const r = await fetch(window.FIGHT_SONGS?.[n] || BASE + n + ".mp3", { priority: "high", signal: p.stop.signal });
+      if (!r.ok) throw 0;
+      const f = r.body?.getReader();
+      if (f) for (; ; ) {
+        const { done, value: value2 } = await f.read();
+        if (done) break;
+        alive();
+        p.got.push(value2);
+        p.size += value2.length;
+      }
+      else {
+        const b = await r.blob();
+        p.got = [b];
+        p.size = b.size;
+      }
+      if (p.size < 9999) throw 0;
+      return mp3(p.got);
+    } catch {
+      delete files[n];
+      return null;
+    } finally {
+      clearTimeout(t);
+      delete prog[n];
+    }
+  })();
   var HUSH = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQIAAAAAAA==";
   var Songs = class {
     constructor(audio2, set2) {
@@ -1758,6 +1785,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         d.el.onended = () => this.ended(d);
         d.el.onerror = () => {
           if (!d.n) return;
+          if (d.part) return this.dry(d);
           delete files[d.n];
           this.lose(d);
         };
@@ -1785,6 +1813,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       const k = [p, q].sort().join(""), duo = SHARED[k] ? k : null, fresh2 = duo !== (this.duo || null);
       this.decks.forEach((d) => this.mark(d));
       this.duo = duo;
+      const need = [p, q].flatMap((w) => this.list(w).map((s) => s[0]));
+      for (const n in prog) if (!need.includes(n)) prog[n].stop.abort();
       if (duo && fresh2) {
         for (const w of [p, q]) if (this.spot(w)[0]) this.turn(w, this.spot(w)[1]);
       }
@@ -1817,7 +1847,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // their other song, once the fight is well under way
     empty(d) {
       d.n = "";
-      d.ready = false;
+      d.ready = d.part = d.swap = false;
       d.again = 0;
       if (this.air === d) {
         this.air = null;
@@ -1838,7 +1868,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // try again soon, and every second time try their other song
     mark(d) {
       const o = this.twin(d);
-      if (!d.ready || !d.el || !d.w || o && this.air === o) return;
+      if (!d.ready || d.swap || !d.el || !d.w || o && this.air === o) return;
       this.spot(d.w)[1] = Math.round(d.el.currentTime * 10) / 10;
       if (o) this.spot(o.w)[1] = this.spot(d.w)[1];
     }
@@ -1851,21 +1881,44 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       d.again = performance.now() + 25e3;
       const u = await load(n);
       if (d.w !== w || d.n !== n) return;
-      if (!u) return this.lose(d);
+      if (!u) return d.part ? 0 : this.lose(d);
+      this.put(d, u, d.part && d.ready ? d.el.currentTime : at2, false);
+    }
+    put(d, u, at2, part) {
+      const { w, n } = d;
+      d.part = part;
+      d.swap = d.ready;
       d.el.onloadedmetadata = () => {
         if (d.n !== n || d.w !== w) return;
         if (at2 < d.el.duration - 2) d.el.currentTime = at2;
         d.ready = true;
+        d.swap = false;
         d.tries = 0;
         this.misses = 0;
-        this.sync();
+        if (this.air === d) {
+          if (this.live) d.el.play().catch(() => {
+          });
+        } else this.sync();
       };
       d.again = performance.now() + 6e3;
       d.el.src = u;
       d.el.load();
     }
+    early(d) {
+      const p = prog[d.n], at2 = this.spot(d.w)[1];
+      if (p && !d.ready && !d.part && p.size / RATE > at2 + 25) this.put(d, mp3([...p.got]), at2, true);
+      return !!p;
+    }
+    // enough of it is in to start, the rest is still coming
+    dry(d) {
+      this.mark(d);
+      this.empty(d);
+      this.fill(d);
+    }
+    // the first piece ran out before the rest was in: go on from there as soon as it is
     ended(d) {
-      if (!d.ready) return;
+      if (!d.ready || d.swap) return;
+      if (d.part) return this.dry(d);
       const on = this.live && this.air === d, o = this.twin(d);
       if (o) {
         this.turn(o.w, 0);
@@ -1950,7 +2003,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         });
         return;
       }
-      for (const d2 of this.decks) if (d2.w && !d2.ready && now > (d2.again || 0)) {
+      for (const d2 of this.decks) if (d2.w && !d2.ready && !(d2.n && this.early(d2)) && now > (d2.again || 0)) {
         if (d2.n) {
           delete files[d2.n];
           this.lose(d2);
@@ -1961,7 +2014,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       const d = this.air;
       if (d?.ready) {
         const t = d.el.currentTime;
-        d.stuck = d.el.paused || t === d.was ? (d.stuck || 0) + 1 : 0;
+        d.stuck = d.swap ? 0 : d.el.paused || t === d.was ? (d.stuck || 0) + 1 : 0;
         d.was = t;
         if (d.stuck > 8) {
           d.tries = 0;
