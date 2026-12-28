@@ -15269,12 +15269,16 @@ void main(){
       x.save();
       x.scale(d, 1);
       x.translate(-R.pan - W2 / 2, 0);
-      x.drawImage(im, 0, -F2, W2, H2);
-      x.save();
-      x.translate(0, (H2 - F2) * 2);
-      x.scale(1, -1);
-      x.drawImage(im, 0, 872, 1760, 118, 0, 0, W2, H2 - F2);
-      x.restore();
+      for (const [q, o] of [[1, 0], [-1, 0], [-1, 2 * W2]]) {
+        x.save();
+        x.translate(o, 0);
+        x.scale(q, 1);
+        x.drawImage(im, 0, -F2, W2, H2);
+        x.translate(0, (H2 - F2) * 2);
+        x.scale(1, -1);
+        x.drawImage(im, 0, 872, 1760, 118, 0, 0, W2, H2 - F2);
+        x.restore();
+      }
       const dk = x.createLinearGradient(0, H2 - F2 - 120, 0, H2 - F2 + 230);
       dk.addColorStop(0, "#0a050700");
       dk.addColorStop(1, "#0a0507");
@@ -15407,6 +15411,7 @@ void main(){
         this.shake(0.6);
       });
       S2(3.25, () => {
+        R.low = 1;
         this.talk = null;
         this.snd("punch", 1, 0.8);
         this.gush(v.x, -400, 26, -d, 1);
@@ -15602,7 +15607,10 @@ void main(){
         if (this.set.words) {
           this.beatWord(w, i, X);
           const g2 = this.tags.at(-1);
-          if (g2 && !this.midway) g2.y -= 60;
+          if (g2 && !this.midway) {
+            g2.y -= 60;
+            if (!this.view.L.tall) g2.x *= 1.56;
+          }
         }
       }));
       this.prop(null, { life: 99, fn: () => {
@@ -23306,7 +23314,7 @@ void main(){
       for (const f of this.fx) if (f.k !== "aura" && f.k !== "heal") this.light(x, f);
       const talk = !this.over && (this.super < 0 && !this.view.L.tall && this.view.pops.some((p2) => p2.rank > 1));
       for (const g2 of this.tags) {
-        if (talk && g2.y < -700) continue;
+        if (talk && g2.y < -480) continue;
         const u = g2.t / g2.life, k = this.set.calm ? 1 : g2.t < 0.1 ? 1.6 - g2.t / 0.1 * 0.6 : 1 + 0.03 * Math.sin(g2.t * 26);
         this.text(x, g2.s, this.inside(x, g2, g2.z * Math.max(k, 1.03)), g2.y, g2.z * k, g2.c, g2.r, Math.min(1, (1 - u) * 5));
       }
@@ -23615,10 +23623,10 @@ void main(){
         b.w = Math.max(...b.rows.map((q2) => x.measureText(q2).width)) + z * 1.3;
         b.h = b.rows.length * z * 1.12 + z * 0.8;
       }
-      const hits = !A.full && this.a.some((q2) => q2.comboT > 0 && q2.combo > 1), top2 = A.band ? A.y + (hits ? A.w * 0.1 : 4) : A.clear + (hits ? clamp19(A.w * 0.085, 17, 62) * 1.12 : 0), side = d * b.way, at2 = (q2) => clamp19(q2, A.x + b.w / 2 + 4, A.x + A.w - b.w / 2 - 4), X0 = at2(mx + side * (half * (b.way > 0 ? 0.75 : 1.15) + b.w / 2)), over = b.over ||= !!A.full && [...this.a, this.pal].some((q2) => q2 && q2 !== a && !q2.hide && Math.abs(cx + q2.x * k - X0) < b.w / 2 + 165 * k) && !(b.z = 0), X = over ? at2(mx) : X0, Y = clamp19(over ? my - 215 * k - b.h / 2 : a.pose === "C_film" ? my - 34 * k - b.h / 2 : my - b.h * 0.55, (a.pose === "C_film" && !A.band && !A.full ? Math.min(top2, my - 34 * k - b.h) : top2) + b.h / 2, A.y + A.h - b.h / 2 - 4), e = b.x == null || calm ? 1 : 1 - Math.exp(-dt * 11);
+      const hits = !A.full && this.a.some((q2) => q2.comboT > 0 && q2.combo > 1), top2 = A.band ? A.y + (hits ? A.w * 0.1 : 4) : A.clear + (hits ? clamp19(A.w * 0.085, 17, 62) * 1.12 : 0), side = d * b.way, at2 = (q2) => clamp19(q2, A.x + b.w / 2 + 4, A.x + A.w - b.w / 2 - 4), X0 = at2(mx + side * (half * (b.way > 0 ? 0.75 : 1.15) + b.w / 2)), over = b.over ||= !!A.full && [...this.a, this.pal].some((q2) => q2 && q2 !== a && !q2.hide && Math.abs((q2.lift || 0) - (a.lift || 0)) < 400 && Math.abs(cx + q2.x * k - X0) < b.w / 2 + 165 * k) && !(b.z = 0), pm = a.mate, duo = pm && !pm.hide && !A.full && (b.duo ||= Math.abs(cx + pm.x * k - X0) < b.w / 2 + 130 * k), X = duo ? at2(mx + d * 30 * k) : over ? at2(mx) : X0, Y = duo ? Math.max((A.band ? A.y + 4 : A.clear - b.h * 0.75) + b.h / 2, my - 165 * k - b.h / 2) : clamp19(over ? my - 215 * k - b.h / 2 : a.pose === "C_film" ? my - 34 * k - b.h / 2 : my - b.h * 0.55, (a.pose === "C_film" && !A.band && !A.full ? Math.min(top2, my - 34 * k - b.h) : top2) + b.h / 2, A.y + A.h - b.h / 2 - 4), e = b.x == null || calm ? 1 : 1 - Math.exp(-dt * 11);
       b.x = b.x == null ? X : b.x + (X - b.x) * e;
       b.y = b.y == null ? Y : b.y + (Y - b.y) * e;
-      const s = calm ? 1 : b.t < 0.14 ? 0.5 + b.t / 0.14 * 0.56 : 1, w = b.w / 2, h = b.h / 2, tx = mx + (over ? 0 : side * 34 * k), ty = over ? Math.max(my - 165 * k, b.y + b.h / 2 + 3) : my, ex = b.x, ey = b.y, up = ty < ey - h || ty > ey + h, q = z * 0.5;
+      const s = calm ? 1 : b.t < 0.14 ? 0.5 + b.t / 0.14 * 0.56 : 1, w = b.w / 2, h = b.h / 2, tx = mx + (over || duo ? 0 : side * 34 * k), ty = duo ? Math.max(my - 150 * k, b.y + b.h / 2 + 4) : over ? Math.max(my - 165 * k, b.y + b.h / 2 + 3) : my, ex = b.x, ey = b.y, up = ty < ey - h || ty > ey + h, q = z * 0.5;
       x.globalAlpha = Math.min(1, (b.life - b.t) * 6);
       x.translate(tx, ty);
       x.scale(s, s);
@@ -23714,11 +23722,12 @@ void main(){
       }
       x.fillStyle = `rgba(20,0,10,${0.45 * u})`;
       x.fillRect(0, 0, w, h);
+      const R_ = this.room, high = R_?.church && !tall ? R_.low ? 1 : Math.min(1, (fy - h * 0.1) / (1215 * k * z)) : 1, far = R_?.church ? R_.far = R_.far == null || this.set.calm ? high : R_.far + (high - R_.far) * (1 - Math.exp(-(this.tick || 0) * 5)) : 1;
       if (this.rays > 0 && !this.set.calm) this.raysAt(x, w / 2 + this.rx * k, fy - 330 * k, Math.max(w, h), Math.max(w, h), this.rays < 0.3);
       {
         const near = this.room && !this.room.booth && !this.room.church && tall ? 1.3 : 1;
         x.translate(w / 2 + sx, fy + sy);
-        x.scale(k * z * near, k * z * near);
+        x.scale(k * z * near * far, k * z * near * far);
       }
       this.world(x);
       x.restore();
@@ -23739,8 +23748,8 @@ void main(){
       x.fillStyle = "#000";
       x.fillRect(0, 0, w, bar);
       x.fillRect(0, h - bar, w, bar);
-      if (this.talk) this.bubble(x, { full: 1, x: 0, y: bar, w, h: h - bar * 2, clear: bar + (o.say || o.t - (o.from || 0) < 1.25 ? Math.min(w * 0.065, 66) + Math.min(w * 0.1, h * 0.13, 100) * 0.65 : 4) }, this.talk, w / 2 + sx, fy + sy, k * z * (this.room && !this.room.booth && !this.room.church && tall ? 1.3 : 1), this.tick || 0);
-      if (o.t - (o.from || 0) < 1.25) this.text(x, "ULTIMATE FINISH", w / 2, bar + Math.min(w * 0.06, 60), Math.min(w * 0.1, h * 0.12, 92) * (1 + Math.max(0, 0.15 - o.t + (o.from || 0)) * 6), "#ff2f25", 0, Math.min(1, (1.25 - o.t + (o.from || 0)) * 5));
+      if (this.talk) this.bubble(x, { full: 1, x: 0, y: bar, w, h: h - bar * 2, clear: bar + (o.say || far === 1 && o.t - (o.from || 0) < 1.25 ? Math.min(w * 0.065, 66) + Math.min(w * 0.1, h * 0.13, 100) * 0.65 : 4) }, this.talk, w / 2 + sx, fy + sy, k * z * far * (this.room && !this.room.booth && !this.room.church && tall ? 1.3 : 1), this.tick || 0);
+      if (o.t - (o.from || 0) < 1.25) this.text(x, "ULTIMATE FINISH", far < 1 ? w * 0.78 : w / 2, bar + Math.min(w * 0.06, 60), Math.min(w * 0.1, h * 0.12, 92) * (1 + Math.max(0, 0.15 - o.t + (o.from || 0)) * 6), "#ff2f25", 0, Math.min(1, (1.25 - o.t + (o.from || 0)) * 5));
       if (o.say && o.t - (o.from || 0) >= (o.from ? 1.25 : 0)) {
         const u2 = o.t - (o.t0 ||= o.t);
         const sz = Math.min(w * 0.1, h * 0.13, 100);
