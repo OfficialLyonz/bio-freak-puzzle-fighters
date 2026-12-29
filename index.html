@@ -6216,8 +6216,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       x.restore();
     }
     tank(b, draw, s, dt) {
-      const v = this.v, x = v.x, l = v.L.b[b.side], calm = v.set.calm, B = b.side, my = (q) => q.side === B, any = [this.goo, this.fall, this.fire, this.step];
-      if (!draw.some((q) => q[0].rv || q[0].cw) && !any.some((L) => L.some(my))) return;
+      const v = this.v, x = v.x, l = v.L.b[b.side], calm = v.set.calm, B = b.side, my = (q) => q.side === B, any2 = [this.goo, this.fall, this.fire, this.step];
+      if (!draw.some((q) => q[0].rv || q[0].cw) && !any2.some((L) => L.some(my))) return;
       x.save();
       x.beginPath();
       x.rect(l.x, l.y, l.w, l.h);
@@ -16785,6 +16785,9 @@ void main(){
       a.jig = 0.6;
       this.snd("laugh", 0.7 * l, 0.5);
       this.dust(a.home, 6);
+      this.later(0.3, () => {
+        if (!off()) this.runForIt(a);
+      });
       let up = 0, sh = 0;
       const x0 = a.home, x1 = X - FOOT * BIG * d, S2 = [1, 1.45, 2.3, BIG];
       this.later(0.25, () => {
@@ -17028,6 +17031,7 @@ void main(){
       a.act = 1.7;
       a.tx = a.home + 60 * d;
       this.title("M.A.D.: Hotbox", a, false);
+      this.secondHand(a);
       if (BLUNT) {
         this.put(a, "M_drag", 0.7);
         this.ember(a, 0.7);
@@ -17067,6 +17071,7 @@ void main(){
       this.dkT = 0.3;
       this.snd("feedback", 0.4, 1);
       K(0.1, () => this.bothSay(a, "M", "We on next!"));
+      K(0.3, () => this.axeRun(a));
       K(0.55, () => {
         this.talk = null;
         a.hide = m.hide = true;
@@ -17934,6 +17939,280 @@ void main(){
         } else this.put(a, "M_win", 9);
         this.side(a, "N_laugh", 9);
       });
+    }
+  };
+
+  // src/mark.js
+  var any = (L) => L[Math.random() * L.length | 0];
+  var LIP = { stand: [14, -462], run: [26, -430], plug: [66, -350], flinch: [10, -455], flat: [-215, -120], mop: [62, -450] };
+  var MOP = ["I just mopped that!", "Blood again?", "Every. Single. Night.", "Who bleeds this much?"];
+  var PANIC = ["Load out! LOAD OUT!", "We are so dead!", "I need a raise!"];
+  var OUCH = ["Ow.", "My back!", "I quit!"];
+  var CHECK = ["Check, check!", "One, two, one, two!", "Is this thing on?"];
+  var WRAP = ["Nailed it!", "Great show!", "Can I go home now?"];
+  var MARK = {
+    mkSide() {
+      return this.a.find((a) => a.w === "M");
+    },
+    mkFree() {
+      return !this.fast && this.view.m && !this.view.m.lesson && !this.over && !this.show && !this.midway && this.super < 0;
+    },
+    mkBusy() {
+      return this.mk && this.props.includes(this.mk) && this.mk.t < this.mk.life;
+    },
+    mkEdge(a) {
+      return -a.dir * (this.half + 260);
+    },
+    mkSay(p, s) {
+      if (!this.set.words || this.talk) return;
+      const i = p.who;
+      this.talk = { s, a: { w: "M", i, pose: "M_calm", y: 0, get dir() {
+        return p.d;
+      }, get face() {
+        return p.d;
+      }, get x() {
+        return p.x;
+      }, get hide() {
+        return p.gone;
+      } }, lip: () => {
+        const L = LIP[p.n.slice(4)];
+        return [L[0] * p.d, L[1] + p.y];
+      }, t: 0, life: 1 + s.length * 0.036 };
+    },
+    roadieBubble(x, A, b, mx, my, k) {
+      const z = b.z, low = b.lip()[1] > -200, w = b.w / 2, h = b.h / 2, X = Math.max(A.x + w + 4, Math.min(A.x + A.w - w - 4, mx)), foot = my - (low ? 90 : 215) * k, Y = Math.max((A.band ? A.y : A.clear) + h + 2, foot - h), s = this.set.calm ? 1 : b.t < 0.14 ? 0.5 + b.t / 0.14 * 0.56 : 1, tip = Y + h + z * 0.75;
+      b.x = X;
+      b.y = Y;
+      x.globalAlpha = Math.max(0, Math.min(1, (b.life - b.t) * 6));
+      x.translate(X, tip);
+      x.scale(s, s);
+      x.translate(-X, -tip);
+      x.lineJoin = "round";
+      const go = () => {
+        x.beginPath();
+        x.roundRect(X - w, Y - h, w * 2, h * 2, Math.min(h, z * 0.85));
+      }, tail = () => {
+        x.beginPath();
+        x.moveTo(mx - z * 0.45, Y + h - 3);
+        x.lineTo(mx, tip);
+        x.lineTo(mx + z * 0.45, Y + h - 3);
+        x.closePath();
+      };
+      x.strokeStyle = "#140a18";
+      x.lineWidth = z * 0.3;
+      go();
+      x.stroke();
+      tail();
+      x.stroke();
+      x.fillStyle = "#fffdf4";
+      go();
+      x.fill();
+      tail();
+      x.fill();
+      x.fillStyle = "#140a18";
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      b.rows.forEach((t, i) => x.fillText(t, X, Y + (i - (b.rows.length - 1) / 2) * z * 1.12 + z * 0.04));
+      x.restore();
+    },
+    // steps: { n: picture, to: walk there, v: speed, t: or stay this long, on: once at the start, fn: every frame }
+    mkJob(a, x, steps, o = {}) {
+      if (this.mkBusy()) {
+        if (!o.now) return null;
+        x = this.mk.x;
+        this.mk.life = 0;
+        this.mk.gone = true;
+        if (this.talk?.lip) this.talk = null;
+      }
+      const p = this.mk = this.mark(steps[0].n, x, a.dir, { y: -10, life: 99, who: a.i, L: [...steps], k: 0, ...o });
+      this.mkT = this.t;
+      p.fn = (q, dt) => {
+        const s = p.L[0];
+        if (!s) {
+          p.life = 0;
+          p.gone = true;
+          return;
+        }
+        if (!s.go) {
+          s.go = true;
+          p.k = 0;
+          p.n = "X_mk" + s.n;
+          p.r = 0;
+          p.y = -10;
+          if (s.to != null && this.talk?.lip) this.talk = null;
+          s.on?.(p);
+        }
+        p.k += dt;
+        s.fn?.(p, dt);
+        if (s.to == null) {
+          if (p.k >= s.t) p.L.shift();
+          return;
+        }
+        const g2 = s.to - p.x, v = (s.v || 760) * dt;
+        if (g2) p.d = Math.sign(g2);
+        const w = p.k * (s.v || 760) / 62;
+        p.y = this.set.calm ? -10 : -10 - Math.abs(Math.sin(w)) * (s.n === "run" ? 26 : 14);
+        p.r = this.set.calm ? 0 : Math.sin(w) * 0.035;
+        if (Math.abs(g2) <= v) {
+          p.x = s.to;
+          p.L.shift();
+        } else p.x += p.d * v;
+      };
+      return p;
+    },
+    mkOut(p, a, n = "flinch", v = 1150) {
+      p.L = [{ n, to: this.mkEdge(a), v }];
+    },
+    // gets off the stage
+    // ---- the jobs ----
+    soundCheck(a) {
+      const x = -40 * a.dir;
+      this.mkJob(a, this.mkEdge(a), [{ n: "stand", to: x, v: 1050 }, { n: "plug", t: 0.75, on: (p) => {
+        this.snd("latch", 0.6, 1);
+        p.zap = 0;
+      }, fn: (p) => {
+        if (p.k > 0.38 && !p.zap) {
+          p.zap = 1;
+          this.spark(p.x + 95 * p.d, -50, 20, "#cfeaff");
+          this.embers(p.x + 95 * p.d, -60, 10, ["#cfeaff", "#fff", "#8fd8ff"]);
+          this.snd("crackle", 0.8, 1.4);
+          this.snd("feedback", 0.18, 1.3);
+          this.flash?.(p.x, -200, 0.7, 0.12);
+        }
+      } }, { n: "stand", t: 0.85, on: (p) => {
+        p.d = 1;
+        this.mkSay(p, any(CHECK));
+      } }, { n: "stand", to: this.mkEdge(a), v: 900 }], { kind: "check" });
+    },
+    mopUp(a, pool) {
+      let k = 0;
+      const at2 = pool.x - 110 * a.dir;
+      this.mkJob(a, this.mkEdge(a), [{ n: "mop", to: at2, v: 820 }, { n: "mop", t: 1.9, on: (p) => {
+        p.d = a.dir;
+        p.x0 = p.x;
+        this.mkSay(p, any(MOP));
+      }, fn: (p) => {
+        p.x = p.x0 + Math.sin(p.k * 9) * 34;
+        p.r = Math.sin(p.k * 9 + 0.6) * 0.02;
+        if (Math.floor(p.k * 2.9) > k) {
+          k++;
+          this.snd("whoosh", 0.22, 1.7);
+          this.snd("squeal", 0.035, 2.1);
+        }
+        if (p.k > 0.7) {
+          pool.gone ||= 0.01;
+          this.mkWipe(pool.x, 170);
+        }
+      } }, { n: "mop", to: this.mkEdge(a), v: 900 }], { kind: "mop" });
+    },
+    mkWipe(X, r) {
+      const x = this.floor?.getContext("2d");
+      if (!x) return;
+      const s = this.floor.width / 2, k = 2 / 3;
+      x.save();
+      x.globalCompositeOperation = "destination-out";
+      x.fillStyle = "#00000018";
+      x.beginPath();
+      x.ellipse(s + X * k, this.floor.height / 2, r * k, this.floor.height * 0.6, 0, 0, 7);
+      x.fill();
+      x.restore();
+    },
+    panic(a) {
+      this.mkJob(a, this.mkEdge(a), [{ n: "run", to: -30 * a.dir, v: 1300 }, { n: "flinch", t: 1.35, on: (p) => {
+        p.d = a.dir;
+        this.mkSay(p, any(PANIC));
+      }, fn: (p) => {
+        p.x += this.set.calm ? 0 : Math.sin(p.k * 60) * 2.4;
+      } }, { n: "run", to: this.mkEdge(a), v: 1500 }], { kind: "panic" });
+    },
+    bowled(p, a, dir) {
+      p.kind = "hurt";
+      this.snd("smack", 0.8, 1);
+      this.snd("squeal", 0.1, 1.7);
+      this.dust(p.x, 8);
+      const x = p.x;
+      this.later(0.2, () => {
+        if (this.talk?.lip) this.talk = null;
+      });
+      p.L = [{ n: "flat", t: 1.35, on: (q) => {
+        q.d = -dir;
+      }, fn: (q) => {
+        const u = Math.min(1, q.k / 0.3);
+        q.x = x + dir * 90 * u;
+        q.y = -Math.sin(u * Math.PI) * 130;
+        q.r = (1 - u) * -dir * 1.1;
+        if (q.k > 0.45 && !q.ow) {
+          q.ow = 1;
+          this.mkSay(q, any(OUCH));
+        }
+      } }, { n: "flinch", to: this.mkEdge(a), v: 800 }];
+    },
+    wrap(a) {
+      this.mkJob(a, this.mkEdge(a), [{ n: "stand", to: -a.dir * 30, v: 1100 }, { n: "stand", t: 9, on: (p) => {
+        p.d = a.dir;
+        this.mkSay(p, any(WRAP));
+      } }], { kind: "wrap" });
+    },
+    axeRun(a) {
+      this.mkJob(a, this.mkEdge(a), [{ n: "run", to: -40 * a.dir, v: 1700, on: () => this.snd("whoosh", 0.3, 1.2) }, { n: "flinch", t: 0.95, on: (p) => {
+        p.d = a.dir;
+        this.snd("latch", 0.4, 0.8);
+      } }, { n: "flinch", to: this.mkEdge(a), v: 1100 }], { kind: "axe", now: 1 });
+    },
+    runForIt(a) {
+      this.mkJob(a, a.home - 60 * a.dir, [{ n: "flinch", t: 0.22 }, { n: "run", to: -this.mkEdge(a), v: 1450, on: (p) => this.mkSay(p, "Nope! NOPE!"), fn: (p) => {
+        if (this.talk?.lip && p.x * a.dir > 60) this.talk = null;
+      } }], { kind: "axe", now: 1 });
+    },
+    // Mosh Pit: the big man is growing
+    secondHand(a) {
+      this.mkJob(a, this.mkEdge(a), [{ n: "stand", to: -30 * a.dir, v: 1500 }, { n: "stand", t: 0.28, on: (p) => {
+        p.d = a.dir;
+      } }, { n: "flinch", t: 0.55, on: (p) => {
+        p.d = -a.dir;
+      } }, { n: "flat", t: 1.7, on: (p) => {
+        this.snd("smack", 0.5, 0.8);
+        this.dust(p.x, 6);
+        p.y = 0;
+        this.mkSay(p, BLUNT ? "I can hear colors!" : "Too much smoke!");
+      } }, { n: "stand", to: this.mkEdge(a), v: 520 }], { kind: "smoke", now: 1 });
+    },
+    // ---- when ----
+    markOn(on) {
+      on("ROUND", (d) => {
+        this.mk = null;
+        this.mkT = -9;
+        const a = this.mkSide();
+        if (a && d.round === 1) this.later(0.25, () => this.mkFree() && this.soundCheck(a));
+      });
+      on("DANGER", (d) => {
+        const a = this.a[d.side];
+        if (a.w === "M" && this.mkFree() && !this.landing && this.t - (this.mkP ?? -99) > 14) {
+          this.mkP = this.t;
+          if (this.mkBusy() && this.mk.kind === "mop") this.mk.life = 0;
+          this.panic(a);
+        }
+      });
+    },
+    markStep(dt) {
+      const a = this.mkSide();
+      if (!a) return;
+      const p = this.mkBusy() ? this.mk : null, still = this.mkFree() && !this.landing && !this.lands.length && !this.a.some((z) => z.air || z.act > 0 || z.down > 0 || z.out);
+      this.calmT = still ? (this.calmT || 0) + dt : 0;
+      if (p) {
+        const hit = p.kind !== "hurt" && p.kind !== "wrap" && p.kind !== "smoke" && this.super < 0 && !this.over && this.a.find((z) => z.air && Math.abs(z.vx) > 160 && Math.abs(z.x - p.x) < 190 && z.y > -430);
+        if (hit) return this.bowled(p, a, Math.sign(hit.vx) || 1);
+        if (!p.left && !p.now && (this.super >= 0 || this.midway || (p.kind === "mop" || p.kind === "check" || p.kind === "panic") && this.landing > 0.3)) {
+          p.left = true;
+          if (this.talk?.lip) this.talk = null;
+          if (p.kind !== "hurt") this.mkOut(p, a, "flinch", 1700);
+        }
+        return;
+      }
+      if (this.set.gore && this.calmT > 0.7 && this.t - (this.mkT ?? -9) > 9) {
+        const q = this.pools.filter((q2) => !q2.room && !q2.gone && q2.r > 42 && q2.t < 6 && Math.abs(q2.x) < 430).sort((m, n) => n.r - m.r)[0];
+        if (q) this.mopUp(a, q);
+      }
     }
   };
 
@@ -20270,6 +20549,7 @@ void main(){
       });
       const live = (d) => this.view.m && !this.over;
       const ok = (d) => live() && !this.view.m.lesson, me = (d) => this.a[d.side], idle = (a) => !a.air && !a.act && a.down <= 0 && !a.out && this.super < 0 && !this.landing;
+      this.markOn(on);
       on("SPAWN", (d) => {
         me(d).turn = freshLoad();
       });
@@ -24063,6 +24343,7 @@ void main(){
           this.put(a, a.w === "M" && BLUNT ? "M_smoke" : a.w + "_laugh", 9);
           this.snd(R.voice, 0.8, R.voiceRate);
         });
+        if (a.w === "M" && !this.fast) this.later(1.15, () => this.wrap(a));
         return;
       }
       const two = this.pickFinish(a), o = this.over = { t: 0, len: two?.len || R.finishLen || 6.6, won: two?.won || R.wonAt || 4.2, side, cut: 0 }, d = a.dir;
@@ -24975,6 +25256,7 @@ void main(){
       }
       for (const a of this.a) this.seep(a, dt);
       this.pets(dt);
+      this.markStep(dt);
       for (const p of this.pools) {
         p.t += dt;
         if (p.t > 9 && !this.over) p.gone ||= 0.01;
@@ -25742,7 +26024,8 @@ void main(){
       x.restore();
     }
     bubble(x, A, b, cx, fy, k, dt) {
-      const a = b.a, v = this.a[1 - a.i], P2 = POSES[a.pose], N = (b.head ? CHEST : MOUTH)[a.pose];
+      const a = b.a, v = this.a[1 - a.i], P2 = POSES[a.pose], N = !b.lip && (b.head ? CHEST : MOUTH)[a.pose];
+      if (b.lip) [b.mx, b.my] = b.lip();
       if (a.hide || a.sink || !P2) return;
       const d = a.dir, flip = this.mirrored(a) ? -1 : 1, calm = this.set.calm;
       if (N) {
@@ -25767,6 +26050,7 @@ void main(){
         b.h = b.rows.length * z * 1.12 + z * 0.8;
       }
       const hits = !A.full && this.a.some((q2) => q2.comboT > 0 && q2.combo > 1), top2 = A.band ? A.y + (hits ? A.w * 0.1 : 4) : A.clear + (hits ? clamp21(A.w * 0.085, 17, 62) * 1.12 : 0), side = d * b.way, at2 = (q2) => clamp21(q2, A.x + b.w / 2 + 4, A.x + A.w - b.w / 2 - 4), X0 = at2(mx + side * (half * (b.way > 0 ? 0.75 : 1.15) + b.w / 2)), over = b.over ||= !!A.full && [...this.a, this.pal].some((q2) => q2 && q2 !== a && !q2.hide && Math.abs((q2.lift || 0) - (a.lift || 0)) < 400 && Math.abs(cx + q2.x * k - X0) < b.w / 2 + 165 * k) && !(b.z = 0), pm = a.mate, duo = pm && !pm.hide && !A.full && (b.duo ||= Math.abs(cx + pm.x * k - X0) < b.w / 2 + 130 * k), X = duo ? at2(mx + d * 30 * k) : over ? at2(mx) : X0, Y = duo ? Math.max((A.band ? A.y + 4 : A.clear - b.h * 0.75) + b.h / 2, my - 165 * k - b.h / 2) : clamp21(over ? my - 215 * k - b.h / 2 : a.pose === "C_film" ? my - 34 * k - b.h / 2 : my - b.h * 0.55, (a.pose === "C_film" && !A.band && !A.full ? Math.min(top2, my - 34 * k - b.h) : top2) + b.h / 2, A.y + A.h - b.h / 2 - 4), e = b.x == null || calm ? 1 : 1 - Math.exp(-dt * 11);
+      if (b.lip) return this.roadieBubble(x, A, b, mx, my, k);
       b.x = b.x == null ? X : b.x + (X - b.x) * e;
       b.y = b.y == null ? Y : b.y + (Y - b.y) * e;
       const s = calm ? 1 : b.t < 0.14 ? 0.5 + b.t / 0.14 * 0.56 : 1, w = b.w / 2, h = b.h / 2, tx = mx + (over || duo ? 0 : side * 34 * k), ty = duo ? Math.max(my - 150 * k, b.y + b.h / 2 + 4) : over ? Math.max(my - 165 * k, b.y + b.h / 2 + 3) : my, ex = b.x, ey = b.y, up = ty < ey - h || ty > ey + h, q = z * 0.5;
@@ -25905,7 +26189,7 @@ void main(){
       x.restore();
     }
   };
-  Object.assign(Fight.prototype, G8, VOLT2, COOP, JESS, TEAM, MADO, ENCORE);
+  Object.assign(Fight.prototype, G8, VOLT2, COOP, JESS, TEAM, MADO, MARK, ENCORE);
 
   // src/rewards.js
   var zero = () => ({ chain: 0, gems: 0, reactors: 0, jackpots: 0, sent: 0, blocked: 0, supers: 0, clears: 0, comebacks: 0, scared: false });
