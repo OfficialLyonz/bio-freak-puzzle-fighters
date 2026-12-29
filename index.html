@@ -231,6 +231,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 
 @media(min-width:641px){#panel #sel-cards:has(.I){grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}#panel #sel-cards:has(.I) .card b{font-size:clamp(12px,1.15vw,17px)}#panel #sel-cards:has(.I) .card small{font-size:11px}}
 #panel .card.I{background:linear-gradient(200deg,#6e120e,#0a0608)}
+
+.ice{position:fixed;pointer-events:none;overflow:hidden;border-radius:6px;-webkit-backdrop-filter:grayscale(var(--k)) brightness(calc(1 - .22*var(--k))) contrast(calc(1 - .08*var(--k)));backdrop-filter:grayscale(var(--k)) brightness(calc(1 - .22*var(--k))) contrast(calc(1 - .08*var(--k)));box-shadow:inset 0 0 0 2px rgba(214,240,255,calc(.75*var(--k)))}.ice[hidden]{display:none}.ice canvas{position:absolute;inset:0;width:100%;height:100%;opacity:var(--k)}
 </style></head><body>
 <div id="room" aria-hidden="true"><canvas id="bg"></canvas><i></i><i></i></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-label="Two crystal tanks, yours on the left"></canvas>
 <button id="pause" aria-label="Pause"><i></i><i></i></button>
@@ -908,9 +910,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   };
   var open = (w, won) => !ROSTER[w].key || !!won?.[ROSTER[w].key];
   var TEST = !!globalThis.FIGHT_TEST;
+  var SIGNS = TEST;
+  var CHILL = TEST;
   var ORDER = Object.keys(ROSTER).filter((w) => TEST || !ROSTER[w].soon);
   var LSP = (w) => w === "C" || w === "O" || w === "I";
   var SHE = (w) => w === "S" || w === "R";
+  if (SIGNS) ROSTER.J.six = "No Refunds!";
 
   // src/smash.js
   var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1576,6 +1581,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // Sold Out!, Hot Mess Jess's 4 chain trick: `put` gems of the rival's most common colour get a price tag. A tagged gem joins nothing and cannot burst. They pay for it by bursting right beside it,
     // and it is theirs again. `most` in the tank at a time. `nerve`: how much the computer wants to pay for one
     tags: { put: 4, most: 8, nerve: 5 },
+    // The Sold Out sign, Hot Mess Jess's own gem: one pair in every `every` carries it. Burst it and the colour the rival has the most of is sold out for `turns` of their turns: those gems join nothing and cannot burst,
+    // and new ones sell out as they land. A burst right beside any of them restocks the lot. Fused crystals are too big to take off the shelf. `nerve`: how much the computer wants to restock
+    stock: { every: 7, first: 3, turns: 3, nerve: 9 },
     // Down with the Z, Plan Z's 4 chain trick: up to `put` gems in the shape of a Z start to rot. A rotten gem joins nothing. For `turns` of the rival's turns it spreads to `grow` more gem a turn,
     // `most` in the tank at a time. A burst right beside one kills it, gem and all, and hits back for `pay`. `nerve`: how much the computer wants to kill one
     rot: { put: 4, grow: 1, turns: 3, most: 7, pay: 3, nerve: 5 },
@@ -2550,6 +2558,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var ready = (gs) => gs.filter((G2) => G2.q >= G2.limit);
   function burst(t, gs, full2, flags, bury = false) {
     const owner = /* @__PURE__ */ new Map(), dying = /* @__PURE__ */ new Set(), loose = /* @__PURE__ */ new Set(), splashes = [], shells = /* @__PURE__ */ new Map(), freed = /* @__PURE__ */ new Set(), smashed = /* @__PURE__ */ new Set(), paid = /* @__PURE__ */ new Set(), slain = /* @__PURE__ */ new Set(), graves = /* @__PURE__ */ new Set(), stones = /* @__PURE__ */ new Set();
+    let sold = false;
     gs.forEach((G2) => G2.cells.forEach((k) => owner.set(k, G2)));
     full2.forEach((G2) => G2.cells.forEach((k) => dying.add(k)));
     const near = (k) => {
@@ -2587,6 +2596,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         paid.add(m);
         continue;
       }
+      if (t.g[m].so) {
+        sold = true;
+        continue;
+      }
       if (t.g[m].rt) {
         slain.add(m);
         continue;
@@ -2619,7 +2632,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         splashes.push({ from: m, to, n: CFG.shellSpray, c: t.g[m].c });
       }
     }
-    const out13 = { groups: full2.map((G2) => ({ c: G2.c, q: G2.q, limit: G2.limit, rs: G2.rs.length, cells: G2.cells.map((k) => ({ k, i: t.g[k].i, r: t.g[k].r, h: t.g[k].h, v: t.g[k].v, lg: t.g[k].lg, z: t.g[k].z, zi: t.g[k].zi, rv: t.g[k].rv, mb: t.g[k].mb, mc: t.g[k].mc, sh: t.g[k].sh })) })), shells: [...shells.keys()].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), splashes, freed: [...freed].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), smashed: [...smashed].map((k) => ({ k, i: t.g[k].i })), paid: [...paid].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), slain: [...slain].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), graves: [...graves].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), shooed, aired, rung, stones: [...stones].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), bodies: [], eaten: full2.flatMap((G2) => G2.cells).filter((k) => t.g[k].ap), loose: [...loose], pins: [...dying].filter((k) => t.g[k].pn), n: dying.size, reactors: full2.reduce((s, G2) => s + G2.rs.length, 0), pulled: t.cut ? Math.min(t.cut, full2.filter((G2) => G2.cells.some((k) => k % W === SEAM || k % W === SEAM - 1)).length) : 0 };
+    const out13 = { groups: full2.map((G2) => ({ c: G2.c, q: G2.q, limit: G2.limit, rs: G2.rs.length, cells: G2.cells.map((k) => ({ k, i: t.g[k].i, r: t.g[k].r, h: t.g[k].h, v: t.g[k].v, lg: t.g[k].lg, z: t.g[k].z, zi: t.g[k].zi, rv: t.g[k].rv, mb: t.g[k].mb, mc: t.g[k].mc, sg: t.g[k].sg, sh: t.g[k].sh })) })), shells: [...shells.keys()].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), splashes, freed: [...freed].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), smashed: [...smashed].map((k) => ({ k, i: t.g[k].i })), paid: [...paid].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), slain: [...slain].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), graves: [...graves].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), shooed, aired, rung, stones: [...stones].map((k) => ({ k, c: t.g[k].c, i: t.g[k].i })), bodies: [], eaten: full2.flatMap((G2) => G2.cells).filter((k) => t.g[k].ap), loose: [...loose], pins: [...dying].filter((k) => t.g[k].pn), n: dying.size, reactors: full2.reduce((s, G2) => s + G2.rs.length, 0), pulled: t.cut ? Math.min(t.cut, full2.filter((G2) => G2.cells.some((k) => k % W === SEAM || k % W === SEAM - 1)).length) : 0 };
     if (out13.pulled) t.cut -= out13.pulled;
     for (const G2 of full2) for (const r of G2.rs) delete t.rx[r];
     const body = !bury || t.g.some((c, k) => c && c.cz && !graves.has(k)) ? -1 : [...dying].filter((k) => t.g[k].z).sort(lowLeft)[0] ?? -1, dead = t.g[body];
@@ -2642,12 +2655,37 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       t.g[body] = { i: t.nid++, c: dead.c, q: dead.q, s: 1, r: 0, f: false, p: 0, cz: CFG.zgem.body };
       out13.bodies.push({ k: body, c: dead.c, i: t.g[body].i });
     }
+    out13.stock = sold ? restock(t) : [];
     return out13;
+  }
+  function restock(t) {
+    const out13 = [];
+    t.g.forEach((c, k) => {
+      if (c && c.so) {
+        delete c.so;
+        c.s = 0;
+        out13.push({ k, i: c.i, c: c.c });
+      }
+    });
+    return out13;
+  }
+  var shelf = (t, c) => t.g.map((g2, k) => plain(g2) && !g2.s && g2.c === c ? k : -1).filter((k) => k >= 0);
+  function hot(t) {
+    const n = [0, 1, 2, 3].map((c) => shelf(t, c).length), m = Math.max(...n);
+    return m ? n.indexOf(m) : -1;
+  }
+  function sellOut(t, c) {
+    const ks = shelf(t, c);
+    for (const k of ks) {
+      t.g[k].so = 1;
+      t.g[k].s = 1;
+    }
+    return ks;
   }
   function tickShells(t) {
     const open2 = [];
     t.g.forEach((c, k) => {
-      if (c && c.s && !c.pg && !c.eg && !c.pt && !c.rt && !c.cz && !c.tb && --c.s === 0) open2.push({ k, i: c.i, c: c.c });
+      if (c && c.s && !c.pg && !c.eg && !c.pt && !c.so && !c.rt && !c.cz && !c.tb && --c.s === 0) open2.push({ k, i: c.i, c: c.c });
     });
     return open2;
   }
@@ -2656,7 +2694,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   function prey(t, n) {
     return groups(t).filter((G2) => G2.cells.length > 1).sort((a, b) => b.q - a.q || lowLeft(a.cells.slice().sort(lowLeft)[0], b.cells.slice().sort(lowLeft)[0])).slice(0, n);
   }
-  var plain = (g2) => g2 && !g2.r && !g2.h && !g2.v && !g2.lg && !g2.sh && !g2.ap && !g2.pn && !g2.pg && !g2.eg && !g2.pt && !g2.rt && !g2.z && !g2.cz && !g2.rv && !g2.mb && !g2.cw && !g2.mc && !g2.dk && !g2.tb;
+  var plain = (g2) => g2 && !g2.r && !g2.h && !g2.v && !g2.lg && !g2.sh && !g2.ap && !g2.pn && !g2.pg && !g2.eg && !g2.pt && !g2.so && !g2.sg && !g2.rt && !g2.z && !g2.cz && !g2.rv && !g2.mb && !g2.cw && !g2.mc && !g2.dk && !g2.tb;
   function lay(t, n) {
     const gs = groups(t).sort((a, b) => b.q - a.q || lowLeft(a.cells.slice().sort(lowLeft)[0], b.cells.slice().sort(lowLeft)[0])), ks = [];
     let room = Math.min(n, CFG.eggs.most - t.g.filter((g2) => g2 && g2.eg).length);
@@ -2736,7 +2774,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     return ks;
   }
   function mopUp(t, n) {
-    const ks = t.g.map((c, k) => c && c.s && !c.r && !c.ap && !c.pn && !c.pg && !c.eg && !c.pt && !c.rt && !c.cz && !c.tb ? k : -1).filter((k) => k >= 0).sort(lowLeft).slice(0, n), out13 = ks.map((k) => ({ k, i: t.g[k].i, c: t.g[k].c }));
+    const ks = t.g.map((c, k) => c && c.s && !c.r && !c.ap && !c.pn && !c.pg && !c.eg && !c.pt && !c.so && !c.rt && !c.cz && !c.tb ? k : -1).filter((k) => k >= 0).sort(lowLeft).slice(0, n), out13 = ks.map((k) => ({ k, i: t.g[k].i, c: t.g[k].c }));
     for (const k of ks) t.g[k] = null;
     return out13;
   }
@@ -3092,6 +3130,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     delete t.g[k].ap;
     delete t.g[k].pn;
     delete t.g[k].mc;
+    delete t.g[k].sg;
     delete t.g[k].dk;
     return out13;
   }
@@ -3106,6 +3145,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (p.gems[k].rv) c.rv = 1;
       if (p.gems[k].mb) c.mb = 1;
       if (p.gems[k].mc) c.mc = 1;
+      if (p.gems[k].sg) c.sg = 1;
       return c.i;
     });
     return { open: open2, ids, pecks: pecks.map((q) => ({ ...q, i: ids[q.k] })) };
@@ -3141,7 +3181,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     }
   }
   function resolve(t, side, flags, bury = false) {
-    const out13 = { sick: 1, waves: 0, attack: 0, n: 0, reactors: 0, shells: 0, pins: 0, freed: 0, smashed: 0, paid: 0, slain: 0, graves: 0, shooed: 0, rung: 0, stones: 0, first: null };
+    const out13 = { sick: 1, waves: 0, attack: 0, n: 0, reactors: 0, shells: 0, pins: 0, freed: 0, smashed: 0, paid: 0, slain: 0, graves: 0, shooed: 0, rung: 0, stones: 0, stock: 0, first: null };
     for (; ; ) {
       settle(t, side, flags, false);
       const gs = groups(t), made = flags.fusion ? fuse(t, gs) : [], full2 = ready(gs);
@@ -3165,6 +3205,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         out13.shooed += b.shooed.length;
         out13.rung += b.rung.length;
         out13.stones += b.stones.length;
+        out13.stock += b.stock.length;
       }
       if (pre) {
         pre.burst = b;
@@ -3558,7 +3599,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var TICK = 1e3 / 60;
   var Board = class {
     constructor(side, level) {
-      Object.assign(this, { side, level, primedTrick: 0, sick: false, hurt: 0, tank: emptyTank(), spat: 0, booted: 0, pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, director: false, film: 0, takes: [], encore: 0, witch: false, prowl: 0, prowlOn: false, cat: null, paw: 0, pawT: -1, scared: 0, perch: 0, perchOn: 0, spooked: 0, metal: false, pigsOn: false, brood: false, eggsOn: false, merch: false, tagsOn: false, undead: false, ravens: false, roadie: false, poet: false, tolls: 0, pumpsOn: false, scrub: 0, sling: 0, flock: 0, calls: [], meal: 0, haze: 0, loot: [], puff: 0, robT: -1, front: 0, spun: 0, raids: [], pox: 0, plague: 0, plagueOn: false, rotT: -1, warm: -1, volt: 0, glitch: 0, glitchOn: false, elec: false, charge: 0, live: 1, dark: 0, rally: false, blade: null, bladeIn: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, size: 0, fused: 0, broke: 0, input: { soft: false } });
+      Object.assign(this, { side, level, primedTrick: 0, sick: false, hurt: 0, tank: emptyTank(), spat: 0, booted: 0, pair: null, phase: "hold", t: 0, turn: 0, junk: 0, score: 0, meter: 0, pending: 0, wants: false, auto: true, chain: 0, best: 0, sent: 0, bursts: 0, wave: null, primed: [], exploded: [], turnAttack: 0, turnGems: 0, done: false, lost: false, clock: 0, levels: {}, danger: false, reels: [], jackpots: 0, heads: false, curse: [], worn: [], bite: 0, swung: 0, squeeze: 0, squeezeT: 0, records: false, needle: 0, spin: 0, hype: 0, goth: false, saws: false, chop: 0, chopOn: false, eve: false, fruit: 0, fruitOn: false, rotOn: false, venom: 0, director: false, film: 0, takes: [], encore: 0, witch: false, prowl: 0, prowlOn: false, cat: null, paw: 0, pawT: -1, scared: 0, perch: 0, perchOn: 0, spooked: 0, metal: false, pigsOn: false, brood: false, eggsOn: false, merch: false, tagsOn: false, undead: false, ravens: false, roadie: false, poet: false, tolls: 0, stall: false, signs: 0, soldC: -1, soldT: 0, pumpsOn: false, scrub: 0, sling: 0, flock: 0, calls: [], meal: 0, haze: 0, loot: [], puff: 0, robT: -1, front: 0, spun: 0, raids: [], pox: 0, plague: 0, plagueOn: false, rotT: -1, warm: -1, volt: 0, glitch: 0, glitchOn: false, elec: false, charge: 0, live: 1, dark: 0, rally: false, blade: null, bladeIn: 0, hexer: false, hex: 0, hexOn: false, hexK: [], pullOn: false, size: 0, fused: 0, broke: 0, input: { soft: false } });
     }
     link(bus2, seq, flags) {
       for (const [k, v] of [["bus", bus2], ["seq", seq], ["flags", flags]]) Object.defineProperty(this, k, { value: v, configurable: true, writable: true });
@@ -3570,7 +3611,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     }
     pairAt(n) {
       const q = this.seq.pair(n), H_ = CFG.heads, p = this.records && n === this.rec ? [q[0], { ...q[1], v: 1 }] : q;
-      return this.heads && n >= H_.first && (n - H_.first) % H_.every === 0 ? [{ ...p[0], h: 1 }, p[1]] : this.rally && n >= CFG.rally.first && (n - CFG.rally.first) % CFG.rally.every === 0 ? [{ ...p[0], lg: 1 }, p[1]] : this.undead && n >= CFG.zgem.first && (n - CFG.zgem.first) % CFG.zgem.every === 0 ? [{ ...p[0], z: n + 1 }, p[1]] : this.ravens && n >= CFG.crow.first && (n - CFG.crow.first) % CFG.crow.every === 0 ? [{ ...p[0], rv: 1 }, p[1]] : this.roadie && n >= CFG.mop.first && (n - CFG.mop.first) % CFG.mop.every === 0 ? [{ ...p[0], mb: 1 }, p[1]] : this.poet && n >= CFG.midnight.first && (n - CFG.midnight.first) % CFG.midnight.every === 0 ? [{ ...p[0], mc: 1 }, p[1]] : p;
+      return this.heads && n >= H_.first && (n - H_.first) % H_.every === 0 ? [{ ...p[0], h: 1 }, p[1]] : this.rally && n >= CFG.rally.first && (n - CFG.rally.first) % CFG.rally.every === 0 ? [{ ...p[0], lg: 1 }, p[1]] : this.undead && n >= CFG.zgem.first && (n - CFG.zgem.first) % CFG.zgem.every === 0 ? [{ ...p[0], z: n + 1 }, p[1]] : this.ravens && n >= CFG.crow.first && (n - CFG.crow.first) % CFG.crow.every === 0 ? [{ ...p[0], rv: 1 }, p[1]] : this.roadie && n >= CFG.mop.first && (n - CFG.mop.first) % CFG.mop.every === 0 ? [{ ...p[0], mb: 1 }, p[1]] : this.poet && n >= CFG.midnight.first && (n - CFG.midnight.first) % CFG.midnight.every === 0 ? [{ ...p[0], mc: 1 }, p[1]] : this.stall && n >= CFG.stock.first && (n - CFG.stock.first) % CFG.stock.every === 0 ? [{ ...p[0], sg: 1 }, p[1]] : p;
     }
     // same gems as the rival gets; one of them just wears a head
     next(k) {
@@ -3804,6 +3845,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.caw(b);
       this.wring(b);
       this.toll(b);
+      this.sell(b);
       this.volley(b);
       this.shoo(b);
       this.flush(b);
@@ -4184,6 +4226,43 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       if (!ks.length) return;
       this.fkey = null;
       this.emit("TAGS_ON", { cells: ks.map((k) => [k % W, k / W | 0]), ids: ks.map((k) => this.tank.g[k].i), strength: ks.length });
+    }
+    // ---- the Sold Out sign ----
+    sell(b) {
+      const xy = (o) => [o.k % W, o.k / W | 0];
+      if (b.stock.length) {
+        this.soldT = 0;
+        this.emit("RESTOCK", { color: b.stock[0].c, cells: b.stock.map(xy), ids: b.stock.map((o) => o.i), strength: b.stock.length });
+      }
+      if (this.stall) {
+        for (const G2 of b.groups) for (const o of G2.cells) if (o.sg) {
+          this.signs = 1;
+          this.emit("SIGN_GEM", { color: G2.c, pos: xy(o), i: o.i });
+        }
+      }
+    }
+    market() {
+      const f = this.foe, tell = (k, ks2) => {
+        this.fkey = null;
+        this.emit(k, { color: this.soldC, cells: ks2.map((k2) => [k2 % W, k2 / W | 0]), ids: ks2.map((k2) => this.tank.g[k2].i), strength: ks2.length, left: this.soldT });
+      };
+      if (f?.signs) {
+        const on = this.soldT > 0, c = on ? this.soldC : hot(this.tank);
+        if (c >= 0) {
+          f.signs = 0;
+          this.soldC = c;
+          this.soldT = CFG.stock.turns;
+          const ks2 = sellOut(this.tank, c);
+          return tell(on ? "SOLD_LONGER" : "SOLD_OUT", on ? this.tank.g.map((g2, k) => g2?.so ? k : -1).filter((k) => k >= 0) : ks2);
+        }
+      }
+      if (!this.soldT) return;
+      if (--this.soldT === 0) {
+        const out13 = restock(this.tank);
+        return out13.length ? tell("SOLD_END", out13.map((o) => o.k)) : 0;
+      }
+      const ks = sellOut(this.tank, this.soldC);
+      tell("SOLD_MORE", ks);
     }
     // ---- Down with the Z, and the Z gem ----
     downWithZ() {
@@ -4782,6 +4861,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.perched();
       this.smoky();
       this.midnight();
+      this.market();
       this.read(false);
       this.turn++;
       let top2 = H;
@@ -4922,7 +5002,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     }
     score(t, p, side) {
       const b = this.b, r = resolve(t, side, b.flags, b.bury), press = b.pending;
-      return r.attack * (4 + Math.min(6, press)) + r.waves * r.waves * 5 + r.shells * 4 + (b.blade && r.first.full.some((G2) => sawTouch(b.blade, G2.cells)) ? CFG.rally.nerve + b.blade.y * 2 : 0) + (b.cat && r.first.full.some((G2) => catHit(r.first, b.cat, G2.cells)) ? CFG.luck.nerve : 0) + (b.tank.ck && r.first.full.some((G2) => catHit(r.first, { x: b.tank.ck - 1 }, G2.cells)) ? CFG.cock.nerve : 0) + r.freed * CFG.pigs.nerve + r.smashed * CFG.eggs.nerve + r.paid * CFG.tags.nerve + r.slain * CFG.rot.nerve + r.graves * CFG.zgem.nerve + r.shooed * CFG.crow.nerve + r.rung * CFG.midnight.nerve + r.stones * CFG.midnight.dig;
+      return r.attack * (4 + Math.min(6, press)) + r.waves * r.waves * 5 + r.shells * 4 + (b.blade && r.first.full.some((G2) => sawTouch(b.blade, G2.cells)) ? CFG.rally.nerve + b.blade.y * 2 : 0) + (b.cat && r.first.full.some((G2) => catHit(r.first, b.cat, G2.cells)) ? CFG.luck.nerve : 0) + (b.tank.ck && r.first.full.some((G2) => catHit(r.first, { x: b.tank.ck - 1 }, G2.cells)) ? CFG.cock.nerve : 0) + r.freed * CFG.pigs.nerve + r.smashed * CFG.eggs.nerve + r.paid * CFG.tags.nerve + (r.stock ? CFG.stock.nerve + r.stock * 1.5 : 0) + r.slain * CFG.rot.nerve + r.graves * CFG.zgem.nerve + r.shooed * CFG.crow.nerve + r.rung * CFG.midnight.nerve + r.stones * CFG.midnight.dig;
     }
     // it sees the blade like anyone and would rather send it back
     step() {
@@ -5205,8 +5285,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   // src/match.js
   var weigh = (b) => b.tank.g.reduce((n, c) => n + (c ? 1 : 0), 0) + Math.min(16, b.pending) * 0.8 + (b.squeeze || 0) * 4;
   var Match = class _Match {
-    constructor(bus2, { seed: seed3, players, level = "normal", flags = FLAGS, auto = [true, true], lesson: lesson2 = null, heads = [false, false], goths = [false, false], saws = [false, false], eves = [false, false], hexers = [false, false], films = [false, false], rallies = [false, false], cats = [false, false], metals = [false, false], volts = [false, false], coops = [false, false], shops = [false, false], undeads = [false, false], crows = [false, false], roadies = [false, false], poets = [false, false], records = !lesson2, need = CFG.winsNeeded, twist = null, label = "", tape = null }) {
-      Object.assign(this, { seed: seed3, players, level, flags: { ...flags }, auto, lesson: lesson2, heads, goths, saws, eves, hexers, films, rallies, cats, metals, volts, coops, shops, undeads, crows, roadies, poets, records, need, twist, label, tape, wins: [0, 0], round: 0, scores: [0, 0], over: false });
+    constructor(bus2, { seed: seed3, players, level = "normal", flags = FLAGS, auto = [true, true], lesson: lesson2 = null, heads = [false, false], goths = [false, false], saws = [false, false], eves = [false, false], hexers = [false, false], films = [false, false], rallies = [false, false], cats = [false, false], metals = [false, false], volts = [false, false], coops = [false, false], shops = [false, false], undeads = [false, false], crows = [false, false], roadies = [false, false], poets = [false, false], stalls = [false, false], records = !lesson2, need = CFG.winsNeeded, twist = null, label = "", tape = null }) {
+      Object.assign(this, { seed: seed3, players, level, flags: { ...flags }, auto, lesson: lesson2, heads, goths, saws, eves, hexers, films, rallies, cats, metals, volts, coops, shops, undeads, crows, roadies, poets, stalls, records, need, twist, label, tape, wins: [0, 0], round: 0, scores: [0, 0], over: false });
       Object.defineProperty(this, "bus", { value: bus2 });
       this.start(seed3);
     }
@@ -5238,6 +5318,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         b.ravens = !!this.crows[i] && !this.lesson;
         b.roadie = !!this.roadies[i] && !this.lesson;
         b.poet = !!this.poets[i] && !this.lesson;
+        b.stall = !!this.stalls[i] && !this.lesson;
         b.charge = b.elec ? CFG.battery.full : 0;
         b.records = !!this.records;
         b.rec = -1;
@@ -5381,6 +5462,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       m.crows ||= [false, false];
       m.roadies ||= [false, false];
       m.poets ||= [false, false];
+      m.stalls ||= [false, false];
       m.need ||= CFG.winsNeeded;
       m.mic ||= { on: 0, who: 0, d: 0, stay: 0 };
       delete m.seq;
@@ -5730,12 +5812,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       x.restore();
     }
     saw(X, Y, R, a, n, left2, al = 1, heat2 = 0) {
-      const v = this.v, x = v.x, hot2 = clamp3((n - 2) / 3, 0, 1);
+      const v = this.v, x = v.x, hot3 = clamp3((n - 2) / 3, 0, 1);
       x.save();
       x.translate(X, Y);
-      const G2 = v.glow[n > 3 ? 0 : n > 1 ? 3 : 4], g2 = R * (1.35 + hot2 * 0.3 + heat2 * 0.25);
+      const G2 = v.glow[n > 3 ? 0 : n > 1 ? 3 : 4], g2 = R * (1.35 + hot3 * 0.3 + heat2 * 0.25);
       x.globalCompositeOperation = "lighter";
-      x.globalAlpha = al * (0.35 + hot2 * 0.35 + heat2 * 0.3);
+      x.globalAlpha = al * (0.35 + hot3 * 0.35 + heat2 * 0.3);
       x.drawImage(G2, -g2, -g2, g2 * 2, g2 * 2);
       x.globalCompositeOperation = "source-over";
       x.globalAlpha = al;
@@ -5753,7 +5835,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         x.lineCap = "round";
         for (let i = 0; i < 3; i++) {
           x.globalAlpha = al * (0.5 - i * 0.13);
-          x.strokeStyle = hot2 > 0.3 ? "#ffb070" : "#fff";
+          x.strokeStyle = hot3 > 0.3 ? "#ffb070" : "#fff";
           x.lineWidth = R * 0.045;
           x.beginPath();
           const b = a * 0.37 + i * 2.1;
@@ -9180,6 +9262,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var GO4 = { css: "#a6ff4a", light: "#f0ffd8" };
   var rnd10 = (a, b) => a + Math.random() * (b - a);
   var clamp14 = (v, a, b) => Math.max(a, Math.min(b, v));
+  var HUE = ["RED", "GREEN", "BLUE", "YELLOW"];
+  var NAME3 = SIGNS ? "NO REFUNDS!" : "SOLD OUT!";
   var TILT = [-0.1, 0.08, -0.05, 0.12];
   var Tags = class {
     constructor(view2) {
@@ -9190,6 +9274,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.born = /* @__PURE__ */ new Map();
       this.cash = [];
       this.off = [];
+      this.fly = [];
+      this.hung = /* @__PURE__ */ new Map();
+      this.from = [null, null];
+      this.big = [null, null];
     }
     who(side) {
       return this.v.own(side) || side === 1 && this.v.human?.(1);
@@ -9202,7 +9290,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       const v = this.v;
       bus2.on("ROUND", () => this.clear());
       bus2.on("TAGS", (d) => {
-        if (this.who(d.side)) v.pop(d.side, "SOLD OUT!", "Four of their gems get a price tag", T, 7);
+        if (this.who(d.side)) v.pop(d.side, NAME3, "Four of their gems get a price tag", T, 7);
       });
       bus2.on("TAGS_ON", (d) => {
         d.cells.forEach((p, i) => {
@@ -9211,7 +9299,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           v.ring(X, Y, s * 1.5, 0, 0.3, -i * 0.09);
         });
         v.kick(d.side, 0.45);
-        if (this.who(d.side)) v.pop(d.side, "SOLD OUT!", "Tagged gems will not burst. Burst right beside one to pay for it", T, 7);
+        if (this.who(d.side)) v.pop(d.side, NAME3, "Tagged gems will not burst. Burst right beside one to pay for it", T, 7);
       });
       bus2.on("TAG_PAID", (d) => {
         d.cells.forEach((p, i) => {
@@ -9223,6 +9311,135 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         });
         v.kick(d.side, 0.25);
         if (this.who(d.side)) v.pop(d.side, d.strength > 1 ? d.strength + " PAID FOR!" : "PAID FOR!", "It is yours again", GO4, 5);
+      });
+      const key = (d, i) => d.side + "/" + i, hue = (d) => HUE[d.color], low = (s) => s[0] + s.slice(1).toLowerCase(), hang2 = (d, late, wait2 = 0) => d.cells.forEach((p, i) => {
+        this.hung.set(key(d, d.ids[i]), v.t + wait2 + i * late);
+        const [X, Y, s] = v.xy(d.side, p);
+        v.ring(X, Y, s * 1.4, 0, 0.28, -wait2 - i * late);
+      });
+      bus2.on("SIGN_GEM", (d) => {
+        const [X, Y, s] = v.xy(d.side, d.pos);
+        this.from[d.side] = [X, Y];
+        this.bills(d.side, X, Y, s, 12);
+        v.ring(X, Y, s * 2.6, 0, 0.45);
+        v.kick(d.side, 0.4);
+        if (this.who(d.side)) v.pop(d.side, "SOLD OUT!", "Her sign is on its way over", T, 7);
+      });
+      bus2.on("SOLD_OUT", (d) => {
+        const l = v.L.b[d.side], o = v.L.b[1 - d.side], a = this.from[1 - d.side] || [o.x + o.w / 2, o.y + o.h / 2], calm = v.set.calm, life = calm ? 0 : 0.5;
+        if (!calm) this.fly.push({ x0: a[0], y0: a[1], x1: l.x + l.w / 2, y1: l.y + l.h * 0.36, z: l.s, up: Math.abs(l.x - o.x) > l.w + l.s * 3 ? Math.max(l.s * 3, Math.min(a[1], l.y + l.h * 0.36) - l.y - l.h * 0.04) : l.s * 2.4, t: 0, life, side: d.side });
+        this.big[d.side] = { t: -life, c: d.color };
+        hang2(d, 0.07, life + (calm ? 0 : 0.3));
+        if (this.who(d.side)) v.pop(d.side, hue(d) + " IS SOLD OUT!", "Burst right beside one to restock", T, 7);
+        else if (this.who(1 - d.side)) v.pop(1 - d.side, "NO MORE " + hue(d) + "!", d.strength + (d.strength > 1 ? " of their gems are" : " of their gems is") + " off the shelf", GO4, 5);
+      });
+      bus2.on("SOLD_LONGER", (d) => {
+        this.big[d.side] = { t: 0, c: d.color };
+        v.kick(d.side, 0.3);
+        if (this.who(d.side)) v.pop(d.side, "STILL SOLD OUT!", low(hue(d)) + " stays off the shelf", T, 6);
+      });
+      bus2.on("SOLD_MORE", (d) => hang2(d, 0.06));
+      const back2 = (d, n) => d.cells.forEach((p, i) => {
+        this.hung.delete(key(d, d.ids[i]));
+        const [X, Y, s] = v.xy(d.side, p);
+        this.off.push({ side: d.side, x: X, y: Y, vx: rnd10(-5, 5) * s, vy: rnd10(-9, -5) * s, w: rnd10(-9, 9), s, t: 0, sign: 1 });
+        if (n) v.ring(X, Y, s * 1.7, 1, 0.35);
+      });
+      bus2.on("RESTOCK", (d) => {
+        back2(d, 1);
+        v.kick(d.side, 0.4);
+        if (this.who(d.side)) v.pop(d.side, "RESTOCKED!", low(hue(d)) + " is back on the shelf", GO4, 6);
+      });
+      bus2.on("SOLD_END", (d) => {
+        back2(d, 0);
+        if (this.who(d.side)) v.pop(d.side, "BACK IN STOCK!", low(hue(d)) + " is yours again", GO4, 4);
+      });
+    }
+    sign(s, chain) {
+      const z = Math.round(s), P2 = this.signs ||= {}, k = z + (chain ? "c" : "");
+      if (Object.keys(P2).length > 14) this.signs = {};
+      return this.signs[k] ||= canvas(Math.ceil(z * 1.06), Math.ceil(z * (chain ? 0.84 : 0.52)), (x) => {
+        const e = Math.max(1, z * 0.022), w = z, h = z * 0.46, y0 = chain ? z * 0.34 : z * 0.03;
+        x.translate(z * 0.03, 0);
+        x.lineCap = x.lineJoin = "round";
+        if (chain) for (const [c, q] of [["#0b0608", 0.055], ["#c9ced9", 0.026]]) {
+          x.strokeStyle = c;
+          x.lineWidth = Math.max(1, z * q);
+          x.beginPath();
+          x.moveTo(w * 0.14, y0 + e);
+          x.lineTo(w / 2, z * 0.05);
+          x.lineTo(w * 0.86, y0 + e);
+          x.stroke();
+        }
+        const box = (i, r) => {
+          x.beginPath();
+          x.roundRect(i, y0 + i, w - i * 2, h - i * 2, r);
+        };
+        x.fillStyle = "#0b0608";
+        box(0, z * 0.06);
+        x.fill();
+        const g2 = x.createLinearGradient(0, y0, 0, y0 + h);
+        g2.addColorStop(0, "#ff5058");
+        g2.addColorStop(0.16, "#e3182a");
+        g2.addColorStop(0.8, "#b90d1d");
+        g2.addColorStop(1, "#7c0612");
+        x.fillStyle = g2;
+        box(z * 0.028, z * 0.04);
+        x.fill();
+        if (z > 34) {
+          x.strokeStyle = "#fff";
+          x.lineWidth = Math.max(1, z * 0.016);
+          box(z * 0.062, z * 0.025);
+          x.stroke();
+        }
+        x.font = `800 ${h * (z > 34 ? 0.62 : 0.78)}px Anton, Impact, sans-serif`;
+        x.textAlign = "center";
+        x.textBaseline = "middle";
+        x.lineWidth = Math.max(1.5, z * 0.035);
+        x.strokeStyle = "#5b0410";
+        const Y = y0 + h * 0.54, W2 = w * (z > 34 ? 0.8 : 0.88);
+        x.strokeText("SOLD OUT", w / 2, Y, W2);
+        x.fillStyle = "#fff";
+        x.fillText("SOLD OUT", w / 2, Y, W2);
+        if (z > 70) {
+          x.globalCompositeOperation = "source-atop";
+          x.fillStyle = "#4a0410";
+          x.globalAlpha = 0.5;
+          for (let i = 0; i < 26; i++) x.fillRect(i * 37 % 97 / 97 * w, y0 + i * 53 % 89 / 89 * h, z * 0.012 * (1 + i % 3), z * 8e-3);
+        }
+      });
+    }
+    ghost(side, i) {
+      const t = this.v.t - (this.hung.get(side + "/" + i) ?? -9);
+      return t < 0 ? 1 : 0.34;
+    }
+    // a gem is itself until its sign hits it
+    gem(X, Y, z, c, r = 0) {
+      const v = this.v, x = v.x, im = this.sign(z * 1.12, 1);
+      x.save();
+      x.translate(X, Y - z * 0.3);
+      x.rotate(clamp14(r, -0.5, 0.5) + (v.set.calm ? 0 : Math.sin(v.t * 2.8 + X * 0.01) * 0.07));
+      x.shadowColor = "#000a";
+      x.shadowBlur = z * 0.1;
+      x.shadowOffsetY = z * 0.05;
+      x.drawImage(im, -im.width / 2, -z * 0.05);
+      x.restore();
+    }
+    over(dt) {
+      this.fly = this.fly.filter((f) => {
+        f.t += dt;
+        const u = Math.min(1, f.t / f.life), e = u * u * (3 - 2 * u), x = this.v.x;
+        if (u >= 1) {
+          this.v.kick(f.side, 0.6);
+          return false;
+        }
+        const im = this.sign(f.z * (1.2 + 2.2 * e), 1);
+        x.save();
+        x.translate(f.x0 + (f.x1 - f.x0) * e, f.y0 + (f.y1 - f.y0) * e - Math.sin(u * Math.PI) ** 0.6 * f.up);
+        x.rotate(Math.sin(u * 9) * 0.35 * (1 - u));
+        x.drawImage(im, -im.width / 2, -im.height / 2);
+        x.restore();
+        return true;
       });
     }
     pic(s) {
@@ -9265,8 +9482,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       });
     }
     tank(b, draw, s, dt) {
-      const v = this.v, x = v.x, l = v.L.b[b.side], calm = v.set.calm, list = draw.filter((q) => q[0].pt), mine = (L) => L.some((c) => c.side === b.side);
-      if (!list.length && !mine(this.cash) && !mine(this.off)) return;
+      const v = this.v, x = v.x, l = v.L.b[b.side], calm = v.set.calm, list = draw.filter((q) => q[0].pt), sold = draw.filter((q) => q[0].so), sg = draw.filter((q) => q[0].sg && !q[0].s), big = this.big[b.side], mine = (L) => L.some((c) => c.side === b.side);
+      if (!list.length && !sold.length && !sg.length && !big && !mine(this.cash) && !mine(this.off)) return;
       x.save();
       x.beginPath();
       x.rect(l.x, l.y, l.w, l.h);
@@ -9296,6 +9513,55 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         x.drawImage(im, -im.width / 2, -im.height / 2);
         x.restore();
       }
+      for (const [c, o, X, Y, z, bg] of sg) this.gem(X, Y, bg ? s * 1.1 : z * 0.98, c.c, o.ang || 0);
+      if (sold.length) {
+        let hi = null;
+        const last2 = b.soldT === 1, tag = this.sign(s * 0.98);
+        for (const [c, o, X, Y] of sold) {
+          const t = v.t - (this.hung.get(b.side + "/" + c.i) ?? -9);
+          if (t < 0) continue;
+          if (!hi || Y < hi[1] - 1 || Math.abs(Y - hi[1]) < 1 && X < hi[0]) hi = [X, Y];
+          const k = calm || t > 0.2 ? 1 : 1 + 1.3 * (1 - t / 0.2);
+          x.save();
+          x.translate(X, Y);
+          x.rotate(-0.16 + (c.i & 1) * 0.09 + (calm ? 0 : Math.sin(t * 34) * Math.exp(-t * 7) * 0.25 + (last2 ? Math.sin(v.t * 13 + c.i) * 0.07 : 0)));
+          x.scale(k, k);
+          x.shadowColor = "#000b";
+          x.shadowBlur = s * 0.1;
+          x.shadowOffsetY = s * 0.04;
+          x.drawImage(tag, -tag.width / 2, -tag.height / 2);
+          x.restore();
+        }
+        if (hi && b.soldT) {
+          const q = Math.max(11, s * 0.34), X = clamp14(hi[0] + s * 0.36, l.x + q * 0.7, l.x + l.w - q * 0.7), Y = Math.max(hi[1] - s * 0.36, l.y + q * 0.7);
+          x.fillStyle = "#0b0608";
+          x.beginPath();
+          x.arc(X, Y, q * 0.68, 0, 7);
+          x.fill();
+          x.fillStyle = last2 ? "#a6ff4a" : "#ffe08a";
+          x.font = `800 ${q}px Anton, Impact, sans-serif`;
+          x.textAlign = "center";
+          x.textBaseline = "middle";
+          x.fillText(b.soldT, X, Y + q * 0.06);
+        }
+      }
+      if (big) {
+        big.t += dt;
+        const t = big.t, U = 1.05;
+        if (t > U) this.big[b.side] = null;
+        else if (t >= 0) {
+          const im2 = this.sign(s * 3.5, 1), k = calm ? 1 : 1 + 0.35 * Math.exp(-t * 12), up = t > 0.72 ? ((t - 0.72) / 0.33) ** 2 : 0;
+          x.save();
+          x.globalAlpha = 1 - up;
+          x.translate(l.x + l.w / 2, l.y + l.h * 0.36 - up * s * 3);
+          x.rotate(calm ? 0 : Math.sin(t * 11) * 0.13 * Math.exp(-t * 2.4));
+          x.scale(k, k);
+          x.shadowColor = "#000c";
+          x.shadowBlur = s * 0.3;
+          x.drawImage(im2, -im2.width / 2, -im2.height / 2);
+          x.restore();
+        }
+      }
       for (const c of this.off) if (c.side === b.side) {
         c.t += dt;
         c.vy += c.s * 26 * dt;
@@ -9305,7 +9571,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         x.globalAlpha = clamp14((0.9 - c.t) * 5, 0, 1);
         x.translate(c.x, c.y);
         x.rotate(c.w * c.t);
-        x.drawImage(im, -im.width / 2, -im.height / 2);
+        {
+          const q = c.sign ? this.sign(s * 0.98) : im;
+          x.drawImage(q, -q.width / 2, -q.height / 2);
+        }
         x.restore();
       }
       for (const c of this.cash) if (c.side === b.side) {
@@ -9896,9 +10165,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           R.q = null;
           for (const [c, n] of q) this.lock(s, c, n);
         }
-        const hot2 = R.win > 0, on = hot2 && (calm || Math.sin(t * 16) > -0.2), col = hot2 ? R.mix ? "#a8ff4f" : "#ffd23f" : "#a31a30";
+        const hot3 = R.win > 0, on = hot3 && (calm || Math.sin(t * 16) > -0.2), col = hot3 ? R.mix ? "#a8ff4f" : "#ffd23f" : "#a31a30";
         x.strokeStyle = col;
-        x.lineWidth = hot2 ? 3.5 : 2;
+        x.lineWidth = hot3 ? 3.5 : 2;
         x.beginPath();
         x.roundRect(X - w / 2 - 3, Y - h / 2 - 3, w + 6, h + 6, 8);
         x.stroke();
@@ -9915,7 +10184,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           x.beginPath();
           x.roundRect(cx - z * 0.52, Y - z * 0.58, z * 1.04, z * 1.16, 5);
           x.fill();
-          x.strokeStyle = o && !hot2 ? PAL[o.c].css : hot2 ? col : "#4b1520";
+          x.strokeStyle = o && !hot3 ? PAL[o.c].css : hot3 ? col : "#4b1520";
           x.lineWidth = 1.5;
           x.stroke();
           if (!o) {
@@ -9941,7 +10210,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
             }
             x.restore();
           } else {
-            const p = calm ? 1 : 1 + Math.max(0, 0.35 - (o.t - o.spin) * 2.2) + (hot2 ? 0.1 * Math.sin(t * 12 + i) : 0), q = z * 0.94 * p;
+            const p = calm ? 1 : 1 + Math.max(0, 0.35 - (o.t - o.spin) * 2.2) + (hot3 ? 0.1 * Math.sin(t * 12 + i) : 0), q = z * 0.94 * p;
             x.drawImage(gem(o.c), cx - q / 2, Y - q / 2, q, q);
           }
         }
@@ -11178,7 +11447,8 @@ void main(){
       if (this.swell && (this.swell.t += dt) > this.swell.hold + 1.5) this.swell = null;
       for (const b of m.boards) this.board(m, b, dt, alpha, human2(b.side));
       this.nexts(m);
-      for (const [X, Y, z, c, lg] of this.nextHeads || []) if (lg > 39) this.midnight.gem(X, Y, z, lg - 40);
+      for (const [X, Y, z, c, lg] of this.nextHeads || []) if (lg > 49) this.shop.gem(X, Y, z, lg - 50);
+      else if (lg > 39) this.midnight.gem(X, Y, z, lg - 40);
       else if (lg > 29) this.smoke.gem(X, Y, z, lg - 30);
       else if (lg > 19) this.flock.gem(X, Y, z, lg - 20);
       else if (lg > 9) this.zed.gem(X, Y, z, lg - 10);
@@ -11225,6 +11495,7 @@ void main(){
       this.flock.over(dt);
       this.smoke.over(dt);
       this.midnight.over(dt);
+      this.shop.over(dt);
       this.effects(dt);
       this.smash?.draw(x, dt);
       if (this.mc) this.micDrop(dt);
@@ -11401,7 +11672,7 @@ void main(){
           continue;
         }
         const hid = c.fg && !prim.has(c.i) && this.smoke.landed(b.side, c.i);
-        draw.push([hid ? { ...c, c: 0, s: 1, v: 0, h: 0, mb: 0, mc: 0, dk: 0, tb: 0 } : c, o, PX(cx), PY(cy), s, 0, prim.has(c.i), lit.has(k) && !hid]);
+        draw.push([hid ? { ...c, c: 0, s: 1, v: 0, h: 0, mb: 0, mc: 0, dk: 0, tb: 0, so: 0, sg: 0 } : c, o, PX(cx), PY(cy), s, 0, prim.has(c.i), lit.has(k) && !hid]);
         if (mv || c.s || hid) continue;
         const x2 = k % W;
         for (const [n, vert] of [[x2 < W - 1 ? k + 1 : -1, 0], [k + W, 1]]) {
@@ -11415,7 +11686,7 @@ void main(){
       if (!l.tiny) for (const r of t.res) G2.add(MODE.DROP, PX(r.x), PY(r.y + 0.06 * Math.sin(this.t * 3 + r.x)), s * 0.72, 0, r.c, { alpha: 0.9 });
       else for (const r of t.res) G2.add(MODE.DROP, PX(r.x), PY(r.y), s * 0.8, 0, r.c, {});
       const heatOf = (lv, p) => clamp16((lv - 0.74) * 2.6, 0, 0.7) + p * 0.5;
-      for (const [c, o, X, Y, z, big2, p, li] of draw) if (!c.ap) G2.add(MODE.UNDER, X, Y, z * (c.s && !c.pt ? 1.03 : big2 ? 1.05 : FILL[c.c]), c.s && !c.pt ? 4 : c.c, c.c, { ang: o.ang, heat: c.s ? 0 : Math.max(li ? 0.5 + 0.15 * Math.sin(this.t * 9) : 0, heatOf(o.lv, p ? prime : 0)) });
+      for (const [c, o, X, Y, z, big2, p, li] of draw) if (!c.ap) G2.add(MODE.UNDER, X, Y, z * (c.s && !c.pt && !c.so ? 1.03 : big2 ? 1.05 : FILL[c.c]), c.s && !c.pt && !c.so ? 4 : c.c, c.c, { ang: o.ang, heat: c.s ? 0 : Math.max(li ? 0.5 + 0.15 * Math.sin(this.t * 9) : 0, heatOf(o.lv, p ? prime : 0)) });
       if (!l.tiny) for (const [X, Y, c, lv] of bridges) G2.add(MODE.BRIDGE, X, Y, s * 0.62, 0, c, { heat: clamp16((lv - 0.5) * 2, 0, 1), seed: X });
       if (f && this.set.ghost) f.units.forEach((u) => {
         if (u.y >= CFG.hidden) G2.add(MODE.GHOST, PX(u.x), PY(u.y), s * 0.96, u.c, u.c, { alpha: 0.72 + 0.14 * Math.sin(this.t * 6) });
@@ -11428,7 +11699,7 @@ void main(){
       for (const [c, o, X, Y, z, big2, p] of draw) {
         if (rise && p || c.ap) continue;
         const link2 = rise?.hold ? rise.rest.get(c.i) : 0, beat = link2 ? Math.max(0, Math.sin(this.t * 9 - link2 * 0.9)) : 0, lv = Math.min(1, o.lv), sq = o.s, tr = lv > 0.9 && !c.s && !still ? Math.sin(this.t * 58 + c.i) * z * 8e-3 * (1 + (p ? prime * 2 : 0)) : 0, sw = 1 + (p ? prime * 0.09 : lv > 0.9 && !c.s ? 0.012 * Math.sin(this.t * 11) : 0);
-        G2.add(MODE.GEM, X + tr, Y + sq * z * 0.42, z * (c.s && !c.pt ? 1.03 : big2 ? 1.05 : FILL[c.c]), c.s && !c.pt ? 4 : c.c, c.c, { lv, alpha: link2 ? 1 : shade, heat: Math.max(beat, heatOf(o.lv, p ? prime : 0)), tilt: o.tl, slosh: o.amp + (p ? 0.5 : 0), phase: o.ph, ang: o.ang, seed: c.i % 97, crack: c.s ? 0 : p ? 0.55 + prime * 0.45 : lv > 0.88 ? clamp16((lv - 0.88) * 4, 0.08, 0.45) : 0, hot: Math.max(o.hot, p ? Math.max(0, prime - 0.72) * 3 : 0), sx: (1 + sq) * sw * (1 + beat * 0.12), sy: (1 - sq) * sw * (1 + beat * 0.12), big: big2 });
+        G2.add(MODE.GEM, X + tr, Y + sq * z * 0.42, z * (c.s && !c.pt && !c.so ? 1.03 : big2 ? 1.05 : FILL[c.c]), c.s && !c.pt && !c.so ? 4 : c.c, c.c, { lv, alpha: link2 ? 1 : c.so ? shade * this.shop.ghost(b.side, c.i) : shade, heat: Math.max(beat, heatOf(o.lv, p ? prime : 0)), tilt: o.tl, slosh: o.amp + (p ? 0.5 : 0), phase: o.ph, ang: o.ang, seed: c.i % 97, crack: c.s ? 0 : p ? 0.55 + prime * 0.45 : lv > 0.88 ? clamp16((lv - 0.88) * 4, 0.08, 0.45) : 0, hot: Math.max(o.hot, p ? Math.max(0, prime - 0.72) * 3 : 0), sx: (1 + sq) * sw * (1 + beat * 0.12), sy: (1 - sq) * sw * (1 + beat * 0.12), big: big2 });
       }
       if (b.pair) this.active(b, dt, PX, PY, s, human2);
       if (b.wave) b.wave.w = w0;
@@ -11439,7 +11710,8 @@ void main(){
         x2.beginPath();
         x2.rect(l.x, l.y, l.w, l.h);
         x2.clip();
-        for (const [X, Y, z, r, c, v] of this.after) if (v === 6) this.midnight.gem(X, Y, z, c, r);
+        for (const [X, Y, z, r, c, v] of this.after) if (v === 7) this.shop.gem(X, Y, z, c, r);
+        else if (v === 6) this.midnight.gem(X, Y, z, c, r);
         else if (v === 5) this.smoke.gem(X, Y, z, c, r);
         else if (v === 4) this.flock.gem(X, Y, z, c, r);
         else if (v === 3) this.zed.gem(X, Y, z, c, r);
@@ -11492,7 +11764,7 @@ void main(){
         x.fillText(str, X, Y);
       };
       for (const [c, o, X, Y, z, big2] of draw) if (c.s) {
-        if (!c.pg && !c.eg && !c.pt && !c.rt && !c.cz && !this.rally.hides(b.side, X, Y)) num3(c.fg ? "?" : c.s, X, Y + s * 0.02, s * (c.fg ? 0.52 : 0.6), c.fg ? "#ffffff" : "#ffe08a");
+        if (!c.pg && !c.eg && !c.pt && !c.so && !c.rt && !c.cz && !this.rally.hides(b.side, X, Y)) num3(c.fg ? "?" : c.s, X, Y + s * 0.02, s * (c.fg ? 0.52 : 0.6), c.fg ? "#ffffff" : "#ffe08a");
       } else if (big2 && !l.tiny) {
         num3(Math.floor(Math.min(o.lv, 1.2) * 100) + "%", X, Y + s * 0.62, Math.max(13, s * 0.34));
       }
@@ -12200,6 +12472,7 @@ void main(){
         if (q.rv) (this.after ||= []).push([PX(X), PY(Y + bob), s * 0.98, ang, q.c, 4]);
         if (q.mb) (this.after ||= []).push([PX(X), PY(Y + bob), s * 0.98, ang, q.c, 5]);
         if (q.mc) (this.after ||= []).push([PX(X), PY(Y + bob), s * 0.98, ang, q.c, 6]);
+        if (q.sg) (this.after ||= []).push([PX(X), PY(Y + bob), s * 0.98, ang, q.c, 7]);
         if (q.z) (this.after ||= []).push([PX(X), PY(Y + bob), s * 0.98, ang, q.c, 3]);
       });
     }
@@ -12219,6 +12492,7 @@ void main(){
             if (g2.rv) (this.nextHeads ||= []).push([X, Y + (j - 0.5) * z, z * 0.98, null, g2.c + 20]);
             if (g2.mb) (this.nextHeads ||= []).push([X, Y + (j - 0.5) * z, z * 0.98, null, g2.c + 30]);
             if (g2.mc) (this.nextHeads ||= []).push([X, Y + (j - 0.5) * z, z * 0.98, null, g2.c + 40]);
+            if (g2.sg) (this.nextHeads ||= []).push([X, Y + (j - 0.5) * z, z * 0.98, null, g2.c + 50]);
             if (g2.z) (this.nextHeads ||= []).push([X, Y + (j - 0.5) * z, z * 0.98, null, g2.c + 10]);
           });
         }
@@ -13844,6 +14118,26 @@ void main(){
           this.play("ding", 0.35 * at2(d), 1.5, pan(d), i * 0.09);
         }
       });
+      bus2.on("SIGN_GEM", (d) => {
+        this.play("tally", 0.8 * at2(d), 1, pan(d));
+        this.play("ready", 0.5 * at2(d), 1.2, pan(d), 0.06);
+      });
+      bus2.on("SOLD_OUT", (d) => {
+        this.play("heavewhoosh", 0.5 * at2(d), 1.3, pan(d));
+        this.play("clang", 0.75 * at2(d), 1.15, pan(d), 0.5);
+        this.play("stamp", 0.8 * at2(d), 1, pan(d), 0.5);
+        for (let i = 0; i < Math.min(6, d.strength); i++) this.play("smack", 0.5 * at2(d), 1.2 + i * 0.06, pan(d), 0.8 + i * 0.07);
+      });
+      bus2.on("SOLD_LONGER", (d) => this.play("clang", 0.6 * at2(d), 1.3, pan(d)));
+      bus2.on("SOLD_MORE", (d) => {
+        if (d.strength) this.play("smack", 0.5 * at2(d), 1.4, pan(d));
+      });
+      bus2.on("RESTOCK", (d) => {
+        this.play("tally", 0.8 * at2(d), 1.3, pan(d));
+        this.play("ding", 0.5 * at2(d), 1.2, pan(d), 0.05);
+        this.play("ready", 0.7 * at2(d), 1.4, pan(d), 0.1);
+      });
+      bus2.on("SOLD_END", (d) => this.play("ding", 0.5 * at2(d), 1.5, pan(d)));
       bus2.on("TAG_PAID", (d) => {
         this.play("tally", 0.7 * at2(d), 1.2, pan(d));
         this.play("ready", 0.5 * at2(d), 1.3, pan(d), 0.06);
@@ -15381,7 +15675,7 @@ void main(){
         a.x = a.tx = v.x - p * d;
       }, len = 2.9;
       this.stageG8(a, v, len);
-      this.title("Sold Out!", a, true);
+      this.title(ROSTER.J.six, a, true);
       this.put(a, "J_stroll", 0.6);
       a.tx = X - 330 * d;
       this.put(v, v.w + "_angry", 1);
@@ -21586,7 +21880,7 @@ void main(){
     // ---- Freakshow: a trap, a clock and the wrong key ----
     wannaPlay(a, v, o, S4, d) {
       const X = (v.mate ? 110 : 190) * d, W2 = v.w, Y = -556, D = 2.15, N = 5, step2 = 0.5;
-      let c, clock = "0:0" + N, jaw = 1.05, shut = 0, hot2 = 0;
+      let c, clock = "0:0" + N, jaw = 1.05, shut = 0, hot3 = 0;
       S4(0.15, () => {
         this.put(a, "F_laugh", 9);
         this.snd("laugh", 1, 0.8);
@@ -21615,7 +21909,7 @@ void main(){
         for (const q of [-1, 1]) this.prop("X_jaw", { x: X, y: Y, d: q, s: 1.12, life: 99, back: 1, top: 1, fn: (p) => {
           p.x = c.x;
           p.y = Y + 170;
-          p.r = -q * jaw * 1 + (this.set.calm || shut ? 0 : Math.sin(p.t * 40) * 0.02 * hot2);
+          p.r = -q * jaw * 1 + (this.set.calm || shut ? 0 : Math.sin(p.t * 40) * 0.02 * hot3);
         } });
         this.prop("X_timer", { x: X, y: -860, s: 1, life: 99, back: 1, draw: (x, p, im) => {
           x.save();
@@ -21625,7 +21919,7 @@ void main(){
           x.font = "800 66px Head, sans-serif";
           x.textAlign = "center";
           x.textBaseline = "middle";
-          x.fillStyle = shut || hot2 > 0.5 && Math.sin(p.t * 30) > 0 ? "#fff" : "#ff3b30";
+          x.fillStyle = shut || hot3 > 0.5 && Math.sin(p.t * 30) > 0 ? "#fff" : "#ff3b30";
           x.shadowColor = "#ff2010";
           x.shadowBlur = 16;
           x.fillText(clock, 0, 3);
@@ -21634,7 +21928,7 @@ void main(){
       });
       for (let i = 0; i < N; i++) S4(D + i * step2, () => {
         clock = "0:0" + (N - i - 1);
-        hot2 = i / N;
+        hot3 = i / N;
         this.snd("clonk", 0.7, 1.8 + i * 0.16);
         this.snd("ding", 0.5, 1 + i * 0.06);
         c.jig = 0.5 + i * 0.2;
@@ -23021,6 +23315,7 @@ void main(){
   var LANE = 900;
   var SIDE2 = 1600;
   var RED2 = ["#6d0410", "#c00f24", "#ff6a6a"];
+  var STALE = { block: 0.5, junk: 0.5, clash: 0.8 };
   var GROIN = { I: [6, 205], T: [10, 205], M: [16, 200], P: [12, 205], J: [6, 208], K: [7, 220], V: [30, 226], G: [6, 196], F: [5, 165], C: [0, 200], L: [10, 178], S: [38, 172], R: [10, 150], O: [8, 190] };
   var SKULL = { I: [6, 1.08], T: [12, 1.08], M: [10, 1.12], P: [-20, 1.12], J: [14, 1.08], K: [3, 1.2], V: [18, 1.24], G: [18, 1.1], L: [14, 1.06], F: [0, 1.16], S: [16, 1.1], R: [14, 1.1], C: [26, 1.06], O: [14, 1.06] };
   var HITS2 = {
@@ -23376,6 +23671,10 @@ void main(){
         x.globalCompositeOperation = "source-over";
       }
     }
+    get main() {
+      return !!this.midway || this.huge && this.super >= 0;
+    }
+    // a main finisher: the full meter move, a 6+ scene, or a finish in the middle of a match
     get show() {
       return this.over || this.midway;
     }
@@ -23552,6 +23851,24 @@ void main(){
           v.squash = 0.2;
         }
         if (idle(a)) this.cheer(a, 0.9);
+      });
+      on("SOLD_OUT", (d) => {
+        const v = me(d), a = this.a[1 - d.side];
+        if (!live()) return;
+        if (idle(a)) {
+          this.put(a, "J_show", 1.1);
+          this.say(a, "Sold out!");
+        }
+        if (idle(v)) this.put(v, v.w + "_stressed", 0.9);
+      });
+      on("RESTOCK", (d) => {
+        const v = me(d), a = this.a[1 - d.side];
+        if (!live()) return;
+        if (idle(v)) this.cheer(v, 0.7);
+        if (idle(a)) {
+          this.put(a, "J_furious", 0.7);
+          a.jig = 0.5;
+        }
       });
       on("TAG_PAID", (d) => {
         const v = me(d), a = this.a[1 - d.side];
@@ -23781,6 +24098,7 @@ void main(){
         if (!o) return void this.lands.push({ k: "junk", side: d.side, p: d.strength, t: 0 });
         const w = this.lands.find((l2) => l2.k === "land" && l2.side === a.i), l = { k: "land", side: a.i, links: o.links, tier: Math.max(1, o.tier, d.strength > 5 ? 2 : 1), n: d.strength, reactors: o.reactors, gems: o.gems, spec: o.spec, sup: o.sup, t: 0 };
         if (w) {
+          w.t = 0;
           w.tier = Math.max(w.tier, l.tier);
           w.links += l.links;
           w.n += l.n;
@@ -23869,9 +24187,19 @@ void main(){
         a.saw = 1;
       } else this.snd("heavewhoosh", 0.28 * this.loud(side), 0.9 + k * 0.05);
     }
+    // when something is waiting its turn, whatever is on stage plays a little faster until the line is empty. Never a finish, a show or anything cut to a song
+    hurry(dt) {
+      const l = this.lands[0];
+      this.rush = clamp24((this.rush || 0) + (l && l.t > 0.3 && !this.show && !this.theme ? dt * 5 : -dt * 5), 0, 1);
+      return dt * (1 + 0.5 * this.rush);
+    }
     // a burst: the move is thrown and the rival guards it. It only draws blood if the capsules arrive
     swing(side, k, groups2 = 1, reactors = 0) {
       const a = this.a[side], v = this.a[1 - side], R = ROSTER[a.w];
+      if (this.super < 0 && !a.out && !v.out && !this.over && (this.landing > 0 || a.air || a.down > 0)) {
+        this.aura(a, 0.4);
+        this.shake(0.2 + k * 0.06);
+      }
       if (this.super >= 0 || this.landing > 0 || a.out || v.out || a.air || a.down > 0) return;
       const M2 = R.moves[k - 1], m = M2.pick ? M2.pick[(a.n || 0) % M2.pick.length] : M2, hits = Math.min(4, Math.max(groups2, k === 4 ? 4 : reactors > 1 ? 3 : 1)), p = Math.min(1, 0.3 + k * 0.1 + reactors * 0.12);
       a.act = 0.4 + hits * 0.09;
@@ -23917,11 +24245,12 @@ void main(){
     // one thing at a time: blocks, clashes and landed attacks wait here for the stage to be free
     direct(dt) {
       this.landing = Math.max(0, this.landing - dt);
-      for (const l2 of this.lands) l2.t += dt;
+      for (const l2 of this.lands) l2.t += this.real || dt;
+      if (this.lands.length) this.lands = this.lands.filter((l2) => l2.t < (l2.k === "land" ? l2.sup || l2.spec || l2.tier > 3 || (l2.gems || 0) >= this.bar ? 99 : 1.5 : STALE[l2.k] ?? 7));
       const l = this.lands[0];
       if (!l || this.super >= 0 || this.landing > 0 || this.over || this.a.some((a) => a.out)) return;
       const busy = this.a.some((a) => a.air || a.down > 0);
-      if (busy && l.t < 0.9) return;
+      if (busy && l.t < 0.5) return;
       this.lands.shift();
       if (l.k !== "junk") this.a.forEach((a) => this.up(a));
       if (l.k === "block") return this.block(l.side);
@@ -24014,7 +24343,7 @@ void main(){
         if (k > 1) this.lands.unshift({ ...l, sup: false, spec: false, t: 0 });
         return this.superMove(l.side, l.reactors);
       }
-      const links = l.links || 0, lead = Math.max(Math.min(5, k - 1), links - 1), beat = (i) => 0.115 * Math.min(1, 1.12 - i * 0.035 > 0.5 ? 1.12 - i * 0.035 : 0.5), when = [0];
+      const links = l.links || 0, lead = Math.min(l.t > 0.6 ? 1 : 99, Math.max(Math.min(5, k - 1), links - 1)), beat = (i) => 0.115 * Math.min(1, 1.12 - i * 0.035 > 0.5 ? 1.12 - i * 0.035 : 0.5), when = [0];
       for (let i = 0; i < lead; i++) when.push(when[i] + beat(i));
       const long = when[lead], p = 0.75 + Math.min(0.6, l.n * 0.06) + Math.min(0.6, l.reactors * 0.3);
       this.landing = long + (l.spec && k !== R.special ? 1.35 : k === R.special ? 0.75 : 0.3);
@@ -25841,6 +26170,7 @@ void main(){
       const a = this.a[side], v = this.a[1 - side], R = ROSTER[a.w];
       if (a.out || v.out || this.super >= 0) return;
       this.super = side;
+      this.huge = true;
       this.theme = 0;
       this.dkT = 0.72;
       this.freeze(0.12);
@@ -28832,7 +29162,7 @@ void main(){
       const run2 = !this.paused?.();
       let dt = run2 ? real * (this.view.holding ? 0.12 : 1) : 0;
       if (!this.view.m) return;
-      this.verse?.tick(run2 ? real : 0);
+      this.verse?.tick(run2 && !this.view.iced ? real : 0);
       if (run2) this.health(m, dt);
       for (const a of this.a) {
         a.flash -= dt;
@@ -28865,14 +29195,15 @@ void main(){
         this.stop -= dt;
         this.fx = this.fx.filter((f2) => (f2.t += dt * 0.35) < f2.life);
       } else {
-        const n = Math.max(1, Math.ceil(dt / 0.017));
+        const h = this.hurry(dt), n = Math.max(1, Math.ceil(h / 0.017));
+        this.real = dt / n;
         this.fx = this.fx.filter(keep);
-        if (dt) for (let i = 0; i < n; i++) this.step(dt / n, m);
+        if (dt) for (let i = 0; i < n; i++) this.step(h / n, m);
       }
       if (this.over) return;
       if (this.halves && !this.midway) this.halves = null;
       this.view.bigMove = this.super >= 0;
-      if (this.super < 0) this.fixing = this.ruining = false;
+      if (this.super < 0) this.huge = this.fixing = this.ruining = false;
       const f = A.fighters[0], k = Math.min(f.h / 640, A.w / 1560), cx = A.x + A.w / 2, _ = this.half = Math.min(LANE, A.w / 2 / k), z = this.set.calm ? 1 : this.zoom, sh = this.sh ** 1.4 * 26 * k * 1.6, sx = Math.sin(now * 0.083) * sh, sy = Math.cos(now * 0.071) * sh * 0.7;
       const B = this.smash?.box || A;
       this.view.glow && 0;
@@ -29081,6 +29412,113 @@ void main(){
     }
   };
   Object.assign(Fight.prototype, G8, VOLT2, COOP, JESS, TEAM, MADO, ROADIE, POET, MARK, ENCORE);
+
+  // src/chill.js
+  var SETTLE = 0.9;
+  var IN = 0.28;
+  var THAW = 0.55;
+  var STILL = { play: 1, ready: 1 };
+  var Chill = class {
+    constructor(view2, fight2, audio2) {
+      this.v = view2;
+      this.f = fight2;
+      this.a = audio2;
+      this.k = 0;
+      this.wait = this.out = 0;
+      this.on = false;
+      this.el = [0, 1].map(() => {
+        const e = document.createElement("div");
+        e.className = "ice";
+        e.hidden = true;
+        e.setAttribute("aria-hidden", "true");
+        e.append(document.createElement("canvas"));
+        document.getElementById("fx").after(e);
+        return e;
+      });
+    }
+    step(dt, m, live) {
+      if (live === null) return this.on;
+      const want = live && m.phase === "fight" && this.f.main;
+      if (!live || m.phase !== "fight") {
+        this.on = false;
+        this.k = this.out = this.wait = 0;
+        this.paint();
+        return false;
+      }
+      if (want && !this.on) {
+        this.wait += dt;
+        if (this.wait > SETTLE || m.boards.every((b) => STILL[b.phase])) {
+          this.on = true;
+          this.a.play("sizzle", 0.35, 1.7);
+          this.a.play("chime", 0.3, 0.5);
+        }
+      }
+      if (!want) this.wait = 0;
+      if (this.on) this.out = want ? 0 : this.out + dt;
+      if (this.on && this.out >= THAW) {
+        this.on = false;
+        this.out = 0;
+        this.a.play("shatter", 0.4, 1.5);
+        this.a.play("chime", 0.4, 1.5);
+      }
+      const to = this.on && !this.out ? 1 : 0;
+      this.k += Math.max(-dt / THAW, Math.min(dt / IN, to - this.k));
+      this.paint();
+      return this.on;
+    }
+    paint() {
+      const k = this.k;
+      this.el.forEach((e, i) => {
+        const show2 = k > 0.01, b = this.v.L?.b[i];
+        if (e.hidden === show2) e.hidden = !show2;
+        if (!show2 || !b) return;
+        const at2 = [b.x, b.y, b.w, b.h].join();
+        if (e.at !== at2) {
+          e.at = at2;
+          Object.assign(e.style, { transformOrigin: `${innerWidth / 2 - b.x}px ${innerHeight / 2 - b.y}px`, left: b.x + "px", top: b.y + "px", width: b.w + "px", height: b.h + "px" });
+          this.frost(e.firstChild, b.w, b.h, i);
+        }
+        if (e.tf !== this.v.tf) {
+          e.tf = this.v.tf;
+          e.style.transform = e.tf || "";
+        }
+        e.style.setProperty("--k", k.toFixed(3));
+      });
+    }
+    frost(c, w, h, i) {
+      const z = Math.min(2, devicePixelRatio || 1), x = c.getContext("2d");
+      c.width = w * z;
+      c.height = h * z;
+      x.scale(z, z);
+      let s = 11 + i * 7;
+      const r = () => (s = s * 16807 % 2147483647) / 2147483647, S4 = w / 6;
+      for (const [a, b, d, e] of [[0, 0, w, S4 * 1.2], [0, h, w, h - S4 * 1.2], [0, 0, S4 * 1.2, h], [w, 0, w - S4 * 1.2, h]]) {
+        const top2 = d === w, g2 = top2 ? x.createLinearGradient(0, b, 0, e) : x.createLinearGradient(a, 0, d, 0);
+        g2.addColorStop(0, "#a9cfe870");
+        g2.addColorStop(1, "#a9cfe800");
+        x.fillStyle = g2;
+        x.fillRect(0, 0, w, h);
+      }
+      x.lineCap = "round";
+      x.strokeStyle = "#d6eefb";
+      const arm = (X, Y, a, l, n2) => {
+        const ex = X + Math.cos(a) * l, ey = Y + Math.sin(a) * l;
+        x.globalAlpha = 0.1 + n2 * 0.1;
+        x.lineWidth = Math.max(0.4, n2 * 0.36 * S4 / 40);
+        x.beginPath();
+        x.moveTo(X, Y);
+        x.lineTo(ex, ey);
+        x.stroke();
+        if (n2 > 1) for (let q = 0.22; q < 1; q += 0.1) for (const t of [-1, 1]) arm(X + (ex - X) * q, Y + (ey - Y) * q, a + t * 1.05, l * 0.42 * (1.1 - q), n2 - 1);
+      };
+      const n = 11;
+      for (let j = 0; j < n * 2 + 26; j++) {
+        const side = j < n ? 0 : j < n * 2 ? 1 : j % 2 + 2, u = r();
+        const [X, Y, a] = side < 2 ? [u * w, side * h, side ? -Math.PI / 2 : Math.PI / 2] : [(side - 2) * w, u * h, side === 2 ? 0 : Math.PI];
+        arm(X, Y, a + (r() - 0.5) * 1.1, S4 * (0.6 + r() * 1.1), 3);
+      }
+    }
+  };
 
   // src/rewards.js
   var zero = () => ({ chain: 0, gems: 0, reactors: 0, jackpots: 0, sent: 0, blocked: 0, supers: 0, clears: 0, comebacks: 0, scared: false });
@@ -29306,8 +29744,8 @@ void main(){
     // ---- the move list on the pause screen: what each chain does ----
     moves(sides) {
       $("p-moves").replaceChildren(...sides.map((i) => {
-        const a = this.fight.a[i], R = ROSTER[a.w], box = el2("div", "ml"), M2 = (n) => R.moves[n - 1].name, row = (k, n, how = "", hot2 = false) => {
-          const r = el2("span", "mv" + (hot2 ? " hot" : ""));
+        const a = this.fight.a[i], R = ROSTER[a.w], box = el2("div", "ml"), M2 = (n) => R.moves[n - 1].name, row = (k, n, how = "", hot3 = false) => {
+          const r = el2("span", "mv" + (hot3 ? " hot" : ""));
           r.append(el2("i", "", k), el2("em", "", n));
           if (how) r.append(el2("small", "", how));
           box.append(r);
@@ -29781,8 +30219,8 @@ void main(){
   var clamp25 = (v, a, b) => Math.max(a, Math.min(b, v));
   var heat = (n) => n > 7 ? "#ff2a3c" : n > 3 ? "#ff8a2a" : "#ffd23f";
   var filmer = (w) => w === "C" ? "O" : "C";
-  var NAME3 = { rec: "REC", old: "PLAY", back: "REWIND" };
-  var tapeCols = (T3, hot2 = 1) => T3.part === "old" ? T3.old : slots(T3.takes).map((n) => n * (T3.part === "back" ? hot2 : 1));
+  var NAME4 = { rec: "REC", old: "PLAY", back: "REWIND" };
+  var tapeCols = (T3, hot3 = 1) => T3.part === "old" ? T3.old : slots(T3.takes).map((n) => n * (T3.part === "back" ? hot3 : 1));
   var Deck = class {
     constructor(o) {
       Object.assign(this, o);
@@ -29840,7 +30278,7 @@ void main(){
       if (!f.cam || !f.cam.keep) f.cam = { t: 0, life: 1e9, cut: 0.2, keep: 1 };
       const c = f.cam;
       c.play = part === "rec" ? 0 : 1;
-      c.word = NAME3[part];
+      c.word = NAME4[part];
       c.back = part === "back";
       c.clock = m.tape.t < 0 ? 0 : part === "back" ? LEN * 60 - m.tape.t : m.tape.t;
       if (m.phase === "fight" && m.tape.t > -GAP + 2 && m.tape.t < -GAP + 34) c.cut = Math.max(c.cut, 0.05);
@@ -29975,7 +30413,7 @@ void main(){
         x.lineTo(o, y + z * 0.36);
         x.fill();
       }
-      this.text(x, NAME3[part], ix + z * (part === "back" ? 1.15 : 0.75), y, z * 0.92, c, "left");
+      this.text(x, NAME4[part], ix + z * (part === "back" ? 1.15 : 0.75), y, z * 0.92, c, "left");
       const s = left(T3);
       this.text(x, `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`, X + w - pad, y, z * 1.06, s <= 10 && !gap && run2 && this.t % 0.5 < 0.25 ? c : "#fff", "right");
       y += z * 0.85;
@@ -30113,6 +30551,7 @@ void main(){
   var pads = [new Pad(), new Pad()];
   var gp = new Gamepads();
   var human = (s) => mode !== "home" && match?.players[s] === "human";
+  var chill;
   var title;
   var songNote = null;
   var songs;
@@ -30188,7 +30627,7 @@ void main(){
   };
   var alias = "";
   function begin(players, names, opt = {}) {
-    match = new Match(bus, { seed: seed2(), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "R"), cats: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "O"), metals: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), volts: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), coops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), shops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), undeads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "P"), crows: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "M"), roadies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "T"), poets: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "I"), films: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "C"), rallies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => LSP(w) && w !== "I"), ...opt });
+    match = new Match(bus, { seed: seed2(), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "R"), cats: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "O"), metals: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), volts: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), coops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), shops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), undeads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "P"), crows: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "M"), roadies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "T"), poets: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "I"), stalls: !SIGNS || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), films: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "C"), rallies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => LSP(w) && w !== "I"), ...opt });
     fight.wear(opt.worn || 0);
     dress();
     view.names = names;
@@ -30927,6 +31366,7 @@ void main(){
         }
         return;
       }
+      if (view.iced) return;
       if (match.phase === "count" && a !== "left" && a !== "right" && a !== "down") return;
       pads[w].press(a);
     }
@@ -31242,7 +31682,7 @@ void main(){
     }
   };
   fx.addEventListener("pointermove", (e) => {
-    if (g?.id !== e.pointerId || mode !== "play" || view.holding) return;
+    if (g?.id !== e.pointerId || mode !== "play" || view.holding || view.iced) return;
     const s = step(), b = match.boards[0], X = e.clientX, Y = e.clientY, now = e.timeStamp;
     g.trail.push([now, X, Y]);
     while (g.trail.length > 2 && now - g.trail[0][0] > 90) g.trail.shift();
@@ -31394,6 +31834,7 @@ void main(){
     if (g && mode === "play") pull(performance.now());
     const live = mode === "play" || mode === "home" || mode === "over" && match.phase === "end";
     if (view.stop > 0) view.stop -= real;
+    else if (view.iced = !!chill?.step(real, match, mode === "pause" ? null : mode === "play" && lesson < 0)) acc = 0;
     else if (view.holding) acc = 0;
     else if (live) {
       acc += dt;
@@ -31408,17 +31849,18 @@ void main(){
       if (n >= 4) acc = 0;
     }
     if (!title.frame(mode === "home", $2("panel").dataset.s)) view.draw(match, live ? view.stop > 0 ? dt * 0.25 : dt : 0, acc * 60, human);
+    chill?.paint();
     {
-      const b = match.boards[0], hot2 = mode !== "play" || match.phase !== "fight" ? 0 : b.danger || match.time > 60 * 150 ? 3 : view.peak?.[0] >= 0.85 || match.time > 60 * 60 ? 2 : 1;
-      if (!fighting() || songs.hopeless) audio.music(hot2);
+      const b = match.boards[0], hot3 = mode !== "play" || match.phase !== "fight" ? 0 : b.danger || match.time > 60 * 150 ? 3 : view.peak?.[0] >= 0.85 || match.time > 60 * 60 ? 2 : 1;
+      if (!fighting() || songs.hopeless) audio.music(hot3);
       view.club.beat = audio.thump;
-      view.club.heat = hot2;
+      view.club.heat = hot3;
       view.eco = real > 0.024 && real < 0.25 ? Math.max(0.45, view.eco - 0.01) : Math.min(1, view.eco + 2e-3);
     }
     view.deck?.frame();
     score(dt);
     if (mode === "play") {
-      if (match.phase === "fight" && !view.stop) hype.tick(dt);
+      if (match.phase === "fight" && !view.stop && !view.iced) hype.tick(dt);
       audio.heartbeat(match.phase === "fight" ? view.peak[0] : 0, dt);
       const b = match.boards[0];
       $2("special").classList.toggle("ready", b.meter >= 50 && !b.wants);
@@ -31478,6 +31920,7 @@ void main(){
       if (match.boards[0].phase === "play") act(0, "drop");
     }, done: () => ACT.home() });
     fight = new Fight(view, audio, set);
+    if (CHILL) chill = new Chill(view, fight, audio);
     verse = new Verse(set, () => match, (i) => fight.a[i].w);
     fight.verse = view.omen = verse;
     fight.songAt = () => songs?.songAt;
@@ -31584,8 +32027,8 @@ void main(){
       return lesson;
     }, bus, view, audio, set, pads, gp, teach, layout, fight, screens, tally, hype, act: ACT, result, ending };
   }
-  var hot = window.claude?.hot;
-  hot?.snapshot?.(() => (mode === "play" || mode === "pause") && lesson < 0 && match.phase !== "end" ? { match: match.save(), kind: lastGame, who: set.who, foe, cursed } : {});
-  hot?.ready ? hot.ready(boot) : boot(hot?.data);
+  var hot2 = window.claude?.hot;
+  hot2?.snapshot?.(() => (mode === "play" || mode === "pause") && lesson < 0 && match.phase !== "end" ? { match: match.save(), kind: lastGame, who: set.who, foe, cursed } : {});
+  hot2?.ready ? hot2.ready(boot) : boot(hot2?.data);
 })();
 </script></body></html>
