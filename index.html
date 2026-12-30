@@ -1578,6 +1578,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     speedUpEvery: 30,
     speedUpBy: 50,
     gravityMin: 250,
+    warm: { easy: [700, 60], normal: [550, 45], hard: [150, 20], freak: [0, 1] },
+    // a round opens slow: this many ms more per row at the start, gone after so many seconds. The same for both tanks
     softMs: 40,
     lockMs: 350,
     lockResets: 5,
@@ -2073,17 +2075,17 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       return p;
     }
     cast(p, q) {
-      const k = [p, q].sort().join(""), duo = SHARED[k] ? k : null, fresh2 = duo !== (this.duo || null);
+      const k = [p, q].sort().join(""), duo = SHARED[k] ? k : null, fresh3 = duo !== (this.duo || null);
       this.decks.forEach((d) => this.mark(d));
       this.duo = duo;
       const need = [p, q].flatMap((w) => this.list(w).map((s) => s[0]));
       for (const n in prog) if (!need.includes(n)) prog[n].stop.abort();
-      if (duo && fresh2) {
+      if (duo && fresh3) {
         for (const w of [p, q]) if (this.spot(w)[0]) this.turn(w, this.spot(w)[1]);
       }
       [p, q].forEach((w, i) => {
         const d = this.decks[i];
-        if (d.w === w && !fresh2) return;
+        if (d.w === w && !fresh3) return;
         d.w = w;
         d.tries = 0;
         this.empty(d);
@@ -3985,7 +3987,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       return this.rivals?.[1 - this.side];
     }
     interval() {
-      return Math.max(CFG.gravityMin, CFG.gravity[this.level] - CFG.speedUpBy * Math.floor(this.clock / 60 / CFG.speedUpEvery));
+      const [more, secs] = CFG.warm[this.level] || [0, 1];
+      return Math.round(more * Math.max(0, 1 - this.clock / 60 / secs)) + Math.max(CFG.gravityMin, CFG.gravity[this.level] - CFG.speedUpBy * Math.floor(this.clock / 60 / CFG.speedUpEvery));
     }
     late() {
       return 1 + Math.max(0, this.clock / 60 - CFG.late.after) / CFG.late.per;
@@ -6053,8 +6056,13 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       }
       const w = this.twist;
       if (w) {
+        const laid = [];
+        for (let n = 0; n < (w.rows || 0) * CFG.cols; n++) {
+          const no = [n % CFG.cols ? laid[n - 1] : -1, laid[n - CFG.cols] ?? -1], ok = [0, 1, 2, 3].filter((c) => !no.includes(c));
+          laid.push(ok[Math.floor(hash(this.seed ^ 27745, n) * ok.length)]);
+        }
         const t = (b) => {
-          for (let k = 0; k < (w.rows || 0); k++) for (let x = 0; x < CFG.cols; x++) addCell(b.tank, x, CFG.rows - 1 - k, (x + k * 2 + Math.floor(hash(this.seed, 9) * 4)) % 4, 25, CFG.shellCount).f = false;
+          for (let k = 0; k < (w.rows || 0); k++) for (let x = 0; x < CFG.cols; x++) addCell(b.tank, x, CFG.rows - 1 - k, laid[k * CFG.cols + x], 25, CFG.shellCount).f = false;
           b.read(false);
         };
         if (w.rows) this.boards.forEach(t);
@@ -33708,13 +33716,50 @@ void main(){
     return { trophies, learned, best, floors, stars };
   }
   function merge(set2, got2) {
-    const fresh2 = Object.keys(got2.trophies).filter((t) => !set2.trophies[t]);
+    const fresh3 = Object.keys(got2.trophies).filter((t) => !set2.trophies[t]);
     Object.assign(set2.trophies, got2.trophies);
     Object.assign(set2.learned, got2.learned);
     for (const k in got2.best) set2.best[k] = Math.max(whole(set2.best[k]), got2.best[k]);
     set2.tower.best = Math.max(whole(set2.tower.best), got2.floors);
     for (const w in got2.stars) (set2.stars ||= {})[w] = whole(set2.stars[w]) | got2.stars[w];
-    return fresh2;
+    return fresh3;
+  }
+
+  // src/fresh.js
+  var LOOK = 5;
+  var KEEP = 6;
+  var pair = (s, n) => s.pair(n).map((g2) => g2.c).sort().join("");
+  var opening = (seed3) => {
+    const s = new Sequence(seed3);
+    return Array.from({ length: LOOK }, (_, n) => pair(s, n));
+  };
+  function stale(o, recent) {
+    let p = 0;
+    recent.slice(0, KEEP).forEach((r, age) => {
+      const w = KEEP - age;
+      o.forEach((k, n) => {
+        if (r[n] === k) p += w * (n ? 1 : 4);
+      });
+      if (r[1] === o[0] && r[0] === o[1]) p += w * 2;
+    });
+    for (let n = 1; n < LOOK; n++) {
+      if (o[n] === o[n - 1]) p += 12;
+      if (n > 1) {
+        for (const c of "0123") if (o[n].includes(c) && o[n - 1].includes(c) && o[n - 2].includes(c)) p += 5;
+      }
+    }
+    return p;
+  }
+  function fresh(make2, recent, tries = 60) {
+    let best = null;
+    for (let i = 0; i < tries; i++) {
+      const seed3 = make2(i), o = opening(seed3), p = stale(o, recent);
+      if (!best || p < best.p) best = { seed: seed3, o, p };
+      if (!p) break;
+    }
+    recent.unshift(best.o);
+    recent.length = Math.min(recent.length, KEEP);
+    return best.seed;
   }
 
   // src/deck.js
@@ -34018,7 +34063,7 @@ void main(){
   var $2 = (i) => document.getElementById(i);
   var KEY = "bio-reaction-fight";
   var qs = (s) => [...document.querySelectorAll(s)];
-  var set = { level: "normal", vol: { glass: 85, reactions: 80, buttons: 55, music: 50 }, mute: false, fx: 1, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, shake: true, ghost: true, preview: true, marks: false, words: true, gore: true, buzz: false, rumble: true, turn: true, auto: true, ctl: "buttons", v: 3, best: { score: 0, chain: 0, jackpots: 0 }, who: "L", foe: "", trophies: {}, learned: {}, stars: {}, skin: {}, fin: {}, tape: { best: 0, hands: 0 }, name: "", run: { on: false, who: "L", stage: 0, cont: 0, score: 0, grades: [] }, tower: { on: false, pick: "low", kind: "low", who: "L", floor: 0, seed: 1, falls: 0, score: 0, best: 0, grades: [] }, flags: { ...FLAGS }, feel: { ...FEEL } };
+  var set = { seen: "", level: "normal", vol: { glass: 85, reactions: 80, buttons: 55, music: 50 }, mute: false, fx: 1, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, shake: true, ghost: true, preview: true, marks: false, words: true, gore: true, buzz: false, rumble: true, turn: true, auto: true, ctl: "buttons", v: 3, best: { score: 0, chain: 0, jackpots: 0 }, who: "L", foe: "", trophies: {}, learned: {}, stars: {}, skin: {}, fin: {}, tape: { best: 0, hands: 0 }, name: "", run: { on: false, who: "L", stage: 0, cont: 0, score: 0, grades: [] }, tower: { on: false, pick: "low", kind: "low", who: "L", floor: 0, seed: 1, falls: 0, score: 0, best: 0, grades: [] }, flags: { ...FLAGS }, feel: { ...FEEL } };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("bio-reaction"));
     if (s && !(s.v >= 3)) {
@@ -34134,8 +34179,14 @@ void main(){
     const e = document.getElementById(id);
     if (e) e.hidden = !on;
   }
+  var deal = (make2) => {
+    const list = String(set.seen || "").split(" ").filter(Boolean).map((o) => o.split("-")), s = fresh(make2, list);
+    set.seen = list.map((o) => o.join("-")).join(" ");
+    store();
+    return s;
+  };
   function begin(players, names, opt = {}) {
-    match = new Match(bus, { seed: seed2(), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "R"), cats: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "O"), metals: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), volts: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), coops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), shops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), undeads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "P"), crows: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "M"), roadies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "T"), bookers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "H"), poets: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "I"), stalls: !SIGNS || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), hunters: !HUNT || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), jokers: !LUCKY || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), nesters: !NEST || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), wires: !WIRE || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), planks: !FLOOR || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), films: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "C"), rallies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => LSP(w) && w !== "I" && w !== "H"), ...opt });
+    match = new Match(bus, { seed: opt.seed != null || opt.lesson ? 1 : deal(seed2), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "R"), cats: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "O"), metals: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), volts: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), coops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), shops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), undeads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "P"), crows: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "M"), roadies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "T"), bookers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "H"), poets: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "I"), stalls: !SIGNS || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), hunters: !HUNT || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), jokers: !LUCKY || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), nesters: !NEST || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), wires: !WIRE || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), planks: !FLOOR || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), films: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "C"), rallies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => LSP(w) && w !== "I" && w !== "H"), ...opt });
     fight.wear(opt.worn || 0);
     dress();
     view.names = names;
@@ -34203,13 +34254,13 @@ void main(){
     asleep = true;
     stand(set.who, other(set.who));
     asleep = false;
-    begin(["freak", "hard"], [nameOf(set.who), nameOf(foe)]);
+    begin(["freak", "hard"], [nameOf(set.who), nameOf(foe)], { seed: seed2() });
     match.t = 2;
   };
   var lastGame = null;
   var labOn = false;
   var picking = "cpu";
-  var fresh = [];
+  var fresh2 = [];
   var solo = () => mode === "play" && lesson < 0 && match.players[1] !== "human";
   var tally = new Tally(bus, () => mode === "play" && lesson < 0);
   var hype = new Hype(bus, (s) => s === 0 && solo(), (r) => {
@@ -34224,12 +34275,12 @@ void main(){
     const c = { t: tally.t[0], score: match.boards[0].score, who: set.who, rival: match.players[1], ...extra }, got2 = TROPHIES.filter((t) => !set.trophies[t.id] && t.test(c));
     for (const t of got2) {
       set.trophies[t.id] = 1;
-      fresh.push(t);
+      fresh2.push(t);
       if (toast) medals.push(t);
     }
     const won = lesson < 0 && lastGame !== "2p" && extra.learned === void 0 ? prove(extra) : [];
     for (const t of won) {
-      fresh.push(t);
+      fresh2.push(t);
       if (toast) medals.push(t);
     }
     if (got2.length || won.length) store();
@@ -34269,7 +34320,7 @@ void main(){
     log = new RoundLog();
     logged = 0;
     hype.reset();
-    fresh = [];
+    fresh2 = [];
     bestSoFar = set.best.chain;
     labOn = false;
     lesson = -1;
@@ -34524,7 +34575,7 @@ void main(){
       mine: [by ? !one : true, by ? true : !one],
       ask: W3 ? last2 ? "The tower is yours." : won ? "Keep climbing?" : "Again?" : isRun && won ? last2 ? "The run is yours." : "Ready for the next one?" : "Play again?",
       grade: g2,
-      medals: fresh,
+      medals: fresh2,
       records: rec.length ? rec.map((k) => ({ score: "score", chain: "longest chain", jackpots: "jackpots" })[k]).join(", ") : "",
       next,
       nextDo: act2,
@@ -34535,14 +34586,14 @@ void main(){
   function ending() {
     const R2 = set.run;
     mode = "over";
-    fresh = [];
+    fresh2 = [];
     show("ending");
     screens.ending(R2.who, R2, prize);
   }
   function towerEnd() {
     const T3 = set.tower;
     mode = "over";
-    fresh = [];
+    fresh2 = [];
     show("ending");
     screens.ending(T3.who, T3, prize, true);
   }
@@ -35468,7 +35519,7 @@ void main(){
     view.deck = new Deck({ bus, fight, view, set, live: () => mode === "play" || mode === "pause", snd: (n, g2, r) => audio.play(n, g2, r), curse: () => cursed, who: (part) => [set.who, part === "back" ? set.who : part === "old" ? cursed?.who || filmer(set.who) : filmer(set.who), () => fight.dress([!!set.skin[set.who], part === "back" && !set.skin[set.who]], [starsOf(set, set.who), 0])] });
     rounds = new Rounds({ fight, sfx: (...a) => audio.play(...a), next: () => {
       clear();
-      match.start(nextSeed(match.seed, match.round));
+      match.start(deal((i) => nextSeed(match.seed, match.round + i * 100)));
     } });
     view.sign = () => fight.sign();
     view.wide = () => fight.clucking();
