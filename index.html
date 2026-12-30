@@ -6234,9 +6234,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var GRAV = env.grav ?? 0.3;
   var SPLASH = env.splash ?? 40;
   var REACH = env.reach ?? 120;
-  var RICH = env.rich ?? 40;
+  var RICH = env.rich ?? 48;
   var FADE = env.fade ?? 0.2;
-  var EARLY = env.early ?? 6;
+  var EARLY = env.early ?? 8;
+  var FILLS = env.fills ?? 1.9;
   var WILD = env.wild ?? 0.15;
   var KIND = {
     // r size, m weight, q juice, b bounce
@@ -6450,7 +6451,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           this.score += 300;
           this.meter = Math.min(100, this.meter + 3);
           this.emit("fit", { x: a.x, y: a.y, c: a.c, n: near.length });
-        }
+        } else if (near.length) this.emit("match", { x: a.x, y: a.y, c: a.c });
       }
     }
     // tucked in between two or more of its own color, on purpose
@@ -6947,7 +6948,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.power += G2.length + jewels * 5;
       this.score += (G2.length * 100 + jewels * 1e3) * this.chain * (this.yours ? 2 : 1);
       const was = this.meter;
-      this.meter = Math.min(100, this.meter + (G2.length * 1.6 + this.chain) * (this.yours ? 1 : LUCKY2) * (1 - this.sloppy * 0.6) + jewels * 14);
+      this.meter = Math.min(100, this.meter + (G2.length * 1.6 + this.chain) * FILLS * (this.yours ? 1 : LUCKY2) * (1 - this.sloppy * 0.6) + jewels * 14);
       if (was < 100 && this.meter >= 100) this.emit("ready");
       this.shock(x, y + 14, (this.yours ? SKILL : BLAST) * Math.min(24, 7 + G2.length * 1.3 + this.chain * 1.2), 290 + this.chain * 20);
       this.splash(G2, this.yours);
@@ -7334,6 +7335,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   // src/scatter/rules.js
   var TRICKS = 3;
   var SCENE = 5;
+  var SCENE_GEMS = 8;
 
   // src/scatter/match.js
   var HEAD = 60;
@@ -7342,7 +7344,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var BOTS = { easy: { wait: 70, run: 1.5, noise: 75, ham: 0.08, patience: 130, soft: 0.35, rain: 2 }, normal: { wait: 45, run: 2.1, noise: 36, ham: 0.35, patience: 100, soft: 0.75, rain: 1 }, hard: { wait: 26, run: 3, noise: 9, ham: 0.85, patience: 65 }, freak: { wait: 12, run: 5, noise: 2, ham: 1, patience: 34, rush: 0.05 } };
   var PACE = { easy: 0.8, normal: 1, hard: 1.15, freak: 1.3 };
   var WAY = { bump: 2, tilt: 5, scatter: 9 };
-  var FLY = 58;
+  var FLY = +(globalThis.RULES?.fly ?? 100);
   var RAIN = 80;
   var TRICK = { L: "COCK", F: "CHOP", S: "FRUIT", R: "HEX", C: "FILM", O: "LUCK", G: "PIGS", V: "BLACKOUT", K: "EGGS", J: "TAGS", P: "ROT", M: "FLOCK", T: "LOAD_OUT", I: "PUMPS", H: "BOOKED" };
   var HEAL = { F: "CHOP_END", S: "FRUIT_END", R: "HEX_END", V: "BLACKOUT_END", C: "FILM_END" };
@@ -7605,7 +7607,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         const cut2 = Math.min(n, b.air.n);
         b.air.n -= cut2;
         n -= cut2;
-        b.emit("ATTACK_CANCEL", { strength: cut2 });
+        b.pending = b.air.n;
+        if (cut2 > 3) this.bus.emit("ATTACK_COLLIDE", { side: -1, strength: cut2, cut: b.side });
+        else b.emit("ATTACK_CANCEL", { strength: cut2 });
         if (b.air.n <= 0) b.air = null;
         else {
           b.air.skulls = Math.min(b.air.skulls, b.air.n);
@@ -8499,7 +8503,7 @@ void main(){
       else if (a.k === "egg") P2.X_kegg ? v.nest.egg(X, Y, R2 * 2.3, ang) : im(skull(), R2 * 2.2, ang);
       else if (a.k === "saw") v.rally.saw(X, Y, R2 * 1.2, ang * 3 + t * 9 * (a.dir || 1), a.size || 1, 0, 1, a.life < 90 ? 0.8 : 0.2);
       else if (a.k === "pumpkin") im(P2.X_zpump || skull(), R2 * 2.35, ang);
-      else if (a.k === "tomb") im(P2.X_istone || P2.X_zgrave || skull(), R2 * 2.3, ang * 0.5);
+      else if (a.k === "tomb") im(P2.X_istone1 || P2.X_zgrave || skull(), R2 * 2.3, ang * 0.5);
       else if (a.k === "ice" || a.k === "magnet") im(a.k === "ice" ? frost() : horse(), R2 * (a.k === "ice" ? 1.2 : 1.18), a.lean || 0, 0.92);
       else if (a.k === "own" && a.c >= 0) {
         const w = a.who || b.who, r = (a.lean || 0) * 0.8, q = R2 * 1.98;
@@ -8625,7 +8629,7 @@ void main(){
           const [X, Y, k] = M2(q.o.x, q.o.y);
           q.o.lv = Math.min(1, q.o.lv + 0.3);
           this.bit(1, q.c, X, Y, k * 50, 5, 0.6);
-          v.ring(X, Y, k * 50 * 1.1, q.o.c, 0.28);
+          v.ring(X, Y, k * 50 * 1.1, q.o.c >= 0 ? q.o.c : 4, 0.28);
           return false;
         });
         inside(() => {
@@ -15761,7 +15765,7 @@ void main(){
       if (l.length > 4) l.shift();
     }
     ring(X, Y, s, c, life = 0.4, t = 0) {
-      this.rings.push({ x: X, y: Y, s, c, t, life });
+      this.rings.push({ x: X, y: Y, s, c: c >= 0 ? c : 4, t, life });
     }
     listen(bus2) {
       this.scatter.listen(bus2);
@@ -29769,9 +29773,15 @@ void main(){
         }
       });
       on("PRIMED", (d) => live() && this.wind(d.side, d.chain));
-      on("SCATTER_JAB", (d) => this.later(0.26, () => this.jab(d.side, d.chain)));
+      on("SCATTER_JAB", (d) => this.later(0.26, () => this.jab(d.side, Math.max(d.chain, d.n > 4 ? 3 : d.n > 2 ? 2 : 1))));
       on("SCATTER", (d) => {
-        if (d.of === "smash" && d.w > 0.5 && live()) this.swing(d.side, 1);
+        if (!live()) return;
+        const k = d.of;
+        if (k === "smash" && d.w > 0.4 || k === "fit" || k === "caught") this.jab(d.side, 1);
+        else if ((k === "match" || k === "drop") && this.t - (this.dropHit || -9) > 0.7) {
+          this.dropHit = this.t;
+          this.swing(d.side, 1);
+        }
       });
       on("BURST", (d) => {
         me(d).turn.groups++;
@@ -30192,6 +30202,7 @@ void main(){
         if (live()) this.lands.push({ k: "block", side: d.side, p: d.strength, t: 0 });
       });
       on("ATTACK_COLLIDE", (d) => {
+        if (d.cut >= 0 && this.view.m && !this.bd(d.cut).pending) this.a[1 - d.cut].load = null;
         if (live()) this.lands.push({ k: "clash", side: -1, p: d.strength, t: 0 });
       });
       on("ATTACK_SEND", (d) => {
@@ -30337,6 +30348,9 @@ void main(){
       const a = this.a[side], v = this.a[1 - side], R2 = ROSTER[a.w];
       if (!this.view.m?.scatter || this.over || this.super >= 0 || this.landing > 0 || a.out || v.out || a.air || v.air || a.down > 0 || v.down > 0) return;
       const n = Math.min(3, chain);
+      if (chain > 1) this.later(n * 0.12, () => {
+        if (this.super < 0 && !this.landing && !this.over && !a.out && !v.out && !a.air && !v.air) this.strike(side, Math.min(4, chain), 0.8);
+      });
       for (let i = 0; i < n; i++) this.later(i * 0.12, () => {
         if (this.super >= 0 || this.landing > 0 || this.over || a.air || v.air || a.out || v.out) return;
         const m = R2.quick[a.jb = ((a.jb ?? -1) + 1) % R2.quick.length];
@@ -33730,7 +33744,7 @@ void main(){
     }
     // a move's painted name is up: no other words over it
     get bar() {
-      return Math.max(CFG.near.gems, ...(this.view.m?.players || []).map((p) => CFG.near.by[p] || 0));
+      return this.view.m?.scatter ? SCENE_GEMS : Math.max(CFG.near.gems, ...(this.view.m?.players || []).map((p) => CFG.near.by[p] || 0));
     }
     // crystals in one combo that bring a finisher in this match
     killed(n, i) {
