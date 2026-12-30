@@ -262,7 +262,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <div class="two"><button data-do="play" class="vsai">1 v AI</button><button data-do="two" class="vs1">1 v 1</button><button data-do="tower" id="h-tower" class="wide twr">Tournament Tower</button><button data-do="tape" id="h-tape" class="wide tap">The Cursed Tape</button><button data-do="learn" id="h-learn">How to play</button><button data-do="trophies" id="h-troph">Trophies</button><button data-do="settings">Settings</button><button id="turn">Play sideways</button><button data-full>Full screen</button><button data-do="newrun" id="h-new" class="wide" hidden>Start a new run</button></div>
 <fieldset class="trio"><legend>Touch controls</legend><label><input type="radio" name="ctl" id="ct-buttons" value="buttons"><span>Buttons</span></label><label><input type="radio" name="ctl" id="ct-slim" value="slim"><span>Slim</span></label><label><input type="radio" name="ctl" id="ct-swipe" value="swipe"><span>Swipe</span></label></fieldset></section>
 <section id="s-scatter" hidden><div id="sc-pic" role="img" aria-label="Loose crystal gems rolling and bouncing off each other"><em>New mode</em><h1>Introducing Scatter</h1></div><p>No grid. Every gem is loose: it rolls, bounces and knocks into the rest.</p>
-<ol id="sc-how"><li><b>Match and fill</b><span>Same colors touching share their juice. Fill a bunch and it bursts at your rival.</span></li><li><b>Hold Down to slam</b><span>Hold longer, hit harder. Hit its own color for a smash. Hit the wrong one and it spills its juice.</span></li><li><b>Clear goo</b><span>It takes the color of the first gem it touches, then sticks to that color only.</span></li><li><b>Stay under the red line</b><span>Chains tilt your rival’s tank. A full Freak Meter flips it upside down.</span></li></ol>
+<ol id="sc-how"><li><b>Match and fill</b><span>Same colors touching share their juice. Fill a bunch and it bursts at your rival.</span></li><li><b>Hold Down to slam</b><span>Hold longer, hit harder. Hit its own color for a smash. Hit the wrong one and it spills its juice.</span></li><li><b>Splash</b><span>A burst throws juice on every gem close by. Fill bunches side by side and one sets off the rest.</span></li><li><b>Clear goo</b><span>It takes the color of the first gem it touches, then sticks to that color only.</span></li><li><b>Stay under the red line</b><span>Chain 3 brings your trick, chain 5 the big scene. Chains tilt your rival’s tank. A full Freak Meter flips it upside down.</span></li></ol>
 <button class="main" data-do="scatgo">Try Scatter</button><div class="two"><button data-do="scattwo">2 players</button><button data-do="home">Back</button></div></section>
 <section id="s-select" hidden><h1 id="sel-title">Pick your fighter</h1><p id="sel-note"></p><div id="sel-tower" hidden><fieldset><legend>Which tower</legend><label><input type="radio" name="tower" id="tk-low" value="low"><span>Short<small>5 floors</small></span></label><label><input type="radio" name="tower" id="tk-freak" value="freak"><span>Freak<small>8 floors</small></span></label><label><input type="radio" name="tower" id="tk-endless" value="endless"><span>No Way Out<small>Endless</small></span></label></fieldset><p id="tw-how"></p></div><div id="sel-cards"></div><div id="sel-info" aria-live="polite"></div><div id="sel-star"><button data-do="mastery" id="sel-master"><span id="sel-stars" role="img"></span> Mastery</button><button data-do="outfit" id="sel-skin" hidden></button></div><div id="sel-foe"><b id="foe-name">Rival</b><div id="foe-list"></div></div><div id="sel-pads" hidden><span><b>P1</b> <em id="pad-0"></em></span><span><b>P2</b> <em id="pad-1"></em></span><button id="pad-swap">Swap</button></div><div id="sel-level"><fieldset class="four"><legend>How tough</legend><label><input type="radio" name="level" id="lv-easy" value="easy"><span>Easy</span></label><label><input type="radio" name="level" id="lv-normal" value="normal"><span>Normal</span></label><label><input type="radio" name="level" id="lv-hard" value="hard"><span>Hard</span></label><label><input type="radio" name="level" id="lv-freak" value="freak"><span>Freak</span></label></fieldset></div><button class="main" data-do="go" id="sel-go">Fight</button><button data-do="home">Back</button></section>
 <section id="s-vs" hidden><p id="vs-top"></p><h1 id="vs-title"></h1><p id="vs-line"></p><div class="ring"><div class="side a"><div id="vs-a"></div><b id="vs-an"></b></div><strong>VS</strong><div class="side b"><div id="vs-b"></div><b id="vs-bn"></b></div></div><button data-do="skipvs" class="main">Fight</button></section>
@@ -6232,6 +6232,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var HOP = env.hop ?? 1.7;
   var SMASH = env.smash ?? 2.1;
   var GRAV = env.grav ?? 0.3;
+  var SPLASH = env.splash ?? 40;
+  var REACH = env.reach ?? 120;
+  var RICH = env.rich ?? 40;
+  var FADE = env.fade ?? 0.2;
+  var EARLY = env.early ?? 6;
+  var WILD = env.wild ?? 0.15;
   var KIND = {
     // r size, m weight, q juice, b bounce
     bubble: { r: 18, m: 0.25, q: 12, b: 0.5 },
@@ -6272,7 +6278,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
         this.D();
       }
       Object.assign(this, { g: [], ties: [], ev: [], t: 0, turn: 0, tilt: 0, tiltTo: 0, tiltT: 0, flipT: 0, lid: false, chain: 0, since: 999, power: 0, meter: 0, score: 0, best: 0, danger: 0, dead: false, wait: 30, pair: null, bagC: [], bagK: [], bagP: [], heavy: 1, queue: [], shocks: [], bot: opt.bot || null, pace: opt.pace || 1, over: false, slow: opt.slow || 1 });
-      Object.assign(this, { extra: opt.extra !== false, topples: opt.topples !== false, glue: [], wob: 0, lurch: 0, lurchTo: 0, who: opt.who || "", cur: [], fl: H2, high: 0, dealt: 0 });
+      Object.assign(this, { extra: opt.extra !== false, topples: opt.topples !== false, glue: [], wob: 0, lurch: 0, lurchTo: 0, who: opt.who || "", cur: [], fl: H2, high: 0, dealt: 0, sloppy: 0 });
       this.next = [this.deal(), this.deal()];
     }
     draw(bag, list) {
@@ -6315,6 +6321,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.turn++;
       const A = this.gem(a.k, a.c, W2 / 2 - 24, -40), B = this.gem(b.k, b.c, W2 / 2 + 24, -40);
       A.held = B.held = true;
+      if (this.turn <= EARLY) {
+        for (const a2 of [A, B]) if (a2.c >= 0) {
+          a2.q += RICH;
+          a2.lv = a2.q / FULL;
+        }
+      }
       for (const a2 of [A, B]) {
         a2.tx = a2.x;
         a2.ty = a2.y;
@@ -6325,6 +6337,20 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.g.push(A, B);
       if (this.bot) this.plan();
     }
+    splash(G2, own) {
+      const got2 = [];
+      for (const o of this.g) {
+        if (o.c < 0 || o.held || o.chick > 0) continue;
+        let d = 1e9;
+        for (const a of G2) d = Math.min(d, Math.hypot(a.x - o.x, a.y - o.y) - a.r - o.r);
+        if (d > REACH) continue;
+        const j = SPLASH * Math.max(0.1, 1 - (this.chain - 1) * FADE) * (1 - Math.max(0, d) / REACH * 0.7) * (own ? 1 : WILD) * (1 - this.sloppy);
+        o.q += j;
+        got2.push(o);
+      }
+      if (got2.length) this.emit("splash", { to: got2.slice(0, 8), c: G2[0].c, x: G2[0].x, y: G2[0].y });
+    }
+    // a burst throws its juice over whatever is close, any color, so the next one can go off too
     pour() {
       const n = this.poured = (this.poured || 0) + 1, a = this.gem(n % 4 === 3 ? "juicer" : "glass", this.draw("bagP", [0, 1, 2, 3]), 40 + this.D() * (W2 - 80), -60);
       a.age = 1;
@@ -6393,7 +6419,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.wait = 34;
       this.emit("drop", { c: p.A.c >= 0 ? p.A.c : p.B.c, cells: [p.A, p.B].map((a) => ({ x: a.x, y: a.y, c: a.c, r: a.r })), w: p.power });
       if (p.power > 0.2 && !quiet) this.slam(p);
-      else this.hop(p, 0);
+      else {
+        this.sloppy = Math.max(0, this.sloppy - 0.5);
+        this.hop(p, 0);
+      }
     }
     hop(p, w, stay) {
       for (const a of [p.A, p.B]) {
@@ -6448,6 +6477,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       const w = p.power, low = p.A.y + p.A.r > p.B.y + p.B.r ? p.A : p.B, m = Math.sqrt(p.A.m + p.B.m), x = low.x, y = Math.min(H2 + 6, low.y + low.r + 8), mine = [p.A, p.B];
       p.A.held = p.B.held = true;
       const on = this.onto(p), good = on.length > 0, k = good || !WHERE ? SMASH : WEAK;
+      this.sloppy = Math.max(0, Math.min(1, this.sloppy + (good ? -0.15 : w > 0.5 ? 0.4 : 0)));
       if (good && WHERE) {
         for (const a of on) a.q += SQUEEZE * w;
         for (const a of [...on, low]) a.mine = this.t + 420;
@@ -6489,6 +6519,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       }
       for (let i = 0; i < skulls; i++) this.queue.push(20 + i * 9);
     }
+    jolt() {
+      if (!this.dead) this.shock(W2 * (0.2 + this.R() * 0.6), H2 + 10, 7, 260);
+    }
+    // every punch that lands is felt in the glass
     shock(x, y, p, rad, side = 1) {
       this.emit("ring", { x, y, p });
       for (const a of this.g) {
@@ -6913,9 +6947,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
       this.power += G2.length + jewels * 5;
       this.score += (G2.length * 100 + jewels * 1e3) * this.chain * (this.yours ? 2 : 1);
       const was = this.meter;
-      this.meter = Math.min(100, this.meter + (G2.length * 1.6 + this.chain) * (this.yours ? 1 : LUCKY2) + jewels * 14);
+      this.meter = Math.min(100, this.meter + (G2.length * 1.6 + this.chain) * (this.yours ? 1 : LUCKY2) * (1 - this.sloppy * 0.6) + jewels * 14);
       if (was < 100 && this.meter >= 100) this.emit("ready");
       this.shock(x, y + 14, (this.yours ? SKILL : BLAST) * Math.min(24, 7 + G2.length * 1.3 + this.chain * 1.2), 290 + this.chain * 20);
+      this.splash(G2, this.yours);
       this.emit("burst", { x, y, n: G2.length, chain: this.chain, yours: this.yours });
     }
     // ---- what the other fighter's own gem does in here
@@ -7296,6 +7331,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
     // the computer holds Down only when it means it
   };
 
+  // src/scatter/rules.js
+  var TRICKS = 3;
+  var SCENE = 5;
+
   // src/scatter/match.js
   var HEAD = 60;
   var U = 50;
@@ -7310,6 +7349,9 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
   var LAST = CFG.cols * CFG.rows - 1;
   var FILL = { c: 0, q: 0, s: 0, i: -9 };
   var ScatterBoard = class extends Board {
+    get need() {
+      return TRICKS - this.primedTrick;
+    }
     constructor(side, level, T3, who) {
       super(side, level);
       this.T = T3;
@@ -7414,7 +7456,6 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           const T3 = b.T;
           T3.wait = 99;
           T3.step(false);
-          if (this.t < 130 && this.t > 30 && this.t % 11 === 0) T3.pour();
           this.tell(b);
           this.sync(b);
         });
@@ -7515,6 +7556,10 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           S7.gems += n;
           b.emit("BURST", { color: c, cells: p.map(at2), chain: e.chain, strength: 100, limit: 100, reactors: 0, n });
           b.emit("CHAIN", { chain: e.chain, n, reactors: 0, color: c, yours: e.yours });
+          if (e.yours) {
+            b.emit("SCATTER_JAB", { chain: e.chain, n });
+            foe2.T.jolt();
+          }
         } else if (e.type === "combo") this.send(b, e);
         else if (e.type === "own") {
           const name = foe2.T.curse(e.who);
@@ -7545,7 +7590,7 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
           this.trick = null;
           if (HEAL[b.who]) b.heal = 600;
         }
-      } else if (c >= N.from && b.primedTrick < N.most) {
+      } else if (c >= TRICKS - 1 && b.primedTrick < N.most) {
         b.primedTrick++;
         b.emit("NEAR", { strength: b.need });
       }
@@ -8110,13 +8155,10 @@ void main(){
       this.reset();
     }
     reset() {
-      this.s = [0, 1].map(() => ({ stains: [], zap: null, near: 0, last: 0, roll: 0, lined: false, frame: null }));
+      this.s = [0, 1].map(() => ({ stains: [], drops: [], zap: null, near: 0, last: 0, roll: 0, lined: false, frame: null }));
     }
     use(on) {
-      if (!!on === !this.c.hidden) {
-        if (on) this.reset();
-        return;
-      }
+      if (!!on === !this.c.hidden) return;
       this.c.hidden = !on;
       this.reset();
       if (on) this.stones ||= new Stones(this.v.glass);
@@ -8576,6 +8618,37 @@ void main(){
           v.count.badge(X, Y, 78 * k, q.n || null, Math.sin(k1 * Math.PI) * 0.9);
         }
       }
+      if (S7.drops.length) {
+        S7.drops = S7.drops.filter((q) => {
+          q.t += dt / q.d;
+          if (q.t < 1) return true;
+          const [X, Y, k] = M2(q.o.x, q.o.y);
+          q.o.lv = Math.min(1, q.o.lv + 0.3);
+          this.bit(1, q.c, X, Y, k * 50, 5, 0.6);
+          v.ring(X, Y, k * 50 * 1.1, q.o.c, 0.28);
+          return false;
+        });
+        inside(() => {
+          for (const q of S7.drops) for (let n = 0; n < 4; n++) {
+            const f = q.t - n * 0.055;
+            if (f <= 0) continue;
+            const X = q.x + (q.o.x - q.x) * f, Y = q.y + (q.o.y - q.y) * f - Math.sin(f * Math.PI) * q.h, r = 15 - n * 2.8;
+            x.fillStyle = n ? PAL[q.c].css : PAL[q.c].light;
+            x.globalAlpha = 1 - n * 0.2;
+            if (!n) {
+              x.beginPath();
+              x.arc(X, Y, r + 2.5, 0, 7);
+              x.fillStyle = PAL[q.c].css;
+              x.fill();
+              x.fillStyle = PAL[q.c].light;
+            }
+            x.beginPath();
+            x.arc(X, Y, n ? r : r * 0.55, 0, 7);
+            x.fill();
+          }
+          x.globalAlpha = 1;
+        });
+      }
       if (S7.zap && (S7.zap.l -= dt * 4) <= 0) S7.zap = null;
       if (T3.high > 0 && P2.X_puff) {
         const al = Math.min(1, T3.high / 60) * 0.8;
@@ -8693,6 +8766,9 @@ void main(){
           spark(2, 8, 0.7);
           v.ring(X, Y, z * 1.8, c, 0.4);
           if (mine) v.pop(s, "PERFECT FIT!", "Extra juice", PAL[c], 3);
+        } else if (k === "splash") {
+          this.snd("splash", s, 0.6, 1.25);
+          for (const o of e.to) S7.drops.push({ x: e.x, y: e.y, o, c, t: 0, d: 0.34 + Math.random() * 0.16, h: 60 + Math.random() * 70 });
         } else if (k === "tint") {
           this.snd("glug", s, 0.7, 1.4);
           this.snd("splash", s, 0.4, 1.6);
@@ -29693,6 +29769,10 @@ void main(){
         }
       });
       on("PRIMED", (d) => live() && this.wind(d.side, d.chain));
+      on("SCATTER_JAB", (d) => this.later(0.26, () => this.jab(d.side, d.chain)));
+      on("SCATTER", (d) => {
+        if (d.of === "smash" && d.w > 0.5 && live()) this.swing(d.side, 1);
+      });
       on("BURST", (d) => {
         me(d).turn.groups++;
       });
@@ -30253,6 +30333,20 @@ void main(){
         this.guard(v, a, i < hits - 1 ? 0.35 : p);
       });
     }
+    jab(side, chain) {
+      const a = this.a[side], v = this.a[1 - side], R2 = ROSTER[a.w];
+      if (!this.view.m?.scatter || this.over || this.super >= 0 || this.landing > 0 || a.out || v.out || a.air || v.air || a.down > 0 || v.down > 0) return;
+      const n = Math.min(3, chain);
+      for (let i = 0; i < n; i++) this.later(i * 0.12, () => {
+        if (this.super >= 0 || this.landing > 0 || this.over || a.air || v.air || a.out || v.out) return;
+        const m = R2.quick[a.jb = ((a.jb ?? -1) + 1) % R2.quick.length];
+        a.act = Math.max(a.act, 0.35);
+        this.front = side;
+        this.reach(a, v, m.pose, m.deep || 30);
+        this.put(a, m.pose, 0.24);
+        this.hit(v, m.kind, { by: a, p: 0.55 + i * 0.1, dir: a.dir, hold: true });
+      });
+    }
     guard(v, a, p) {
       if (v.air || v.down > 0 || v.out) return;
       const X = v.x - a.dir * 110, Y = -390, l = this.loud(v.i);
@@ -30400,7 +30494,7 @@ void main(){
         this.hit(v, kind, { by: a, p: Math.min(1.3, 0.75 + i * 0.06), dir: a.dir, hold: true });
         this.verse?.beat(l.side);
       });
-      const huge = k >= CFG.near.big || (l.gems || 0) >= this.bar, F3 = huge && this.midFinish(a), G2 = huge && !F3 && (this.volted(a) ? ["Overload", "overload", 2.9] : R2.grands ? R2.grands[a.gn = ((a.gn ?? -1) + 1) % R2.grands.length] : R2.grand), end = () => {
+      const huge = k >= (this.view.m?.scatter ? SCENE : CFG.near.big) || (l.gems || 0) >= this.bar, F3 = huge && this.midFinish(a), G2 = huge && !F3 && (this.volted(a) ? ["Overload", "overload", 2.9] : R2.grands ? R2.grands[a.gn = ((a.gn ?? -1) + 1) % R2.grands.length] : R2.grand), end = () => {
         if (F3) {
           this.up(v);
           return this.showpiece(l.side, F3, links);
@@ -35807,9 +35901,9 @@ void main(){
         box.append(el2("h2", "", `${R2.name}'s moves`));
         row("Chain 1", M2(1));
         row("Chain 2", M2(2));
-        row("Chain 3", M2(3), "Warms up the trick: a 3 is enough next time");
-        row("Chain 4 or 5", R2.six.replace("!", ""), TRICK3[a.w], true);
-        row("Chain 6 and up", [SECOND[a.w].name, ...R2.grands ? R2.grands.map((g2) => g2[0]) : [R2.grand[0]], ABOUT[a.w].finish].join(", "), "They take turns. 16 crystals smashed in one combo does it too", true);
+        if (!this.fight.view?.m?.scatter) row("Chain 3", M2(3), "Warms up the trick: a 3 is enough next time");
+        row(this.fight.view?.m?.scatter ? "Chain 3 or 4" : "Chain 4 or 5", R2.six.replace("!", ""), TRICK3[a.w], true);
+        row(this.fight.view?.m?.scatter ? "Chain 5 and up" : "Chain 6 and up", [SECOND[a.w].name, ...R2.grands ? R2.grands.map((g2) => g2[0]) : [R2.grand[0]], ABOUT[a.w].finish].join(", "), "They take turns. 16 crystals smashed in one combo does it too", true);
         row("Full Freak Meter", R2.superName, "Bursts fill it fastest");
         if (volt) row("Near the top", "Volt", "For five turns your 4 chain is Glitch: it hides their next gems");
         if (R2.hit) row("Hit enough", R2.hit.replace("!", ""), "She melts your junk, then ruins their best gems");
