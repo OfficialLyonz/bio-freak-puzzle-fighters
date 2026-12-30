@@ -24804,7 +24804,7 @@ void main(){
       const M2 = this.set.mid ||= {}, k = this.forceMid ?? (M2[a.w] || 0) % 3;
       M2[a.w] = ((M2[a.w] || 0) + 1) % 3;
       if (k === 1) return null;
-      const one = { act: R2.finish, name: "Ultimate Finish", len: (R2.finishLen || 6.6) - 1.5, cuts: R2.cuts, one: true }, F2 = k ? one : { ...two, ...two.vs?.[this.a[1 - a.i].w] };
+      const one = { act: R2.finish, name: "Ultimate Finish", len: (R2.finishLen || 6.6) - 1.5, cuts: R2.cuts, one: true }, F2 = k ? one : { ...two, ...two.vs?.[this.a[1 - a.i].w], ...this.volted(a) ? { name: SECOND.V.name } : {} };
       return F2.cuts && !this.set.gore ? null : F2;
     },
     showpiece(side, F2, links = 0) {
@@ -26161,7 +26161,7 @@ void main(){
     },
     // ---- G8WAYY: buried in dirty money ----
     plutocracy(a, v, o, S7, d) {
-      if (this.volted(a)) return this.seeAllEvil(a, v, o, S7, d);
+      if (this.volted(a)) return this.everyEye(a, v, o, S7, d);
       this.g8art?.();
       const X = v.x, C2 = ["#ffb21f", "#ff5a1a", "#ffe9a0"], P0 = 4.15;
       let full2 = 0, burn = 0;
@@ -27044,6 +27044,21 @@ void main(){
       return !!this.midway || this.huge && this.super >= 0;
     }
     // a main finisher: the full meter move, a 6+ scene, or a finish in the middle of a match
+    rescue(dt) {
+      this.stallT = !this.over && (this.midway || this.super >= 0) ? (this.stallT || 0) + dt : 0;
+      if (this.stallT < 20) return;
+      this.stallT = 0;
+      if (this.midway) return this.endScene();
+      this.super = -1;
+      this.landing = 0.2;
+      this.dkT = 0;
+      this.pal = this.room = this.cam = null;
+      for (const z of this.a) {
+        z.act = z.hold = 0;
+        z.tx = null;
+        if (!z.out) z.hide = z.sink = false;
+      }
+    }
     get show() {
       return this.over || this.midway;
     }
@@ -31759,7 +31774,14 @@ void main(){
       for (const o of this.q) o.t -= dt;
       const due = this.q.filter((o) => o.t <= 0).sort((a, b) => a.t - b.t);
       this.q = this.q.filter((o) => o.t > 0);
-      for (const o of due) o.f();
+      for (const o of due) try {
+        o.f();
+      } catch (e) {
+        setTimeout(() => {
+          throw e;
+        });
+      }
+      this.rescue(dt);
       this.direct(dt);
       this.dark += clamp30((this.dkT || 0) - this.dark, -dt * 4, dt * 7);
       for (const a of this.a) {
