@@ -247,10 +247,12 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 #s-scatter .main{position:sticky;bottom:0;z-index:2}
 @media(min-width:700px) and (max-height:820px) and (min-height:481px){.titled:not(.up) #panel{max-height:62vh}.titled:not(.up) #panel #h-scat{min-height:76px;padding-block:7px;margin:2px 0 7px}.titled:not(.up) #h-scat b{font-size:31px}.titled:not(.up) #s-home .two{gap:7px;margin-top:6px}.titled:not(.up) #s-home .two button{min-height:42px;padding:4px}}
 @media(max-height:480px){.finger.titled:not(.up) #s-home>#h-run{grid-column:1}.finger.titled:not(.up) #panel #s-home>#h-scat{grid-column:2;height:42px;min-height:0;margin:0;padding:3px 10px;grid-template-columns:auto minmax(0,1fr)}.finger.titled:not(.up) #h-scat i{display:none}.finger.titled:not(.up) #h-scat em{font-size:13px;padding:3px 6px}.finger.titled:not(.up) #h-scat b{font-size:25px}#s-scatter>p{display:none}#sc-pic{min-height:64px!important;margin-bottom:8px;padding:8px 12px}#sc-pic h1{font-size:28px}#sc-how{gap:6px;margin-bottom:8px}#sc-how li{padding:6px 10px}#sc-how b{font-size:17px}#s-scatter .main{height:44px;font-size:24px}#s-scatter .two button{min-height:36px;padding:4px}}
+#veil{position:fixed;inset:0;background:#07030cf0;pointer-events:none}#veil[hidden]{display:none}.dim{opacity:.7;font-size:14px}
+#coach.big{background:#120a1cf7;box-shadow:0 0 0 2px var(--lime),0 0 40px #a8ff4f44;text-align:center}#coach.big p{font:700 30px/1.15 var(--head);margin:10px 0 14px;color:#fff}#coach.big button{width:100%;margin-top:6px;font-size:15px}#coach.big #c-out{background:none;opacity:.75;padding:0}.tall #coach.big p{font-size:21px}@media(max-height:480px){#coach.big{padding:8px 9px}#coach.big p{font-size:19px;margin:5px 0 6px}#coach.big button{min-height:38px;margin-top:3px}}
 </style></head><body>
 <div id="room" aria-hidden="true"><canvas id="bg"></canvas><i></i><i></i></div><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-label="Two crystal tanks, yours on the left"></canvas>
 <button id="pause" aria-label="Pause"><i></i><i></i></button>
-<aside id="lab" aria-label="Gem physics lab" hidden></aside><div id="coach" hidden><b id="c-step"></b><div id="c-dots"></div><p id="c-text" aria-live="polite"></p><button id="c-next">Skip</button></div>
+<aside id="lab" aria-label="Gem physics lab" hidden></aside><div id="veil" hidden></div><div id="coach" hidden><b id="c-step"></b><div id="c-dots"></div><p id="c-text" aria-live="polite"></p><button id="c-next">Skip</button><button id="c-out" hidden>Skip to the fight</button></div>
 <div id="round" hidden><div class="sh a"></div><div class="sh b"></div><div id="rd-card" hidden></div><div id="rd-big" aria-live="polite"></div></div>
 <div id="toast" role="status" hidden></div><div id="pad"><div class="steer"><button data-a="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button data-a="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button><button data-a="slam" id="b-drop" aria-label="Down: tap to drop, hold to speed up"><svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></svg></button></div>
 <div class="act"><button data-a="special" id="special">Special</button><button data-a="cw" id="b-rot" aria-label="Rotate"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.500 10a7.500 7.500 0 1 0 1 5"/></svg><span>Rotate</span></button></div></div>
@@ -271,7 +273,8 @@ body:not(.tall) #b-rot{width:100%;right:0;bottom:calc(24px*var(--k))}body:not(.t
 <section id="s-master" hidden><div id="m-top"><button data-do="mastery" id="m-prev">‹</button><h1 id="m-title"></h1><button data-do="mastery" id="m-next">›</button></div><p id="m-stars"></p><div id="m-body"><div id="m-side"><div id="m-art"></div><b id="m-fit"></b></div><div id="m-list"></div></div><div id="m-prizes"></div><button data-do="outfit" id="m-wear" hidden></button><button class="main" data-do="masterback">Back</button></section>
 <section id="s-beat" hidden><h1 id="b-title"></h1><div id="b-art"><div id="b-a"></div><b id="b-score"></b><div id="b-b"></div></div><p id="b-what"></p><button class="main" data-do="takebeat" id="b-go">Take the challenge</button><button data-do="home">Main screen</button></section>
 <section id="s-tape" hidden><h1 id="tp-title"></h1><div id="tp-art"><div id="tp-a"></div><div id="tp-b"></div></div><p id="tp-what"></p><canvas id="tp-strip" hidden aria-hidden="true"></canvas><p id="tp-key" hidden></p><p id="tp-steps"></p><div id="tp-share" hidden><label for="tp-name">Your name on it (you can leave it empty)</label><input type="text" id="tp-name" maxlength="10" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><label for="tp-link">The link</label><input type="text" id="tp-link" readonly><button data-do="tapesend" id="tp-send">Pass it on</button><button data-do="tapecopy" id="tp-copy">Copy link</button><p id="tp-say" role="status"></p></div><button class="main" data-do="taketape" id="tp-go"></button><div class="two"><button data-do="fighters" id="tp-pick" hidden>Change fighter</button><button data-do="home" id="tp-home" class="wide">Main screen</button></div></section>
-<section id="s-learn" hidden><h1 id="l-title">How to play</h1><p id="l-note"></p><button class="main" data-do="lesson" id="l-main">Start</button><div id="l-list"></div><div class="two"><button data-do="how">Controls and rules</button><button data-do="practice">Practice tank</button><button data-do="home" class="wide">Back</button></div></section>
+<section id="s-first" hidden><h1>First time here?</h1><p>Learn it in about a minute, one thing at a time. Then one easy fight.</p><button class="main" data-do="first">Show me how</button><div class="two"><button data-do="nofirst" class="wide">I know how. Let me fight</button></div><p class="dim">We only ask once. It is always under How to play.</p></section>
+<section id="s-learn" hidden><h1 id="l-title">How to play</h1><p id="l-note"></p><button class="main" data-do="lesson" id="l-main">Start</button><div id="l-list"></div><div class="two"><button data-do="first" class="wide">First fight: start from zero</button><button data-do="how">Controls and rules</button><button data-do="practice">Practice tank</button><button data-do="home" class="wide">Back</button></div></section>
 <section id="s-ending" hidden><div id="confetti" aria-hidden="true"></div><div id="e-stage"><div id="e-pal"></div><div id="e-hero"></div></div><h1 id="e-title"></h1><div id="e-lines"></div><p id="e-stats"></p><div id="e-medals"></div><button class="main" data-do="newrun" id="e-again">Run it again</button><div class="two"><button data-do="trophies">Trophies</button><button data-do="home">Main screen</button></div></section>
 <section id="s-pause" hidden><h1>Paused</h1><button class="main" data-do="resume">Resume</button><div class="two"><button data-do="restart" id="p-again">Restart</button><button data-do="settings">Settings</button><button data-do="home">Main screen</button><button data-full>Full screen</button></div><div id="p-moves"></div><button data-do="how" data-n="pause">How everything works</button></section>
 <section id="s-result" hidden><div id="r-body"><h1 id="r-title"></h1><p id="r-verdict"></p><div id="r-stage"><div id="r-win"></div><div id="r-mid"><div id="r-rows"></div><div class="score"><b id="r-grade" class="grade"></b><span id="r-praise"></span></div></div><div id="r-lose"></div></div><p id="r-rec"></p><div id="r-medals"></div><p id="r-text"></p></div><div id="r-foot"><p id="r-ask"></p><button class="main" data-do="restart" id="r-next">Play again</button><div class="two"><button data-do="dare" id="r-dare" class="dare" hidden>Challenge a friend</button><button data-do="fighters">Change fighter</button><button data-do="home">Main screen</button></div></div><div id="r-share" hidden><h1>Challenge a friend</h1><p id="sh-what"></p><label for="sh-name">Your name on it (you can leave it empty)</label><input type="text" id="sh-name" maxlength="10" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><label for="sh-link">The link</label><input type="text" id="sh-link" readonly><button class="main" data-do="sharesend" id="sh-send">Send it</button><button data-do="sharecopy" id="sh-copy">Copy link</button><p id="sh-say" role="status"></p><button data-do="undare">Back</button></div></section>
@@ -10663,9 +10666,9 @@ void main(){
       bus2.on("NEST_CRACK", (d) => {
         crack(d, d.bad);
         v.kick(d.side, 0.4);
-        const n = d.strength, g2 = d.cells.length - n, say = n && g2 ? [`${g2} GEM${S7(g2).toUpperCase()}, ${n} TRASH!`, ""] : n ? [n > 1 ? "ALL TRASH!" : "TRASH!", "Rotten luck"] : [g2 > 1 ? "ALL GEMS!" : "A GEM!", "Lucky eggs"];
-        if (mine(d)) v.pop(d.side, ...say, n > g2 ? BAD5 : GO4, 5);
-        else if (him(d)) v.pop(1 - d.side, ...say, n ? E : BAD5, 4);
+        const n = d.strength, g2 = d.cells.length - n, say2 = n && g2 ? [`${g2} GEM${S7(g2).toUpperCase()}, ${n} TRASH!`, ""] : n ? [n > 1 ? "ALL TRASH!" : "TRASH!", "Rotten luck"] : [g2 > 1 ? "ALL GEMS!" : "A GEM!", "Lucky eggs"];
+        if (mine(d)) v.pop(d.side, ...say2, n > g2 ? BAD5 : GO4, 5);
+        else if (him(d)) v.pop(1 - d.side, ...say2, n ? E : BAD5, 4);
       });
       bus2.on("NEST_EARLY", (d) => {
         crack(d, d.cells.map(() => 0));
@@ -19595,6 +19598,14 @@ void main(){
     { name: "Block", goal: ["ATTACK_CANCEL"], pending: 1, text: "A capsule is on its way: see the red counter on your tank. Burst the blues before it drops and your burst cancels it.", done: "Blocked. What you do not need for blocking hits your rival.", rows: ["BBB.RG"], pairs: [[["B", 25], ["R", 22]], [["B", 25], ["Y", 22]], [["B", 25], ["G", 22]]] },
     { name: "Freak Meter", goal: ["FREAKOUT_100"], meter: 90, text: "Every pair fills the Freak Meter and every burst fills it faster. Yours is nearly full. Burst the greens and watch the stage.", done: "That is your monster move. You are ready for a real fight.", rows: ["GGG.RB"], pairs: [[["G", 25], ["R", 22]], [["G", 25], ["Y", 22]], [["G", 25], ["B", 22]]] }
   ];
+  var FIRST = [
+    { name: "Drop", see: ["tank"], goal: ["PIECE_LOCK", "PIECE_LOCK"], text: { keys: "Arrow keys move your gems. Up turns them. Space drops them.", touch: "Arrows move your gems. Green turns them. Red drops them.", swipe: "Slide to move your gems. Tap to turn them. Flick down to drop them." }, done: "That is all your hands have to do.", rows: [], pairs: [[["G", 22], ["B", 22]], [["Y", 22], ["R", 22]], [["B", 22], ["Y", 22]]] },
+    { name: "Burst", see: ["tank"], goal: ["BURST"], text: "Put red next to red. Same colors fill each other up.", done: "Full gems BURST!", rows: ["RRR.BG"], pairs: [[["R", 25], ["B", 22]], [["R", 25], ["Y", 22]], [["R", 25], ["G", 22]]] },
+    { name: "Hit", see: ["tank", "fight"], goal: ["BURST"], text: "That is you on the left. Burst the blues and watch.", done: "Every burst is a hit!", rows: ["BBB.RG"], pairs: [[["B", 25], ["R", 22]], [["B", 25], ["Y", 22]], [["B", 25], ["G", 22]]] },
+    { name: "Chain", see: ["tank", "fight"], goal: ["CHAIN2"], text: "A burst fills the gems beside it. Burst the greens and the reds go too.", done: "That is a CHAIN. It hits harder.", rows: ["....RY", "GGG.RB"], q: { R: 46 }, pairs: [[["G", 25], ["Y", 20]], [["G", 25], ["B", 20]], [["G", 25], ["Y", 20]]] },
+    { name: "Junk", see: ["tank", "fight"], goal: ["SHELL_BREAK"], text: "Your rival throws junk at you. Burst right next to it to smash it.", done: "Junk smashed!", rows: ["rgb...", "BBB.RY"], pairs: [[["B", 25], ["R", 22]], [["B", 25], ["Y", 22]], [["B", 25], ["G", 22]]] },
+    { name: "Freak Meter", see: ["tank", "fight", "meter"], goal: ["FREAKOUT_100"], meter: 90, text: "Your Freak Meter is almost full. One more burst!", done: "Full meter means your MONSTER MOVE!", rows: ["GGG.RB"], wait: 5200, pairs: [[["G", 25], ["R", 22]], [["G", 25], ["Y", 22]], [["G", 25], ["B", 22]]] }
+  ];
 
   // src/dye.js
   var CLOTH = { L: [196, 22, 44], F: [70, 150, 36], S: [214, 44, 140], R: [30, 110, 214], C: [196, 84, 20], O: [140, 60, 220], G: [36, 84, 214], M: [178, 140, 88], T: [214, 120, 20], I: [120, 24, 18], H: [200, 40, 50] };
@@ -24359,13 +24370,13 @@ void main(){
       }, t: 0, life: 1 + s.length * 0.036 };
     },
     roadieBubble(x, A, b, mx, my, k) {
-      const z = b.z, low = b.lip()[1] > -200, w = b.w / 2, h = b.h / 2, X = Math.max(A.x + w + 4, Math.min(A.x + A.w - w - 4, mx)), foot = my - (low ? 90 : 215) * k, Y = Math.max((A.band ? A.y : A.clear) + h + 2, foot - h), s = this.set.calm ? 1 : b.t < 0.14 ? 0.5 + b.t / 0.14 * 0.56 : 1, tip = Y + h + z * 0.75;
+      const z = b.z, low = b.lip()[1] > -200, w = b.w / 2, h = b.h / 2, X = Math.max(A.x + w + 4, Math.min(A.x + A.w - w - 4, mx)), foot = my - (low ? 90 : 215) * k, Y = Math.max((A.band ? A.y : A.clear) + h + 2, foot - h), s = this.set.calm ? 1 : b.t < 0.14 ? 0.5 + b.t / 0.14 * 0.56 : 1, tip2 = Y + h + z * 0.75;
       b.x = X;
       b.y = Y;
       x.globalAlpha = Math.max(0, Math.min(1, (b.life - b.t) * 6));
-      x.translate(X, tip);
+      x.translate(X, tip2);
       x.scale(s, s);
-      x.translate(-X, -tip);
+      x.translate(-X, -tip2);
       x.lineJoin = "round";
       const go = () => {
         x.beginPath();
@@ -24373,7 +24384,7 @@ void main(){
       }, tail = () => {
         x.beginPath();
         x.moveTo(mx - z * 0.45, Y + h - 3);
-        x.lineTo(mx, tip);
+        x.lineTo(mx, tip2);
         x.lineTo(mx + z * 0.45, Y + h - 3);
         x.closePath();
       };
@@ -26024,7 +26035,7 @@ void main(){
     },
     // his words, SCUM's 25 and Smallz One's shirt still read right facing left
     triBack(x, p) {
-      const { th, tip } = this.triPose(p);
+      const { th, tip: tip2 } = this.triPose(p);
       x.translate(p.x, p.y);
       x.scale(p.d, 1);
       x.lineCap = "butt";
@@ -26040,11 +26051,11 @@ void main(){
       }, c = Math.cos(th), q = Math.sin(th);
       for (const i of p.crew) {
         const w = this.triWho(p, i);
-        rod(w.X + w.E[2] - 40 * c, w.b - w.E[3] + 40 * q, tip[0] + 6 * c, tip[1] - 6 * q);
+        rod(w.X + w.E[2] - 40 * c, w.b - w.E[3] + 40 * q, tip2[0] + 6 * c, tip2[1] - 6 * q);
       }
       const H3 = this.img[p.wet ? "X_itri2" : "X_itri1"], F3 = FX.X_itri1;
       if (H3) {
-        x.translate(tip[0], tip[1]);
+        x.translate(tip2[0], tip2[1]);
         x.rotate(-th);
         x.drawImage(H3, -F3[2], -F3[3]);
       }
@@ -27038,10 +27049,10 @@ void main(){
       this.dkT = 0.4;
       this.say(a, "Burn it all.");
       let hold = 0, slab = X + 900 * d, pan = 1500, hot3 = 0, lay2 = null;
-      const tip = /_flat$/.test(ROSTER[W4].flat) ? 0 : 1;
+      const tip2 = /_flat$/.test(ROSTER[W4].flat) ? 0 : 1;
       const room = this.prop("X_hzclip", { x: 0, y: 0, d, life: len - 0.75, t: -0.9, back: 1, fade: 0.2, draw: (x, p) => this.furnaceRoom(x, p, pan * d * d, hot3) }), S_ = this.prop("X_hzslab", { x: slab, y: 4, d: 1, s: 1, life: len, back: 1, top: 1, fn: (p) => {
         p.x = slab;
-        if (lay2) lay2.x = slab - tip * 270;
+        if (lay2) lay2.x = slab - tip2 * 270;
         if (hold === 2) {
           v.x = v.tx = slab;
           v.y = 0;
@@ -27091,7 +27102,7 @@ void main(){
         v.squash = 0;
         this.put(v, ROSTER[W4].flat, 9);
         this.snap(v, "X_zlay");
-        lay2 = this.prop("X_zlay", { x: slab - tip * 270, y: 24 - TOP - tip * 80, r: tip * Math.PI / 2, d: 1, s: 1, life: 9, back: 1, top: 1 });
+        lay2 = this.prop("X_zlay", { x: slab - tip2 * 270, y: 24 - TOP - tip2 * 80, r: tip2 * Math.PI / 2, d: 1, s: 1, life: 9, back: 1, top: 1 });
         v.hide = true;
         this.shake(1.7);
         this.snd("metal", 1.1, 0.6);
@@ -36832,7 +36843,7 @@ void main(){
   var $2 = (i) => document.getElementById(i);
   var KEY = "bio-reaction-fight";
   var qs = (s) => [...document.querySelectorAll(s)];
-  var set = { seen: "", level: "normal", vol: { glass: 85, reactions: 80, buttons: 55, music: 50 }, mute: false, fx: 1, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, shake: true, ghost: true, preview: true, marks: false, words: true, gore: true, buzz: false, rumble: true, turn: true, auto: true, ctl: "buttons", v: 3, best: { score: 0, chain: 0, jackpots: 0 }, who: "L", foe: "", trophies: {}, learned: {}, stars: {}, skin: {}, fin: {}, tape: { best: 0, hands: 0 }, scat: { seen: 0, best: 0, chain: 0 }, name: "", run: { on: false, who: "L", stage: 0, cont: 0, score: 0, grades: [] }, tower: { on: false, pick: "low", kind: "low", who: "L", floor: 0, seed: 1, falls: 0, score: 0, best: 0, grades: [] }, flags: { ...FLAGS }, feel: { ...FEEL } };
+  var set = { seen: "", level: "normal", vol: { glass: 85, reactions: 80, buttons: 55, music: 50 }, mute: false, fx: 1, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, shake: true, ghost: true, preview: true, marks: false, words: true, gore: true, buzz: false, rumble: true, turn: true, auto: true, ctl: "buttons", v: 3, best: { score: 0, chain: 0, jackpots: 0 }, who: "L", foe: "", trophies: {}, learned: {}, first: 0, stars: {}, skin: {}, fin: {}, tape: { best: 0, hands: 0 }, scat: { seen: 0, best: 0, chain: 0 }, name: "", run: { on: false, who: "L", stage: 0, cont: 0, score: 0, grades: [] }, tower: { on: false, pick: "low", kind: "low", who: "L", floor: 0, seed: 1, falls: 0, score: 0, best: 0, grades: [] }, flags: { ...FLAGS }, feel: { ...FEEL } };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("bio-reaction"));
     if (s && !(s.v >= 3)) {
@@ -36884,6 +36895,8 @@ void main(){
   var last = 0;
   var slow = 0;
   var lesson = -1;
+  var course = LESSONS;
+  var tip = false;
   var got = [];
   var touch = matchMedia("(pointer: coarse)").matches;
   var onPad = false;
@@ -36933,6 +36946,13 @@ void main(){
       c.top = r.y + 8 + "px";
       c.width = r.w - 10 + "px";
     }
+    if (tip || course === FIRST && lesson >= 0) {
+      const r = view.L.b[1], tall = view.L.tall, t0 = tall ? n.y + n.h + 8 : r.y + r.h * 0.1;
+      c.left = r.x + (tall ? 0 : 8) + "px";
+      c.top = t0 + "px";
+      c.width = r.w - (tall ? 0 : 16) + "px";
+    }
+    veil();
     {
       const p = $2("lab").style, r = view.L.b[1], tall = view.L.tall, box = tall ? [n.x, n.y + n.h + 8, n.w, r.y + r.h - n.y - n.h - 8] : a.inner > 200 ? [n.x + n.w + 6, a.y + 8, a.inner, a.h - 16] : [a.x + 4, a.y + 4, a.w - 8, a.h - 8];
       ["left", "top", "width", "maxHeight"].forEach((k, i) => p[k] = box[i] + "px");
@@ -36956,7 +36976,7 @@ void main(){
   };
   var SCAT = (k) => k === "scatter" || k === "scatter2";
   function begin(players, names, opt = {}) {
-    match = opt.scatter ? new ScatterMatch(bus, { seed: seed2(), players, level: set.level, auto: players.map((p) => p === "human" ? set.auto : true), who: [set.who, foe] }) : new Match(bus, { seed: opt.seed != null || opt.lesson ? 1 : deal(seed2), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "R"), cats: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "O"), metals: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), volts: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), coops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), shops: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), undeads: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "P"), crows: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "M"), roadies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "T"), bookers: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "H"), poets: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "I"), stalls: !SIGNS || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "J"), hunters: !HUNT || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "F"), jokers: !LUCKY || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "L"), nesters: !NEST || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "K"), wires: !WIRE || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "V"), shakers: !SHAKE || opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "G"), films: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => w === "C"), rallies: opt.lesson || opt.tape ? [false, false] : [set.who, foe].map((w) => LSP(w) && w !== "I" && w !== "H"), ...opt });
+    match = opt.scatter ? new ScatterMatch(bus, { seed: seed2(), players, level: set.level, auto: players.map((p) => p === "human" ? set.auto : true), who: [set.who, foe] }) : new Match(bus, { seed: opt.seed != null || opt.lesson ? 1 : deal(seed2), players, level: set.level, flags: set.flags, auto: players.map((p) => p === "human" ? set.auto : true), heads: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map(SHE), goths: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "L"), saws: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "F"), eves: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "S"), hexers: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "R"), cats: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "O"), metals: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "G"), volts: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "V"), coops: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "K"), shops: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "J"), undeads: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "P"), crows: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "M"), roadies: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "T"), bookers: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "H"), poets: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "I"), stalls: !SIGNS || opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "J"), hunters: !HUNT || opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "F"), jokers: !LUCKY || opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "L"), nesters: !NEST || opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "K"), wires: !WIRE || opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "V"), shakers: !SHAKE || opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "G"), films: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => w === "C"), rallies: opt.lesson || opt.tape || opt.plain ? [false, false] : [set.who, foe].map((w) => LSP(w) && w !== "I" && w !== "H"), ...opt });
     fight.wear(opt.worn || 0);
     dress();
     view.names = names;
@@ -37095,7 +37115,8 @@ void main(){
     bestSoFar = SCAT(kind) ? set.scat.chain : set.best.chain;
     labOn = false;
     lesson = -1;
-    lastGame = kind;
+    tip = false;
+    lastGame = kind === "first" ? "cpu" : kind;
     const R2 = RUN2[set.run.stage], w = meFor(kind), f = kind === "tower" ? here() : null;
     set.who = w;
     stand(w, again && !f && foe !== w ? foe : rivalFor(kind, w), tintFor(kind), f?.as);
@@ -37104,7 +37125,7 @@ void main(){
       begin(["human", "idle"], names, { need: 1, records: false, tape: freshTape(cursed?.slots), label: "THE CURSED TAPE" });
       return run();
     }
-    f ? begin(["human", f.cpu], names, { level: f.speed, need: f.need, twist: f.twist, worn: f.worn, label: f.boss ? "THE ROOF" : "SHAKE " + (f.n + 1) }) : kind === "beat" && dare ? begin(["human", dare.level], names, { seed: dare.seed, level: dare.level, flags: FLAGS, need: 1, label: "CHALLENGE" }) : kind === "run" ? begin(["human", R2.cpu], names, { level: R2.speed }) : begin(["human", kind === "2p" || kind === "scatter2" ? "human" : set.level], names, SCAT(kind) ? { scatter: true } : {});
+    kind === "first" ? begin(["human", "easy"], names, { plain: true, need: 1, level: "easy", label: "FIRST FIGHT" }) : f ? begin(["human", f.cpu], names, { level: f.speed, need: f.need, twist: f.twist, worn: f.worn, label: f.boss ? "THE ROOF" : "SHAKE " + (f.n + 1) }) : kind === "beat" && dare ? begin(["human", dare.level], names, { seed: dare.seed, level: dare.level, flags: FLAGS, need: 1, label: "CHALLENGE" }) : kind === "run" ? begin(["human", R2.cpu], names, { level: R2.speed }) : begin(["human", kind === "2p" || kind === "scatter2" ? "human" : set.level], names, SCAT(kind) ? { scatter: true } : {});
     run();
   }
   var cue = 0;
@@ -37148,29 +37169,83 @@ void main(){
     audio.quiet = false;
     $2("panel").hidden = true;
     document.body.classList.add("playing");
-    $2("coach").hidden = lesson < 0 || labOn;
+    $2("coach").hidden = lesson < 0 && !tip || labOn;
     $2("lab").hidden = !labOn;
     document.activeElement?.blur();
+    veil();
   }
   function teach(n) {
+    const one = course === FIRST, L2 = course[n];
+    if (one && !L2) return firstFight();
+    const same = one && n > 0;
     lesson = n;
     got = [];
-    stand(set.who, other(set.who));
-    begin(["human", "idle"], ["You", ""], { lesson: LESSONS[n] || { rows: [] } });
-    if (LESSONS[n]?.meter) {
-      match.boards[0].meter = LESSONS[n].meter;
+    tip = false;
+    if (!same) stand(set.who, one ? set.who === "F" ? "L" : "F" : other(set.who));
+    begin(["human", "idle"], ["You", ""], { lesson: L2 || { rows: [] } });
+    if (L2?.meter) {
+      match.boards[0].meter = L2.meter;
       match.boards[0].auto = true;
     }
-    $2("c-dots").replaceChildren(...LESSONS.map((l, i) => {
+    $2("c-dots").replaceChildren(...course.map((l, i) => {
       const e = document.createElement("i");
-      e.className = i === n ? "now" : set.learned[l.name] ? "done" : "";
+      e.className = i === n ? "now" : one ? i < n ? "done" : "" : set.learned[l.name] ? "done" : "";
       return e;
     }));
-    $2("c-text").textContent = LESSONS[n] ? LESSONS[n].text : "Free practice. No rival, no clock. Try the lab switches in Settings.";
-    $2("c-step").textContent = LESSONS[n] ? LESSONS[n].name : "Practice tank";
-    $2("c-next").textContent = LESSONS[n] ? "Skip" : "Finish";
+    $2("c-text").textContent = L2 ? say(L2) : "Free practice. No rival, no clock. Try the lab switches in Settings.";
+    $2("c-step").textContent = L2 ? one ? `${n + 1} of ${FIRST.length}` : L2.name : "Practice tank";
+    $2("c-next").textContent = L2 ? "Skip" : "Finish";
+    $2("c-next").hidden = false;
+    $2("c-out").hidden = !one;
     $2("c-next").classList.remove("win");
     run();
+    layout();
+  }
+  var say = (L2) => typeof L2.text === "string" ? L2.text : L2.text[!touch || onPad ? "keys" : set.ctl === "swipe" ? "swipe" : "touch"];
+  var rookie = () => !set.first && !set.seen && !set.best.score && !set.run.on && !set.tower.on && ![set.trophies, set.learned, set.stars].some((o) => Object.keys(o).length);
+  var wanted = "play";
+  function firstFight() {
+    play("first", true);
+    tip = true;
+    $2("coach").hidden = false;
+    $2("c-step").textContent = "Now a real fight";
+    $2("c-text").textContent = "Bury them in junk. Fill THEIR tank to the top before they fill yours!";
+    $2("c-dots").replaceChildren();
+    $2("c-next").hidden = $2("c-out").hidden = true;
+    layout();
+    $2("coach").hidden = true;
+  }
+  bus.on("COUNT", (d) => {
+    if (!tip || mode !== "play") return;
+    if (d.n) $2("coach").hidden = false;
+    else setTimeout(() => {
+      if (tip) {
+        tip = false;
+        $2("coach").hidden = true;
+        layout();
+      }
+    }, 2600);
+  });
+  {
+    const pop = View.prototype.pop;
+    View.prototype.pop = function(...q) {
+      if (mode === "play" && course === FIRST && lesson >= 0 && lesson < 3) return;
+      return pop.apply(this, q);
+    };
+  }
+  function veil() {
+    const on = mode === "play" && course === FIRST && lesson >= 0, e = $2("veil"), L2 = view.L;
+    $2("coach").classList.toggle("big", (on || tip) && !labOn);
+    e.hidden = !on;
+    if (!on) return;
+    const see = FIRST[lesson].see, b = L2.b[0], a = L2.arena, hole = [], add = (x, y, w, h) => hole.push(`M${x} ${y}h${w}v${h}h${-w}z`);
+    add(b.x - 5, b.y - 5, b.w + 10, b.h + 10);
+    if (see.includes("fight")) L2.tall ? add(a.x, a.y, a.w, a.h) : add(a.x, L2.next[0].y + L2.next[0].h + 8, a.w, Math.max(0, b.meter.y - 86 * Math.min(1, innerHeight / 720) - L2.next[0].y - L2.next[0].h - 8));
+    if (see.includes("meter")) {
+      const q = b.meter;
+      add(q.x - 5, q.y - 24, q.w + 10, q.h + 30);
+    }
+    e.style.clipPath = `path(evenodd, "M0 0h${innerWidth}v${innerHeight}h${-innerWidth}z${hole.join("")}")`;
   }
   function show(sec) {
     screens?.stop();
@@ -37195,6 +37270,7 @@ void main(){
     $2("panel").scrollTop = 0;
     document.body.classList.remove("playing");
     $2("coach").hidden = $2("lab").hidden = true;
+    $2("veil").hidden = true;
     clear();
     ($2("s-" + sec).querySelector(".main") || $2("s-" + sec).querySelector("button"))?.focus({ preventScroll: true });
   }
@@ -37437,7 +37513,7 @@ void main(){
     }
     show("beat");
   }
-  async function copy(e, say, good) {
+  async function copy(e, say2, good) {
     let ok = false;
     try {
       await navigator.clipboard.writeText(e.value);
@@ -37450,7 +37526,7 @@ void main(){
       } catch {
       }
     }
-    $2(say).textContent = ok ? good : "Could not copy it here. Hold it down to copy it yourself.";
+    $2(say2).textContent = ok ? good : "Could not copy it here. Hold it down to copy it yourself.";
   }
   addEventListener("hashchange", () => {
     if (/tape=/.test(location.hash)) {
@@ -37563,15 +37639,29 @@ void main(){
       }
       versus(picking);
     },
+    first: () => {
+      set.first = 1;
+      store();
+      labOn = false;
+      course = FIRST;
+      teach(0);
+    },
+    nofirst: () => {
+      set.first = 1;
+      store();
+      ACT[wanted]();
+    },
     learn: () => {
       labOn = false;
       lesson = -1;
+      course = LESSONS;
       if (mode !== "home") demo();
       screens.learn();
       show("learn");
     },
     lesson: (n) => {
       labOn = false;
+      course = LESSONS;
       teach(+n);
     },
     trophies: () => {
@@ -37581,6 +37671,7 @@ void main(){
     },
     practice: () => {
       labOn = false;
+      course = LESSONS;
       teach(LESSONS.length);
     },
     resume: run,
@@ -37598,6 +37689,7 @@ void main(){
     },
     lab: () => {
       labOn = true;
+      course = LESSONS;
       teach(LESSONS.length);
     },
     home: () => {
@@ -37637,17 +37729,17 @@ void main(){
       $2("code-say").textContent = ok ? "Copied. Paste it somewhere safe, or send it to yourself." : "Could not copy it here. Write it down, or hold the code to copy it.";
     },
     usecode: () => {
-      const got2 = $2("code-in").value.trim() ? unpack($2("code-in").value) : 0, say = (t) => {
+      const got2 = $2("code-in").value.trim() ? unpack($2("code-in").value) : 0, say2 = (t) => {
         $2("code-say").textContent = t;
       };
-      if (!got2) return say(got2 === 0 ? "Type a code in first." : "That code does not work. Check it for a wrong letter.");
+      if (!got2) return say2(got2 === 0 ? "Type a code in first." : "That code does not work. Check it for a wrong letter.");
       const shut = ORDER.filter((w) => !open(w, set.trophies)), had = ORDER.reduce((n2, w) => n2 + starsOf(set, w), 0), n = merge(set, got2).length, stars = ORDER.reduce((n2, w) => n2 + starsOf(set, w), 0) - had;
       store();
       const out19 = shut.filter((w) => open(w, set.trophies)).map((w) => ROSTER[w].name);
       $2("code-out").value = pack2(set);
       $2("code-in").value = "";
       audio.play("fanfare", 0.55, 1.12);
-      say(out19.length ? `Loaded. Unlocked: ${out19.join(" and ")}.` : n ? `Loaded. ${n} new ${n === 1 ? "trophy" : "trophies"}${stars ? ` and ${stars} mastery ${stars === 1 ? "star" : "stars"}` : ""}.` : stars ? `Loaded. ${stars} new mastery ${stars === 1 ? "star" : "stars"}.` : "Loaded. You already had everything on it.");
+      say2(out19.length ? `Loaded. Unlocked: ${out19.join(" and ")}.` : n ? `Loaded. ${n} new ${n === 1 ? "trophy" : "trophies"}${stars ? ` and ${stars} mastery ${stars === 1 ? "star" : "stars"}` : ""}.` : stars ? `Loaded. ${stars} new mastery ${stars === 1 ? "star" : "stars"}.` : "Loaded. You already had everything on it.");
     }
   };
   var masterFrom = "trophies";
@@ -37666,31 +37758,50 @@ void main(){
     sfx("ui");
     const d = b.dataset.do;
     if (mode === "vs") return screens.fast?.();
+    if (["play", "run", "tower"].includes(d) && rookie()) {
+      wanted = d;
+      return show("first");
+    }
     ACT[d](b.dataset.n);
   });
+  $2("c-out").onclick = () => {
+    audio.unlock();
+    firstFight();
+  };
   $2("c-next").onclick = () => {
     audio.unlock();
-    lesson >= LESSONS.length ? ACT.home() : lesson === LESSONS.length - 1 ? ACT.learn() : teach(lesson + 1);
+    course === FIRST ? teach(lesson + 1) : lesson >= LESSONS.length ? ACT.home() : lesson === LESSONS.length - 1 ? ACT.learn() : teach(lesson + 1);
   };
   var goal = (k) => {
-    const L2 = LESSONS[lesson];
+    const L2 = course[lesson];
     if (mode !== "play" || !L2 || got.length >= L2.goal.length) return;
     if (L2.goal[got.length] === k) got.push(k);
     if (got.length === L2.goal.length) {
+      const one = course === FIRST;
       $2("c-text").textContent = L2.done;
-      $2("c-next").textContent = lesson === LESSONS.length - 1 ? "Finish" : "Next";
+      if (one) {
+        const go = () => {
+          if (course !== FIRST || course[lesson] !== L2 || got.length < L2.goal.length) return;
+          if (mode === "pause") return setTimeout(go, 600);
+          if (mode === "play") teach(lesson + 1);
+        };
+        setTimeout(go, L2.wait || 2600);
+      }
+      $2("c-next").textContent = !one && lesson === LESSONS.length - 1 ? "Finish" : "Next";
       $2("c-next").classList.add("win");
-      set.learned[L2.name] = 1;
-      store();
+      if (!one) {
+        set.learned[L2.name] = 1;
+        store();
+      }
       audio.play("fanfare", 0.55, 1.12);
       audio.play("crowd", 0.4);
       $2("coach").classList.remove("yes");
       void $2("coach").offsetWidth;
       $2("coach").classList.add("yes");
-      if (LESSONS.every((l) => set.learned[l.name])) earn({ learned: true, score: 0, rival: "" }, true);
+      if (!one && LESSONS.every((l) => set.learned[l.name])) earn({ learned: true, score: 0, rival: "" }, true);
     }
   };
-  for (const k of ["BURST", "REACTOR_FUSE", "RESIDUE_PICKUP", "SHELL_BREAK", "ATTACK_CANCEL", "FREAKOUT_100"]) bus.on(k, (d) => d.side === 0 && goal(k));
+  for (const k of ["PIECE_LOCK", "BURST", "REACTOR_FUSE", "RESIDUE_PICKUP", "SHELL_BREAK", "ATTACK_CANCEL", "FREAKOUT_100"]) bus.on(k, (d) => d.side === 0 && goal(k));
   bus.on("CHAIN", (d) => d.side === 0 && d.chain > 1 && goal("CHAIN2"));
   bus.on("RECORD", (d) => {
     if (!fighting()) return;
@@ -37706,11 +37817,11 @@ void main(){
     audio.play("airhorn", 0.55);
   });
   bus.on("SPAWN", (d) => {
-    const L2 = LESSONS[lesson];
+    const L2 = course[lesson];
     if (mode === "play" && L2 && d.side === 0 && got.length < L2.goal.length && match.boards[0].turn >= L2.pairs.length) setTimeout(() => {
-      if (mode === "play" && LESSONS[lesson] === L2 && got.length < L2.goal.length) {
+      if (mode === "play" && course[lesson] === L2 && got.length < L2.goal.length) {
         teach(lesson);
-        $2("c-text").textContent = "Not quite. " + L2.text;
+        $2("c-text").textContent = "Not quite. " + say(L2);
       }
     }, 0);
   });
@@ -37833,7 +37944,7 @@ void main(){
     else if (at2 === "master") ACT.masterback();
     else if (at2 === "result" && !$2("r-share").hidden) ACT.undare();
     else if (at2 === "settings" || at2 === "how") ACT.back();
-    else if (["select", "trophies", "learn", "tower", "beat", "tape"].includes(at2)) ACT.home();
+    else if (["select", "trophies", "learn", "tower", "beat", "tape", "first"].includes(at2)) ACT.home();
     else if (mode === "pause") run();
     else if (mode === "over") ACT.home();
   };
